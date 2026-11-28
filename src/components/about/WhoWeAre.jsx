@@ -126,13 +126,13 @@ function BentoCard({ card }) {
                         sizes="(max-width: 768px) 100vw, 20vw"
                         className="object-cover transition-transform duration-700 group-hover:scale-110"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#102A43]/90 via-[#102A43]/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#102A43]/90 via-[#102A43]/35 to-transparent" />
 
                     <div className="absolute bottom-5 left-5 right-5 z-10">
                         <span className="text-[9px] font-bold tracking-[0.2em] text-[#FFAB62]">
                             {card.eyebrow}
                         </span>
-                        <h3 className="mt-2 text-lg font-semibold leading-tight text-white">
+                        <h3 className="mt-1 text-lg font-semibold leading-tight text-white">
                             {card.title}
                         </h3>
                     </div>
@@ -162,13 +162,13 @@ function BentoCard({ card }) {
                         sizes="(max-width: 768px) 100vw, 20vw"
                         className="object-cover transition-transform duration-700 group-hover:scale-110"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#102A43]/90 via-[#102A43]/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#102A43]/90 via-[#102A43]/35 to-transparent" />
 
                     <div className="absolute bottom-5 left-5 right-5 z-10">
                         <span className="text-[9px] font-bold tracking-[0.2em] text-[#FFAB62]">
                             {card.eyebrow}
                         </span>
-                        <h3 className="mt-2 text-lg font-semibold leading-tight text-white">
+                        <h3 className="mt-1 text-lg font-semibold leading-tight text-white">
                             {card.title}
                         </h3>
                     </div>
@@ -216,13 +216,13 @@ function BentoCard({ card }) {
                         className="object-cover transition-transform duration-700 group-hover:scale-110"
                     />
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#102A43]/90 via-[#102A43]/15 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#102A43]/90 via-[#102A43]/35 to-transparent" />
 
                     <div className="absolute bottom-5 left-5 right-5 z-10">
                         <span className="text-[9px] font-bold tracking-[0.2em] text-[#FFAB62]">
                             {card.eyebrow}
                         </span>
-                        <h3 className="mt-2 text-lg font-semibold leading-tight text-white">
+                        <h3 className="mt-1 text-lg font-semibold leading-tight text-white">
                             {card.title}
                         </h3>
                     </div>
