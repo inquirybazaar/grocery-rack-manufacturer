@@ -125,14 +125,14 @@ export default function WhyChooseUs() {
                                                     animate={{ opacity: 1, y: 0 }}
                                                     exit={{ opacity: 0, y: 5 }}
                                                     transition={{ duration: 0.35 }}
-                                                    className="mt-3 max-w-[210px] text-[11px] leading-[1.8] text-gray-600 md:text-xs"
+                                                    className="mt-3 max-w-[210px] text-[11px] leading-[1.8] text-gray-600 md:text-sm"
                                                 >
                                                     {reason.description}
                                                 </motion.p>
                                             </AnimatePresence>
 
-                                            <div className="mt-auto flex items-center gap-2 pt-4">
-                                                <span className="text-[10px] font-semibold text-[#102A43]">
+                                            <div className="mt-auto flex items-center gap-2">
+                                                <span className="text-[12px] font-semibold text-[#102A43]">
                                                     Read More
                                                 </span>
 
@@ -163,7 +163,7 @@ export default function WhyChooseUs() {
                                                     {reason.title}
                                                 </h3>
 
-                                                <div className="mt-4 flex items-center gap-2 text-[9px] font-bold uppercase tracking-wider text-[#102A43]">
+                                                <div className="mt-4 flex items-center gap-2 text-[12px] font-bold uppercase tracking-wider text-[#102A43]">
                                                     Explore More
 
                                                     <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#F58220] group-hover:bg-[#F58220] group-hover:text-white transition-all duration-300">

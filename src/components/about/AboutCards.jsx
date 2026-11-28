@@ -14,7 +14,7 @@ const values = [
     {
         title: "Our Mission",
         description:
-            "To manufacture durable, functional and innovative retail shelving solutions that help businesses make better use of their space.",
+            "At Arya Industry, our mission is to empower businesses with innovative, durable, and high-quality storage and display solutions that enhance efficiency and aesthetics. We strive to exceed customer expectations by delivering.",
         image: "/why2.webp",
         imageAlt: "Grocery rack manufacturing",
     },
@@ -35,7 +35,7 @@ function TextCard({ title, description }) {
                 {title}
             </h3>
 
-            <p className="mt-2 max-w-[320px] text-[11px] leading-[1.7] text-[#475569] md:text-xs">
+            <p className="mt-2 max-w-[320px] text-[11px] leading-[1.7] text-[#475569] md:text-sm">
                 {description}
             </p>
 
