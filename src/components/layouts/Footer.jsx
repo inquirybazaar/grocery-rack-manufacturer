@@ -40,7 +40,7 @@ const PHONE = "+918587901795";
 const quickLinks = [
     { name: "Home", href: "/" },
     { name: "About Us", href: "/about" },
-    { name: "Our Products", href: "/products" },
+    { name: "Our Products", href: "/our-products" },
     { name: "Industries", href: "/industries" },
     { name: "Gallery", href: "/gallery" },
     { name: "Contact Us", href: "/contact" },

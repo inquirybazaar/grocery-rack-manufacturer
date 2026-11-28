@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import { FaWhatsapp } from "react-icons/fa";
+import { products } from "@/utils/data";
 
 const navLinks = [
     { name: "Home", href: "/" },
@@ -20,7 +21,7 @@ const navLinks = [
         name: "Products",
         href: "/our-products",
         dropdown: [
-            { name: "Grocery Display Racks", href: "/products/grocery-racks" },
+            ...products,
         ],
     },
     { name: "Projects", href: "/our-projects" },
@@ -71,14 +72,17 @@ export default function Navbar() {
 
                             {/* DROPDOWN */}
                             {link.dropdown && (
-                                <div className="absolute top-full left-0 w-[250px] pt-2 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300">
-
+                                <div
+                                    onWheel={(e) => e.stopPropagation()}
+                                    onTouchMove={(e) => e.stopPropagation()}
+                                    className="absolute top-12 left-0 w-[280px] max-h-[400px] overflow-y-auto overflow-x-hidden overscroll-contain pt-2 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 scrollbar-thin"
+                                >
                                     <div className="bg-white border border-gray-100 shadow-xl rounded-md overflow-hidden">
 
                                         {link.dropdown.map((item) => (
                                             <Link
                                                 key={item.name}
-                                                href={item.href}
+                                                href={item.slug}
                                                 className="block px-5 py-4 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-secondary transition-all border-b border-gray-100 last:border-0"
                                             >
                                                 {item.name}

@@ -2,7 +2,7 @@ export const products = [
     {
         "name": "Grocery Wall Racks",
         "slug": "grocery-wall-racks",
-        "image": "grocery-wall-racks.webp",
+        "image": "/categories/11.webp",
         "metaTitle": "Grocery Wall Racks Manufacturer in India | Arya Insulation",
         "metaDes": "Explore grocery wall racks from Arya Insulation. Discover durable, space-efficient retail display rack solutions for grocery shops, supermarkets and stores.",
         "products": [
@@ -11,7 +11,7 @@ export const products = [
                 "slug": "grocery-wall-rack-for-shop",
                 "metaTitle": "Grocery Wall Rack for Shop Manufacturer in India | Arya Insulation",
                 "metaDes": "Explore grocery wall rack for shop by Arya Insulation. Get durable, space-saving grocery display rack solutions for shops, supermarkets and retail stores.",
-                "image": "grocery-wall-rack-for-shop.webp"
+                "image": "/categories/11.webp",
             },
             {
                 "name": "Single Sided Grocery Wall Rack",
