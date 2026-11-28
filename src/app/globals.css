@@ -1,26 +1,344 @@
 @import "tailwindcss";
 
+/* =================================
+   ARYA INSULATION GLOBAL THEME
+================================= */
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #102a43;
+
+  /* Brand Colors */
+  --primary: #102a43;
+  --primary-dark: #0a1d30;
+  --primary-light: #243f59;
+
+  --secondary: #f58220;
+  --secondary-dark: #df6b0c;
+  --secondary-light: #ff9a42;
+
+  /* Neutral Colors */
+  --white: #ffffff;
+  --black: #111111;
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+
+  /* Typography */
+  --font-heading: var(--font-geist-sans);
+  --font-body: var(--font-geist-sans);
+
+  /* Layout */
+  --container-width: 1440px;
+  --section-padding: 100px;
 }
+
+/* =================================
+   TAILWIND THEME COLORS
+================================= */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-light: var(--primary-light);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-dark: var(--secondary-dark);
+  --color-secondary-light: var(--secondary-light);
+
+  --color-brand-white: var(--white);
+  --color-brand-black: var(--black);
+
+  --color-gray-50: var(--gray-50);
+  --color-gray-100: var(--gray-100);
+  --color-gray-200: var(--gray-200);
+  --color-gray-300: var(--gray-300);
+  --color-gray-500: var(--gray-500);
+  --color-gray-600: var(--gray-600);
+  --color-gray-700: var(--gray-700);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =================================
+   RESET & GLOBAL STYLES
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), sans-serif;
+  overflow-x: hidden;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* =================================
+   REUSABLE CONTAINERS
+================================= */
+
+.container-custom {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: 30px;
+}
+
+.section-padding {
+  padding-block: var(--section-padding);
+}
+
+/* =================================
+   REUSABLE BUTTONS
+================================= */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background: var(--primary);
+  color: var(--white);
+  border: 1px solid var(--primary);
+  border-radius: 4px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: var(--secondary);
+  border-color: var(--secondary);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background: var(--secondary);
+  color: var(--white);
+  border: 1px solid var(--secondary);
+  border-radius: 4px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+/* =================================
+   SELECTION
+================================= */
+
+::selection {
+  background: var(--secondary);
+  color: var(--white);
+}
+
+/* =================================
+   SCROLLBAR
+================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gray-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 60px;
+  }
+
+  .container-custom {
+    padding-inline: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.2);
+  }
+}
+
+.animate-hero-zoom {
+  animation: heroZoom 10s ease-out forwards;
+}
+
+@keyframes heroZoom {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-hero-zoom-in-out {
+  animation: heroZoom 15s ease-in-out infinite;
+}
+
+.animate-hero-zoom-in-out {
+  animation: heroZoom 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.youtube-showcase .swiper {
+  overflow: visible;
+}
+
+.youtube-showcase .swiper-slide {
+  transition:
+    transform 0.8s ease,
+    opacity 0.8s ease;
+}
+
+.youtube-showcase .swiper-slide-active {
+  z-index: 10;
+}
+
+.youtube-showcase .swiper-slide:not(.swiper-slide-active) {
+  z-index: 1;
+}
+
+
+/* ========================================
+   ARYA DISPLAY - OVERLAPPING PRODUCT SLIDER
+======================================== */
+
+.arya-slider-viewport {
+  isolation: isolate;
+}
+
+.arya-product-slider {
+  overflow: visible !important;
+  padding: 35px 0 45px;
+}
+
+.arya-product-slider .swiper-wrapper {
+  align-items: center;
+}
+
+.arya-product-slider .swiper-slide {
+  position: relative;
+  height: auto;
+  overflow: visible;
+  transition: z-index 0.5s ease;
+}
+
+.arya-product-card {
+  position: relative;
+  transform-origin: center center;
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.85s ease,
+    filter 0.85s ease,
+    box-shadow 0.85s ease;
+
+  box-shadow: 0 12px 35px rgba(16, 42, 67, 0.08);
+}
+
+/* Active card */
+.arya-product-slider .swiper-slide-active .arya-product-card {
+  box-shadow: 0 25px 65px rgba(16, 42, 67, 0.16);
+}
+
+/* Smooth image interaction */
+.arya-product-card img {
+  will-change: transform;
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .arya-slider-viewport {
+    max-width: 100%;
+  }
+
+  .arya-product-slider {
+    padding-top: 25px;
+    padding-bottom: 35px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 639px) {
+  .arya-product-slider {
+    padding-top: 20px;
+    padding-bottom: 25px;
+  }
+
+  .arya-product-card {
+    border-radius: 18px;
+  }
 }
