@@ -14,6 +14,7 @@ import {
     FaArrowRight,
     FaMapMarkerAlt,
 } from "react-icons/fa";
+import { products } from "@/utils/data";
 
 const socialLinks = [
     {
@@ -41,20 +42,14 @@ const quickLinks = [
     { name: "Home", href: "/" },
     { name: "About Us", href: "/about-us" },
     { name: "Our Products", href: "/our-products" },
-    { name: "Gallery", href: "/gallery" },
+    { name: "Our Projects", href: "/our-projects" },
     { name: "Contact Us", href: "/contact-us" },
     { name: "Sitemap", href: "/sitemap" },
     { name: "Our Articles", href: "/our-articles" },
 ];
 
-const products = [
-    { name: "Supermarket Racks", href: "/products/supermarket-racks" },
-    { name: "Grocery Display Racks", href: "/products/grocery-racks" },
-    { name: "Gondola Racks", href: "/products/gondola-racks" },
-    { name: "Wall Mounted Racks", href: "/products/wall-mounted-racks" },
-    { name: "Double Sided Racks", href: "/products/double-sided-racks" },
-    { name: "Heavy Duty Racks", href: "/products/heavy-duty-racks" },
-    { name: "Checkout Counters", href: "/products/checkout-counters" },
+const productsLink = [
+    ...products
 ];
 
 export default function Footer() {
@@ -199,10 +194,10 @@ export default function Footer() {
                         </h4>
 
                         <ul className="space-y-3">
-                            {products.map((product) => (
+                            {productsLink.slice(0, 6).map((product) => (
                                 <li key={product.name}>
                                     <Link
-                                        href={product.href}
+                                        href={product.slug}
                                         className="text-sm text-white/55 transition hover:pl-1 hover:text-white"
                                     >
                                         {product.name}
