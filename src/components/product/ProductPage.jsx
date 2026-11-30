@@ -4,10 +4,8 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
-
 import {
     ArrowRight,
     ArrowUpRight,
@@ -28,72 +26,19 @@ import {
     Ruler,
     Boxes,
 } from "lucide-react";
-
 import "swiper/css";
 import { FaWhatsapp } from "react-icons/fa";
 
-const product = {
-    name: "Grocery Wall Rack for Shop",
-
-    category: "Grocery Wall Racks",
-
-    categorySlug: "grocery-wall-racks",
-
-    description: "Upgrade your retail space with premium grocery wall racks designed to maximize display capacity and make the most of available store space. Built for durability, functionality and an organized shopping experience. Upgrade your retail space with premium grocery wall racks designed to maximize display capacity and make the most of available store space. Built for durability, functionality and an organized shopping experience.",
-
-    overview: "Upgrade your retail space with premium grocery wall racks designed to maximize display capacity and make the most of available store space. Built for durability, functionality and an organized shopping experience. Upgrade your retail space with premium grocery wall racks designed to maximize display capacity and make the most of available store space. Built for durability, functionality and an organized shopping experience.",
-
-    image: "/categories/11.webp",
-
-    features: [
-        "Strong and durable metal construction",
-        "Space-saving wall-mounted design",
-        "Efficient product display arrangement",
-        "Customizable shelving configurations",
-        "Premium quality finishing",
-        "Easy product arrangement and accessibility",
-    ],
-
-    specifications: [
-        { label: "Product Type", value: "Grocery Wall Rack" },
-        { label: "Material", value: "Metal / Steel" },
-        { label: "Application", value: "Grocery & Supermarket" },
-        { label: "Installation", value: "Wall Mounted" },
-        { label: "Customization", value: "Available" },
-        { label: "Usage", value: "Retail Display & Storage" },
-        { label: "Finish", value: "As Per Requirement" },
-        { label: "Manufacturing", value: "Precision Fabrication" },
-    ],
-};
-
 const applications = [
-    {
-        name: "Grocery Stores",
-        icon: ShoppingBasket,
-    },
-    {
-        name: "Supermarkets",
-        icon: Store,
-    },
-    {
-        name: "Retail Shops",
-        icon: ShoppingCart,
-    },
-    {
-        name: "Shopping Malls",
-        icon: Building2,
-    },
-    {
-        name: "Warehouses",
-        icon: Warehouse,
-    },
-    {
-        name: "Convenience Stores",
-        icon: Package,
-    },
+    { name: "Grocery Stores", icon: ShoppingBasket, },
+    { name: "Supermarkets", icon: Store, },
+    { name: "Retail Shops", icon: ShoppingCart, },
+    { name: "Shopping Malls", icon: Building2, },
+    { name: "Warehouses", icon: Warehouse, },
+    { name: "Convenience Stores", icon: Package, },
 ];
 
-export default function ProductPage() {
+export default function ProductPage({ product, category, relatedProducts }) {
     const [activeApplication, setActiveApplication] = useState(0);
 
     const whatsappLink = `https://wa.me/918587901795?text=${encodeURIComponent(
@@ -146,7 +91,6 @@ export default function ProductPage() {
                         <div className="py-3 lg:py-8">
                             {/* Breadcrumb */}
                             <nav className="mb-8 flex flex-wrap items-center gap-2 text-xs font-medium text-[#64748B]">
-
                                 <Link href="/" className="hover:text-[#F58220]">
                                     Home
                                 </Link>
@@ -160,10 +104,10 @@ export default function ProductPage() {
                                 <ChevronRight size={13} />
 
                                 <Link
-                                    href={`/${product.categorySlug}`}
+                                    href={`/${category.slug}`}
                                     className="hover:text-[#F58220]"
                                 >
-                                    {product.category}
+                                    {category.name}
                                 </Link>
 
                                 <ChevronRight size={13} />
@@ -171,13 +115,12 @@ export default function ProductPage() {
                                 <span className="text-[#F58220]">
                                     Product
                                 </span>
-
                             </nav>
 
                             {/* Category */}
                             <span className="inline-flex items-center gap-2 rounded-full bg-[#F58220]/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#DF6B0C]">
                                 <Package size={14} />
-                                {product.category}
+                                {category.name}
                             </span>
 
                             {/* Product Name */}
@@ -274,7 +217,7 @@ export default function ProductPage() {
 
                             <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#102A43] md:text-4xl lg:text-5xl">
                                 Designed for Better
-                                <span className="text-[#F58220]"> Retail Display.</span>
+                                <span className="text-[#F58220]"> {product.name}.</span>
                             </h2>
 
                             <p className="mt-5 text-sm leading-6 text-[#64748B] md:text-base">
@@ -307,7 +250,7 @@ export default function ProductPage() {
                             </div>
                         </div>
 
-                        <div className="relative">
+                        <div className="relative flex justify-center">
 
                             <div className="absolute -left-5 -top-5 h-32 w-32 rounded-tl-[40px] border-l-2 border-t-2 border-[#F58220]" />
 
@@ -343,9 +286,9 @@ export default function ProductPage() {
                 <div className="mx-auto max-w-[1440px]">
                     <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
                         <div className="relative">
-                            <div className="relative h-[380px] overflow-hidden rounded-[22px] bg-[#EDF2F7] md:h-[500px]">
+                            <div className="relative h-[300px] overflow-hidden rounded-[22px] bg-[#EDF2F7] md:h-[450px]">
                                 <Image
-                                    src="/grocery_display.png"
+                                    src={product.img}
                                     alt="Grocery wall rack features"
                                     fill
                                     unoptimized
@@ -356,7 +299,6 @@ export default function ProductPage() {
                         </div>
 
                         <div>
-
                             <span className="text-[11px] font-bold uppercase tracking-[0.23em] text-[#F58220]">
                                 Product Advantages
                             </span>
@@ -368,14 +310,13 @@ export default function ProductPage() {
                                 </span>
                             </h2>
 
-                            <p className="mt-5 max-w-lg text-sm leading-7 text-[#64748B]">
+                            <p className="mt-2 max-w-lg text-sm leading-7 text-[#64748B]">
                                 Thoughtfully designed shelving solutions
                                 that help businesses organize products,
                                 optimize space and create better retail displays.
                             </p>
 
-
-                            <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
 
                                 {product.features.map((feature, index) => (
 
@@ -384,7 +325,7 @@ export default function ProductPage() {
                                         className="group flex gap-4 border-b border-[#E2E8F0] pb-5"
                                     >
 
-                                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#102A43] text-[#F58220] transition-colors duration-300 group-hover:bg-[#F58220] group-hover:text-[#102A43]">
+                                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#102A43] text-[#F58220] transition-colors duration-300 group-hover:bg-[#F58220] group-hover:text-[#102A43]">
                                             {index % 3 === 0 && <ShieldCheck size={20} />}
                                             {index % 3 === 1 && <Layers3 size={20} />}
                                             {index % 3 === 2 && <Settings2 size={20} />}
@@ -395,7 +336,7 @@ export default function ProductPage() {
                                                 0{index + 1}
                                             </span>
 
-                                            <h3 className="mt-1 text-sm font-semibold leading-6 text-[#102A43]">
+                                            <h3 className="text-sm font-semibold leading-6 text-[#102A43]">
                                                 {feature}
                                             </h3>
                                         </div>
@@ -405,7 +346,6 @@ export default function ProductPage() {
                                 ))}
 
                             </div>
-
                         </div>
                     </div>
                 </div>
