@@ -39,11 +39,12 @@ const PHONE = "+918587901795";
 
 const quickLinks = [
     { name: "Home", href: "/" },
-    { name: "About Us", href: "/about" },
+    { name: "About Us", href: "/about-us" },
     { name: "Our Products", href: "/our-products" },
-    { name: "Industries", href: "/industries" },
     { name: "Gallery", href: "/gallery" },
-    { name: "Contact Us", href: "/contact" },
+    { name: "Contact Us", href: "/contact-us" },
+    { name: "Sitemap", href: "/sitemap" },
+    { name: "Our Articles", href: "/our-articles" },
 ];
 
 const products = [
@@ -76,7 +77,7 @@ export default function Footer() {
                     />
 
                     {/* Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-[#102A43]/55 via-[#102A43]/35 to-[#102A43]/20" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#fff]/50 via-[#fff]/30 to-[#fff]/20" />
 
                     {/* Brand and Tagline */}
                     <div className="absolute left-6 top-6 z-10 md:left-10 md:top-8">
@@ -91,7 +92,7 @@ export default function Footer() {
                             />
                         </Link>
 
-                        <p className="mt-3 max-w-[230px] text-xs font-bold leading-5 text-white/90">
+                        <p className="mt-3 max-w-[230px] text-xs font-bold leading-5 text-[#102A43]">
                             Smart shelving solutions for modern retail spaces.
                         </p>
 
