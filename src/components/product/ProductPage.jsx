@@ -39,8 +39,9 @@ const product = {
 
     categorySlug: "grocery-wall-racks",
 
-    description:
-        "Upgrade your retail space with premium grocery wall racks designed to maximize display capacity and make the most of available store space. Built for durability, functionality and an organized shopping experience. Upgrade your retail space with premium grocery wall racks designed to maximize display capacity and make the most of available store space. Built for durability, functionality and an organized shopping experience.",
+    description: "Upgrade your retail space with premium grocery wall racks designed to maximize display capacity and make the most of available store space. Built for durability, functionality and an organized shopping experience. Upgrade your retail space with premium grocery wall racks designed to maximize display capacity and make the most of available store space. Built for durability, functionality and an organized shopping experience.",
+
+    overview: "Upgrade your retail space with premium grocery wall racks designed to maximize display capacity and make the most of available store space. Built for durability, functionality and an organized shopping experience. Upgrade your retail space with premium grocery wall racks designed to maximize display capacity and make the most of available store space. Built for durability, functionality and an organized shopping experience.",
 
     image: "/categories/11.webp",
 
@@ -261,17 +262,106 @@ export default function ProductPage() {
                 </div>
             </section>
 
-            <section className="px-5 py-10 md:px-10 md:py-15">
+            <section className="relative overflow-hidden border border-gray-300 bg-white px-5 py-8 md:px-10 md:py-12">
                 <div className="mx-auto max-w-[1440px]">
                     <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
-                        {/* LEFT - FEATURES */}
+                        <div className="relative z-10">
+
+                            <span className="inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.25em] text-[#F58220]">
+                                <span className="h-[2px] w-8 bg-[#F58220]" />
+                                Product Overview
+                            </span>
+
+                            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#102A43] md:text-4xl lg:text-5xl">
+                                Designed for Better
+                                <span className="text-[#F58220]"> Retail Display.</span>
+                            </h2>
+
+                            <p className="mt-5 text-sm leading-6 text-[#64748B] md:text-base">
+                                {product.overview} {" "}
+                                Our {product.name.toLowerCase()} is designed to provide
+                                practical product arrangement, efficient space utilization
+                                and a professional appearance for modern retail environments.
+                                It combines functional design with quality construction
+                                to support everyday retail operations.
+                            </p>
+
+                            {/* BOTTOM CTA */}
+                            <div className="mt-5 flex flex-wrap items-center gap-5">
+
+                                <Link
+                                    href={whatsappLink}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-3 rounded-lg bg-[#F58220] px-7 py-4 text-sm font-bold text-white! transition-all duration-300 hover:bg-[#102A43]"
+                                >
+                                    Enquire About This Product
+                                    <ArrowUpRight size={18} />
+                                </Link>
+
+                                <div className="flex items-center gap-2 text-xs font-semibold text-[#64748B]">
+                                    <ShieldCheck size={19} className="text-[#F58220]" />
+                                    Customization Available
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div className="relative">
+
+                            <div className="absolute -left-5 -top-5 h-32 w-32 rounded-tl-[40px] border-l-2 border-t-2 border-[#F58220]" />
+
+                            <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#F1F5F9]">
+                                <video
+                                    src="/how-2.mp4"
+                                    autoPlay
+                                    muted
+                                    loop
+                                    playsInline
+                                    preload="auto"
+                                    className="h-full w-full object-cover"
+                                />
+
+                                <div className="absolute bottom-2 left-2 rounded-lg bg-[#102A43] px-2 py-1 text-white shadow-lg">
+                                    <span className="block text-[10px] font-semibold uppercase tracking-widest text-[#F58220]">
+                                        Product Category
+                                    </span>
+                                    <span className="block text-sm font-bold">
+                                        {product.category}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div className="absolute -bottom-5 -right-5 h-32 w-32 rounded-br-[40px] border-b-2 border-r-2 border-[#F58220]" />
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section className="px-5 py-10 md:px-10 md:py-12">
+                <div className="mx-auto max-w-[1440px]">
+                    <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
+                        <div className="relative">
+                            <div className="relative h-[380px] overflow-hidden rounded-[22px] bg-[#EDF2F7] md:h-[500px]">
+                                <Image
+                                    src="/grocery_display.png"
+                                    alt="Grocery wall rack features"
+                                    fill
+                                    unoptimized
+                                    sizes="(max-width: 1024px) 100vw, 50vw"
+                                    className="object-cover transition-transform duration-700 hover:scale-105"
+                                />
+                            </div>
+                        </div>
+
                         <div>
 
                             <span className="text-[11px] font-bold uppercase tracking-[0.23em] text-[#F58220]">
                                 Product Advantages
                             </span>
 
-                            <h2 className="mt-4 text-3xl font-semibold leading-tight text-[#102A43] md:text-4xl">
+                            <h2 className="text-3xl font-semibold leading-tight text-[#102A43] md:text-4xl">
                                 Key Features That
                                 <span className="text-[#F58220]">
                                     {" "}Make a Difference.
@@ -317,76 +407,19 @@ export default function ProductPage() {
                             </div>
 
                         </div>
-
-                        {/* RIGHT - IMAGE */}
-                        <div className="relative">
-                            <div className="relative h-[380px] overflow-hidden rounded-[22px] bg-[#EDF2F7] md:h-[550px]">
-                                <Image
-                                    src="/rack_parts_annotated.webp"
-                                    alt="Grocery wall rack features"
-                                    fill
-                                    unoptimized
-                                    sizes="(max-width: 1024px) 100vw, 50vw"
-                                    className="object-cover transition-transform duration-700 hover:scale-105"
-                                />
-                            </div>
-
-                            {/* Floating Highlight */}
-                            <div className="absolute -bottom-6 left-5 right-5 rounded-xl bg-[#102A43] p-5 shadow-xl md:-left-8 md:right-12 md:p-2">
-                                <div className="flex items-center gap-4">
-                                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F58220] text-[#102A43]">
-                                        <Settings2 size={23} />
-                                    </div>
-
-                                    <div>
-                                        <h3 className="text-sm font-bold text-white">
-                                            Designed Around Your Store
-                                        </h3>
-
-                                        <p className="mt-1 text-xs leading-5 text-white/60">
-                                            Practical display solutions for different retail requirements.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </section>
 
-            <section className="bg-[#F1F5F9] px-5 py-10 md:px-10 md:py-15">
+            <section className="bg-[#F1F5F9] border border-gray-300 px-5 py-10 md:px-10 md:py-12">
                 <div className="mx-auto max-w-[1440px]">
                     <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
-                        {/* LEFT - PRODUCT IMAGE */}
-                        <div className="relative order-2 lg:order-1">
-
-                            <div className="relative flex h-[350px] items-center justify-center overflow-hidden rounded-[22px] bg-white p-8 md:h-[540px] md:p-12">
-
-                                <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full border-[35px] border-[#102A43]/[0.035]" />
-
-                                <Image
-                                    src={product.image}
-                                    alt={`${product.name} technical view`}
-                                    fill
-                                    sizes="(max-width: 1024px) 100vw, 50vw"
-                                    className="object-contain p-8"
-                                />
-
-                                <div className="absolute bottom-5 left-5 rounded-full bg-[#102A43] px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-white">
-                                    Product Details
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        {/* RIGHT - SPECIFICATIONS TABLE */}
-                        <div className="order-1 lg:order-2">
+                        <div className="">
                             <span className="text-[11px] font-bold uppercase tracking-[0.23em] text-[#F58220]">
                                 Product Information
                             </span>
 
-                            <h2 className="mt-4 text-3xl font-semibold leading-tight text-[#102A43] md:text-4xl">
+                            <h2 className="text-3xl font-semibold leading-tight text-[#102A43] md:text-4xl">
                                 Technical
                                 <span className="text-[#F58220]">
                                     {" "}Specifications.
@@ -394,7 +427,7 @@ export default function ProductPage() {
                             </h2>
 
                             {/* Table */}
-                            <div className="mt-8 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
+                            <div className="mt-5 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
 
                                 <div className="flex items-center justify-between bg-[#102A43] px-5 py-5 md:px-7">
 
@@ -434,6 +467,28 @@ export default function ProductPage() {
                                 </div>
 
                             </div>
+                        </div>
+
+                        <div className="relative">
+
+                            <div className="relative flex h-[350px] items-center justify-center overflow-hidden rounded-[22px] bg-white p-8 md:h-[540px] md:p-12">
+
+                                <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full border-[35px] border-[#102A43]/[0.035]" />
+
+                                <Image
+                                    src={product.image}
+                                    alt={`${product.name} technical view`}
+                                    fill
+                                    sizes="(max-width: 1024px) 100vw, 50vw"
+                                    className="object-contain p-8"
+                                />
+
+                                <div className="absolute bottom-5 left-5 rounded-full bg-[#102A43] px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-white">
+                                    Product Details
+                                </div>
+
+                            </div>
+
                         </div>
                     </div>
                 </div>
