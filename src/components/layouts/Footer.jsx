@@ -15,6 +15,7 @@ import {
     FaMapMarkerAlt,
 } from "react-icons/fa";
 import { products } from "@/utils/data";
+import { usePathname } from "next/navigation";
 
 const socialLinks = [
     {
@@ -44,8 +45,8 @@ const quickLinks = [
     { name: "Our Products", href: "/our-products" },
     { name: "Our Projects", href: "/our-projects" },
     { name: "Contact Us", href: "/contact-us" },
-    { name: "Sitemap", href: "/sitemap" },
     { name: "Our Articles", href: "/our-articles" },
+    { name: "Sitemap", href: "/sitemap" },
 ];
 
 const productsLink = [
@@ -53,6 +54,11 @@ const productsLink = [
 ];
 
 export default function Footer() {
+    const pathName = usePathname()
+
+    if (pathName.startsWith("/admin")) {
+        return null;
+    }
     return (
         <footer className="bg-black text-white">
 

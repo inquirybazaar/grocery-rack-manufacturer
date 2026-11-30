@@ -13,6 +13,7 @@ import {
 
 import { FaWhatsapp } from "react-icons/fa";
 import { products } from "@/utils/data";
+import { usePathname } from "next/navigation";
 
 const navLinks = [
     { name: "Home", href: "/" },
@@ -28,9 +29,15 @@ const navLinks = [
     { name: "Contact Us", href: "/contact-us" },
 ];
 
-const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+const WHATSAPP_NUMBER = "918587901795";
 
 export default function Navbar() {
+    const pathName = usePathname()
+
+    if (pathName.startsWith("/admin")) {
+        return null;
+    }
+
     const [mobileOpen, setMobileOpen] = useState(false);
     const [productOpen, setProductOpen] = useState(false);
 
