@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 
 import "swiper/css";
+import { FaWhatsapp } from "react-icons/fa";
 
 const product = {
     name: "Grocery Wall Rack for Shop",
@@ -39,7 +40,7 @@ const product = {
     categorySlug: "grocery-wall-racks",
 
     description:
-        "Upgrade your retail space with premium grocery wall racks designed to maximize display capacity and make the most of available store space. Built for durability, functionality and an organized shopping experience.",
+        "Upgrade your retail space with premium grocery wall racks designed to maximize display capacity and make the most of available store space. Built for durability, functionality and an organized shopping experience. Upgrade your retail space with premium grocery wall racks designed to maximize display capacity and make the most of available store space. Built for durability, functionality and an organized shopping experience.",
 
     image: "/categories/11.webp",
 
@@ -101,13 +102,9 @@ export default function ProductPage() {
     return (
         <main className="overflow-hidden bg-white">
             <section className="bg-[#F8FAFC] px-5 pb-8 pt-8 md:px-10 md:pb-10 md:pt-12">
-
                 <div className="mx-auto max-w-[1440px]">
-
                     <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
-
                         {/* LEFT - PRODUCT IMAGE */}
-
                         <div className="relative">
 
                             <div className="relative flex h-[350px] items-center justify-center overflow-hidden rounded-[22px] bg-[#EDF2F7] sm:h-[450px] lg:h-[570px]">
@@ -144,11 +141,8 @@ export default function ProductPage() {
 
                         </div>
 
-
                         {/* RIGHT - PRODUCT DETAILS */}
-
                         <div className="py-3 lg:py-8">
-
                             {/* Breadcrumb */}
                             <nav className="mb-8 flex flex-wrap items-center gap-2 text-xs font-medium text-[#64748B]">
 
@@ -179,31 +173,26 @@ export default function ProductPage() {
 
                             </nav>
 
-
                             {/* Category */}
                             <span className="inline-flex items-center gap-2 rounded-full bg-[#F58220]/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#DF6B0C]">
                                 <Package size={14} />
                                 {product.category}
                             </span>
 
-
                             {/* Product Name */}
-                            <h1 className="mt-6 text-3xl font-semibold leading-[1.15] tracking-tight text-[#102A43] sm:text-4xl lg:text-[52px]">
+                            <h1 className="mt-2 text-3xl font-semibold leading-[1.15] tracking-tight text-[#102A43] sm:text-4xl lg:text-[52px]">
                                 {product.name}
                             </h1>
 
-
-                            <div className="mt-6 h-1 w-16 rounded-full bg-[#F58220]" />
-
+                            <div className="mt-2 h-1 w-16 rounded-full bg-[#F58220]" />
 
                             {/* Description */}
-                            <p className="mt-7 max-w-xl text-sm leading-8 text-[#64748B] md:text-base">
+                            <p className="mt-4 max-w-2xl text-sm leading-8 text-[#64748B] md:text-base">
                                 {product.description}
                             </p>
 
-
                             {/* Quick Highlights */}
-                            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3">
+                            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
 
                                 {[
                                     "Quality Construction",
@@ -220,16 +209,15 @@ export default function ProductPage() {
 
                             </div>
 
-
                             {/* THREE ACTION BUTTONS */}
-                            <div className="mt-9 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                            <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
 
                                 {/* Get Quote */}
                                 <Link
                                     href={whatsappLink}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="group flex h-14 items-center justify-center gap-2 rounded-xl bg-[#102A43] px-3 text-xs font-bold text-white transition-all duration-300 hover:bg-[#F58220] hover:text-[#102A43]"
+                                    className="group flex h-14 items-center justify-center gap-2 rounded-xl bg-[#102A43] px-3 text-xs font-bold text-white! transition-all duration-300 hover:bg-[#F58220] hover:text-[#102A43]"
                                 >
                                     Get Quote Now
                                     <ArrowUpRight size={17} />
@@ -238,7 +226,7 @@ export default function ProductPage() {
                                 {/* Call */}
                                 <a
                                     href="tel:+918587901795"
-                                    className="flex h-14 items-center justify-center gap-2 rounded-xl border border-[#102A43]/20 bg-white px-3 text-xs font-bold text-[#102A43] transition-all hover:border-[#F58220] hover:bg-[#F58220]"
+                                    className="flex h-14 items-center justify-center gap-2 rounded-xl border border-[#102A43]/20 bg-white px-3 text-xs font-bold text-[#102A43] transition-all hover:border-[#F58220] hover:bg-[#F58220] hover:text-white!"
                                 >
                                     <Phone size={16} />
                                     Call Now
@@ -249,17 +237,16 @@ export default function ProductPage() {
                                     href={whatsappLink}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex h-14 items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3 text-xs font-bold text-[#102A43] transition-all hover:border-[#F58220] hover:bg-[#FFF7ED]"
+                                    className="flex h-14 items-center justify-center gap-2 rounded-xl border border-green-2z00 bg-white px-3 text-xs font-bold text-green-500! transition-all hover:border-green-500 hover:bg-green-100"
                                 >
-                                    <MessageCircle size={17} className="text-[#F58220]" />
+                                    <FaWhatsapp size={22} className="text-green-500" />
                                     WhatsApp
                                 </Link>
 
                             </div>
 
-
                             {/* Contact Note */}
-                            <div className="mt-8 flex items-center gap-3 border-t border-[#E2E8F0] pt-6">
+                            <div className="mt-5 flex items-center gap-3 border-t border-[#E2E8F0] pt-2">
 
                                 <ShieldCheck size={21} className="shrink-0 text-[#F58220]" />
 
@@ -269,23 +256,15 @@ export default function ProductPage() {
                                 </p>
 
                             </div>
-
                         </div>
-
                     </div>
-
                 </div>
-
             </section>
 
             <section className="px-5 py-10 md:px-10 md:py-15">
-
                 <div className="mx-auto max-w-[1440px]">
-
                     <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
-
                         {/* LEFT - FEATURES */}
-
                         <div>
 
                             <span className="text-[11px] font-bold uppercase tracking-[0.23em] text-[#F58220]">
@@ -339,28 +318,22 @@ export default function ProductPage() {
 
                         </div>
 
-
                         {/* RIGHT - IMAGE */}
-
                         <div className="relative">
-
                             <div className="relative h-[380px] overflow-hidden rounded-[22px] bg-[#EDF2F7] md:h-[550px]">
-
                                 <Image
-                                    src="/products/grocery-wall-racks.webp"
+                                    src="/rack_parts_annotated.webp"
                                     alt="Grocery wall rack features"
                                     fill
+                                    unoptimized
                                     sizes="(max-width: 1024px) 100vw, 50vw"
                                     className="object-cover transition-transform duration-700 hover:scale-105"
                                 />
-
                             </div>
 
                             {/* Floating Highlight */}
-                            <div className="absolute -bottom-6 left-5 right-5 rounded-xl bg-[#102A43] p-5 shadow-xl md:-left-8 md:right-12 md:p-6">
-
+                            <div className="absolute -bottom-6 left-5 right-5 rounded-xl bg-[#102A43] p-5 shadow-xl md:-left-8 md:right-12 md:p-2">
                                 <div className="flex items-center gap-4">
-
                                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F58220] text-[#102A43]">
                                         <Settings2 size={23} />
                                     </div>
@@ -374,27 +347,17 @@ export default function ProductPage() {
                                             Practical display solutions for different retail requirements.
                                         </p>
                                     </div>
-
                                 </div>
-
                             </div>
-
                         </div>
-
                     </div>
-
                 </div>
-
             </section>
 
             <section className="bg-[#F1F5F9] px-5 py-10 md:px-10 md:py-15">
-
                 <div className="mx-auto max-w-[1440px]">
-
                     <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
-
                         {/* LEFT - PRODUCT IMAGE */}
-
                         <div className="relative order-2 lg:order-1">
 
                             <div className="relative flex h-[350px] items-center justify-center overflow-hidden rounded-[22px] bg-white p-8 md:h-[540px] md:p-12">
@@ -417,11 +380,8 @@ export default function ProductPage() {
 
                         </div>
 
-
                         {/* RIGHT - SPECIFICATIONS TABLE */}
-
                         <div className="order-1 lg:order-2">
-
                             <span className="text-[11px] font-bold uppercase tracking-[0.23em] text-[#F58220]">
                                 Product Information
                             </span>
@@ -432,13 +392,6 @@ export default function ProductPage() {
                                     {" "}Specifications.
                                 </span>
                             </h2>
-
-                            <p className="mt-4 text-sm leading-7 text-[#64748B]">
-                                Explore the essential product information
-                                and specifications to understand the
-                                solution better.
-                            </p>
-
 
                             {/* Table */}
                             <div className="mt-8 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
@@ -481,46 +434,24 @@ export default function ProductPage() {
                                 </div>
 
                             </div>
-
-
-                            <p className="mt-4 text-[11px] leading-5 text-[#94A3B8]">
-                                Specifications and customization options
-                                can be confirmed with our team.
-                            </p>
-
                         </div>
-
                     </div>
-
                 </div>
-
             </section>
 
             <section className="overflow-hidden bg-white px-5 py-10 md:px-10 md:py-15">
-
                 <div className="mx-auto max-w-[1440px]">
-
                     {/* Heading */}
-                    <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-
+                    <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
                         <div>
-
                             <span className="text-[11px] font-bold uppercase tracking-[0.23em] text-[#F58220]">
                                 Where We Serve
                             </span>
 
-                            <h2 className="mt-4 text-3xl font-semibold text-[#102A43] md:text-4xl">
+                            <h2 className="mt-2 text-3xl font-semibold text-[#102A43] md:text-4xl">
                                 Industry Applications
                             </h2>
-
-                            <p className="mt-3 max-w-xl text-sm leading-7 text-[#64748B]">
-                                Our shelving solutions are designed to support
-                                product display and storage needs across
-                                different industries.
-                            </p>
-
                         </div>
-
 
                         {/* Slider Navigation */}
                         <div className="flex items-center gap-3">
@@ -542,9 +473,7 @@ export default function ProductPage() {
                             </button>
 
                         </div>
-
                     </div>
-
 
                     {/* Applications Slider */}
                     <Swiper
@@ -587,57 +516,40 @@ export default function ProductPage() {
                                     <button
                                         type="button"
                                         onClick={() => setActiveApplication(index)}
-                                        className={`group flex min-h-[205px] w-full flex-col items-start justify-between rounded-2xl border p-5 text-left transition-all duration-300 md:min-h-[225px] md:p-6 ${activeApplication === index
+                                        className={`group flex min-h-[180px] w-full flex-col items-start justify-between rounded-2xl border p-5 text-left transition-all duration-300 ${activeApplication === index
                                             ? "border-[#F58220] bg-[#102A43] shadow-xl"
                                             : "border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#F58220] hover:bg-white"
                                             }`}
                                     >
 
-                                        <div className="flex w-full items-center justify-between">
-
-                                            <div className={`flex h-12 w-12 items-center justify-center rounded-xl transition-all ${activeApplication === index
+                                        <div className="flex w-full items-center justify-center">
+                                            <div className={`flex h-20 w-20 items-center justify-center rounded-xl transition-all ${activeApplication === index
                                                 ? "bg-[#F58220] text-[#102A43]"
                                                 : "bg-[#102A43] text-[#F58220] group-hover:bg-[#F58220] group-hover:text-[#102A43]"
                                                 }`}>
-                                                <Icon size={22} />
+                                                <Icon size={40} />
                                             </div>
-
-                                            <span className={`text-[10px] font-bold tracking-widest ${activeApplication === index
-                                                ? "text-white/40"
-                                                : "text-[#94A3B8]"
-                                                }`}>
-                                                0{index + 1}
-                                            </span>
-
                                         </div>
 
-
-                                        <div className="mt-8">
-
+                                        <div className="mt-2">
                                             <h3 className={`text-base font-semibold ${activeApplication === index
                                                 ? "text-white"
                                                 : "text-[#102A43]"
                                                 }`}>
                                                 {item.name}
                                             </h3>
-
-                                            <div className={`mt-3 h-[3px] w-9 rounded-full transition-all ${activeApplication === index
+                                            <div className={`mt-2 h-[3px] w-9 rounded-full transition-all ${activeApplication === index
                                                 ? "w-14 bg-[#F58220]"
                                                 : "bg-[#CBD5E1] group-hover:w-14 group-hover:bg-[#F58220]"
                                                 }`} />
-
                                         </div>
-
                                     </button>
-
                                 </SwiperSlide>
                             );
                         })}
 
                     </Swiper>
-
                 </div>
-
             </section>
         </main>
     );
