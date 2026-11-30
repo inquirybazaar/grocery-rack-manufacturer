@@ -24,7 +24,7 @@ const socialLinks = [
     },
     {
         name: "Facebook",
-        href: "https://www.facebook.com/profile.php?viewas=100000686899395&id=61571410907364",
+        href: "https://www.facebook.com/people/Arya-Industries/61571410907364/",
         icon: FaFacebook,
     },
     {
