@@ -286,7 +286,7 @@ export default function ProductPage({ product, category, relatedProducts }) {
                         <div className="relative">
                             <div className="relative h-[300px] overflow-hidden rounded-[22px] bg-[#EDF2F7] md:h-[450px]">
                                 <Image
-                                    src={product.img}
+                                    src={"/product-key.webp"}
                                     alt="Grocery wall rack features"
                                     fill
                                     unoptimized
