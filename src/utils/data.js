@@ -2,7 +2,7 @@ export const products = [
     {
         "name": "Grocery Wall Racks",
         "slug": "grocery-wall-racks",
-        "image": "/categories/11.webp",
+        "image": "/categories/13.webp",
         "metaTitle": "Grocery Wall Racks Manufacturer in India | Arya Insulation",
         "metaDes": "Explore grocery wall racks from Arya Insulation. Discover durable, space-efficient retail display rack solutions for grocery shops, supermarkets and stores.",
         "products": [
@@ -434,7 +434,7 @@ export const products = [
     {
         "name": "Double Sided Grocery Racks",
         "slug": "double-sided-grocery-racks",
-        "image": "double-sided-grocery-racks.webp",
+        "image": "/categories/11.webp",
         "metaTitle": "Double Sided Grocery Racks Manufacturer in India | Arya Insulation",
         "metaDes": "Explore double sided grocery racks from Arya Insulation. Discover durable, space-efficient retail display rack solutions for grocery shops, supermarkets and stores.",
         "products": [
@@ -903,7 +903,7 @@ export const products = [
     {
         "name": "Kirana Shop Grocery Racks",
         "slug": "kirana-shop-grocery-racks",
-        "image": "kirana-shop-grocery-racks.webp",
+        "image": "/categories/21.webp",
         "metaTitle": "Kirana Shop Grocery Racks Manufacturer in India | Arya Insulation",
         "metaDes": "Explore kirana shop grocery racks from Arya Insulation. Discover durable, space-efficient retail display rack solutions for grocery shops, supermarkets and stores.",
         "products": [
@@ -1136,7 +1136,7 @@ export const products = [
     {
         "name": "General & Provision Store Grocery Racks",
         "slug": "general-provision-store-grocery-racks",
-        "image": "general-provision-store-grocery-racks.webp",
+        "image": "/categories/18.webp",
         "metaTitle": "General & Provision Store Grocery Racks Manufacturer in India | Arya Insulation",
         "metaDes": "Explore general & provision store grocery racks from Arya Insulation. Discover durable, space-efficient retail display rack solutions for grocery shops, supermarkets and stores.",
         "products": [
@@ -1399,7 +1399,7 @@ export const products = [
     {
         "name": "Departmental Store & Mini Supermarket Grocery Racks",
         "slug": "departmental-store-mini-supermarket-grocery-racks",
-        "image": "departmental-store-mini-supermarket-grocery-racks.webp",
+        "image": "/categories/20.webp",
         "metaTitle": "Departmental Store & Mini Supermarket Grocery Racks Manufacturer in India | Arya Insulation",
         "metaDes": "Explore departmental store & mini supermarket grocery racks from Arya Insulation. Discover durable, space-efficient retail display rack solutions for grocery shops, supermarkets and stores.",
         "products": [
@@ -1632,7 +1632,7 @@ export const products = [
     {
         "name": "Heavy Duty Grocery Racks",
         "slug": "heavy-duty-grocery-racks",
-        "image": "heavy-duty-grocery-racks.webp",
+        "image": "/categories/22.webp",
         "metaTitle": "Heavy Duty Grocery Racks Manufacturer in India | Arya Insulation",
         "metaDes": "Explore heavy duty grocery racks from Arya Insulation. Discover durable, space-efficient retail display rack solutions for grocery shops, supermarkets and stores.",
         "products": [
@@ -1865,7 +1865,7 @@ export const products = [
     {
         "name": "Masala, Dry Fruit & Biscuit Grocery Racks",
         "slug": "masala-dry-fruit-biscuit-grocery-racks",
-        "image": "masala-dry-fruit-biscuit-grocery-racks.webp",
+        "image": "/categories/23.webp",
         "metaTitle": "Masala, Dry Fruit & Biscuit Grocery Racks Manufacturer in India | Arya Insulation",
         "metaDes": "Explore masala, dry fruit & biscuit grocery racks from Arya Insulation. Discover durable, space-efficient retail display rack solutions for grocery shops, supermarkets and stores.",
         "products": [
@@ -2126,7 +2126,7 @@ export const products = [
     {
         "name": "Fruit & Vegetable Grocery Racks",
         "slug": "fruit-vegetable-grocery-racks",
-        "image": "fruit-vegetable-grocery-racks.webp",
+        "image": "/categories/15.webp",
         "metaTitle": "Fruit & Vegetable Grocery Racks Manufacturer in India | Arya Insulation",
         "metaDes": "Explore fruit & vegetable grocery racks from Arya Insulation. Discover durable, space-efficient retail display rack solutions for grocery shops, supermarkets and stores.",
         "products": [
@@ -2387,7 +2387,7 @@ export const products = [
     {
         "name": "Hanging & Display Stand Grocery Racks",
         "slug": "hanging-display-stand-grocery-racks",
-        "image": "hanging-display-stand-grocery-racks.webp",
+        "image": "/categories/24.webp",
         "metaTitle": "Hanging & Display Stand Grocery Racks Manufacturer in India | Arya Insulation",
         "metaDes": "Explore hanging & display stand grocery racks from Arya Insulation. Discover durable, space-efficient retail display rack solutions for grocery shops, supermarkets and stores.",
         "products": [
@@ -2648,7 +2648,7 @@ export const products = [
     {
         "name": "Grocery Counter, Corner & Storage Racks",
         "slug": "grocery-counter-corner-storage-racks",
-        "image": "grocery-counter-corner-storage-racks.webp",
+        "image": "/categories/25.webp",
         "metaTitle": "Grocery Counter, Corner & Storage Racks Manufacturer in India | Arya Insulation",
         "metaDes": "Explore grocery counter, corner & storage racks from Arya Insulation. Discover durable, space-efficient retail display rack solutions for grocery shops, supermarkets and stores.",
         "products": [

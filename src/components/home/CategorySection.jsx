@@ -2,59 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-
-const categories = [
-    {
-        name: "Kirana & Grocery Racks",
-        image: "/categories/11.webp",
-        link: "/our-products?category=grocery",
-    },
-    {
-        name: "Supermarket Racks",
-        image: "/categories/20.webp",
-        link: "/our-products?category=supermarket",
-    },
-    {
-        name: "Medical & Pharmacy Racks",
-        image: "/categories/13.webp",
-        link: "/our-products?category=pharmacy",
-    },
-    {
-        name: "Fruit & Vegetable Racks",
-        image: "/categories/14.webp",
-        link: "/our-products?category=vegetable",
-    },
-    {
-        name: "Bakery & Sweet Racks",
-        image: "/categories/15.webp",
-        link: "/our-products?category=bakery",
-    },
-    {
-        name: "Mobile Accessories Racks",
-        image: "/categories/16.webp",
-        link: "/our-products?category=mobile",
-    },
-    {
-        name: "Cosmetic Display Racks",
-        image: "/categories/17.webp",
-        link: "/our-products?category=cosmetic",
-    },
-    {
-        name: "Stationery & Book Racks",
-        image: "/categories/18.webp",
-        link: "/our-products?category=stationery",
-    },
-    {
-        name: "Hardware Display Racks",
-        image: "/categories/19.webp",
-        link: "/our-products?category=hardware",
-    },
-    {
-        name: "Garment Display Racks",
-        image: "/categories/12.webp",
-        link: "/our-products?category=garment",
-    },
-];
+import { products } from "@/utils/data";
 
 export default function CategorySection() {
     return (
@@ -77,9 +25,9 @@ export default function CategorySection() {
                 {/* Category Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 md:gap-5">
 
-                    {categories.map((category, index) => (
+                    {products.map((category, index) => (
                         <Link
-                            href={category.link}
+                            href={category.slug}
                             key={index}
                             className="group bg-white rounded-xl overflow-hidden border border-gray-200 hover:border-[#F58220] hover:shadow-xl transition-all duration-300"
                         >
