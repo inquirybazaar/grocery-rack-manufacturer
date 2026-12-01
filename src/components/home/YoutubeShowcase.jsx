@@ -133,7 +133,7 @@ export default function YoutubeShowcase() {
                                         {/* Actual YouTube Reel */}
                                         <iframe
                                             key={`${video.id}-${isActive}`}
-                                            src={`https://www.youtube.com/embed/${video.id}?autoplay=${isActive ? 1 : 0}&mute=1&playsinline=1&rel=0&modestbranding=1&controls=1`}
+                                            src={`https://www.youtube.com/embed/${video.id}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&controls=1&loop=1&playlist=${video.id}`}
                                             title={video.title}
                                             className="absolute inset-0 w-full h-full border-0"
                                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
