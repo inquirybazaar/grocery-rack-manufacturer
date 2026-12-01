@@ -125,7 +125,7 @@ export default function YoutubeShowcase() {
                                             transition-all duration-700 ease-out
                                             ${isActive
                                                 ? "scale-100 opacity-100 shadow-2xl shadow-[#102A43]/20"
-                                                : "scale-[0.82] opacity-70"
+                                                : "scale-[0.82] opacity-95"
                                             }
                                         `}
                                     >

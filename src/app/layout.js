@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/layouts/Navbar";
 import SmoothScroll from "@/components/layouts/SmoothScroll";
 import Footer from "@/components/layouts/Footer";
+import StickyButtons from "@/components/layouts/StickyButtons";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,6 +32,7 @@ export default function RootLayout({ children }) {
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
+          <StickyButtons />
         </SmoothScroll>
       </body>
     </html>
