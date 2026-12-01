@@ -93,7 +93,11 @@ export default function Footer() {
                             />
                         </Link>
 
-                        <p className="mt-3 max-w-[230px] text-xs font-bold leading-5 text-[#102A43]">
+                        <p className="w-fit text-xs font-bold bg-[#102A43] text-white! px-2 py-1 rounded-md">
+                            GSTIN: 07ECEPM6891P1ZN
+                        </p>
+
+                        <p className="mt-2 max-w-[230px] text-xs font-bold leading-5 text-[#102A43]">
                             Smart shelving solutions for modern retail spaces.
                         </p>
 
@@ -306,7 +310,7 @@ export default function Footer() {
 
                     {/* Copyright */}
                     <p className="text-center text-xs text-white/80">
-                      Website Designed By <a href="https://inquirybazaar.com/" target="_blank" rel="noopener noreferrer" className="text-[#F58220]! hover:underline!">Inquiry Bazaar Pvt. Ltd.</a> B2B Marketplace
+                        Website Designed By <a href="https://inquirybazaar.com/" target="_blank" rel="noopener noreferrer" className="text-[#F58220]! hover:underline!">Inquiry Bazaar Pvt. Ltd.</a> B2B Marketplace
                     </p>
 
                     {/* Bottom Socials */}
