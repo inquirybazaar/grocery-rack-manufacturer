@@ -215,7 +215,7 @@ export default function Navbar() {
                             href={`https://wa.me/${WHATSAPP_NUMBER}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex-1 flex items-center justify-center gap-2 border border-green-500 text-green-600 py-3 rounded-full text-sm font-bold"
+                            className="flex-1 flex items-center justify-center gap-2 border border-green-500 text-green-600! py-3 rounded-full text-sm font-bold"
                         >
                             <FaWhatsapp size={18} />
                             WhatsApp
@@ -224,7 +224,7 @@ export default function Navbar() {
                         <Link
                             href="/contact-us"
                             onClick={() => setMobileOpen(false)}
-                            className="flex-1 flex items-center justify-center gap-2 bg-secondary text-white py-3 rounded-full text-sm font-bold"
+                            className="flex-1 flex items-center justify-center gap-2 bg-secondary text-white! py-3 rounded-full text-sm font-bold"
                         >
                             Get A Quote
                             <ArrowUpRight size={17} />
