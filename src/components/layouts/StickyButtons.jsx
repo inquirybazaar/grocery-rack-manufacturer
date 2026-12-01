@@ -17,7 +17,7 @@ export default function StickyButtons() {
 
     return (
         <>
-            <div className="fixed sm:block hidden bottom-5 right-4 z-40 flex flex-col gap-3 sm:bottom-7 sm:right-6">
+            <div className="fixed sm:flex hidden bottom-5 right-4 z-40  flex-col gap-3 sm:bottom-7 sm:right-6">
                 <a
                     href={`tel:${PHONE_NUMBER}`}
                     aria-label="Call us"
