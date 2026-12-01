@@ -48,12 +48,16 @@ export default function Navbar() {
             <nav className="container-custom h-[76px] flex items-center justify-between">
 
                 {/* LOGO */}
-                <Link href="/" className="shrink-0 h-14 w-14 flex items-center">
+                <Link href="/" className="shrink-0 flex items-center gap-2">
                     <img
                         src="/logo.webp"
                         alt="Arya Insulation Pvt. Ltd."
-                        className="w-full h-full object-contain"
+                        className="h-14 w-14 object-contain"
                     />
+                    <div>
+                        <p className="font-bold text-lg">Arya Insulation Pvt. Ltd.</p>
+                        <p className="text-xs text-gray-500">Grocery Rack Manufacturer</p>
+                    </div>
                 </Link>
 
                 {/* DESKTOP NAVIGATION */}
