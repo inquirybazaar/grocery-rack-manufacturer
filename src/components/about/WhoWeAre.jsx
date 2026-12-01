@@ -89,7 +89,7 @@ function BentoCard({ card }) {
                             alt="Arya Display grocery rack"
                             width={230}
                             height={230}
-                            className="h-[75%] w-[60%] object-contain transition-transform duration-700 group-hover:scale-110"
+                            className="w-40 h-48 sm:h-[75%] sm:w-[60%] object-contain transition-transform duration-700 group-hover:scale-110"
                         />
                     </div>
 
@@ -237,7 +237,7 @@ function BentoCard({ card }) {
 export default function WhoWeAre() {
     const [isPopupOpen, setIsPopupOpen] = useState(false);
     return (
-        <section className="bg-[#F8FAFC] px-5 py-10 md:px-10 md:py-16">
+        <section className="bg-[#F8FAFC] px-3 py-10 md:px-10 md:py-16">
             <div className="mx-auto max-w-[1440px]">
                 {/* Heading */}
                 <div className="mb-10 text-center">
@@ -257,7 +257,7 @@ export default function WhoWeAre() {
                 </div>
 
                 {/* Bento Grid */}
-                <div className="grid grid-cols-2 gap-3 md:grid-cols-5 md:gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:grid-cols-5 md:gap-3">
 
                     {cards.map((card) => (
                         <BentoCard key={card.id} card={card} />

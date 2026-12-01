@@ -52,7 +52,7 @@ export default function IndustriesSlider() {
             <div className="mx-auto max-w-[1440px] px-5 md:px-10">
 
                 {/* Header */}
-                <div className="mb-8 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                <div className="mb-8 flex justify-between gap-6 flex-row md:items-end">
 
                     <div>
                         <span className="mb-2 block text-xs font-bold uppercase tracking-[0.22em] text-[#F58220]">

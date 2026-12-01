@@ -96,13 +96,8 @@ export default function WhyChooseUs() {
                                 layout
                                 onMouseEnter={() => setActive(index)}
                                 onClick={() => setActive(index)}
-                                animate={{
-                                    flex: isActive ? 2.2 : 1,
-                                }}
-                                transition={{
-                                    duration: 0.7,
-                                    ease: [0.22, 1, 0.36, 1],
-                                }}
+                                animate={{ flex: isActive ? 2.2 : 1, }}
+                                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], }}
                                 className={`group relative flex min-h-[180px] cursor-pointer overflow-hidden rounded-2xl p-5 md:min-h-0 ${reason.color}`}
                             >
 
@@ -198,7 +193,7 @@ export default function WhyChooseUs() {
                                             transition={{
                                                 duration: 0.5,
                                             }}
-                                            className="relative ml-2 hidden w-[44%] rounded-xl md:block"
+                                            className="relative ml-2 w-[44%] rounded-xl"
                                         >
                                             <img
                                                 src={reason.image}
@@ -210,13 +205,13 @@ export default function WhyChooseUs() {
                                 </AnimatePresence>
 
                                 {/* Mobile Image */}
-                                <div className="absolute right-4 top-4 h-20 w-20 overflow-hidden rounded-lg md:hidden">
+                                {/* <div className="absolute right-4 top-4 h-20 w-20 overflow-hidden rounded-lg md:hidden">
                                     <img
                                         src={reason.image}
                                         alt={reason.title}
                                         className="h-full w-full object-contain"
                                     />
-                                </div>
+                                </div> */}
 
                             </motion.div>
                         );

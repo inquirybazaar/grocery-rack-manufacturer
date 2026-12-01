@@ -69,7 +69,7 @@ export default function HowWeWork() {
                         </p> */}
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="sm:flex hidden items-center gap-3">
                         <div className="h-px w-12 bg-[#F58220]" />
                         <span className="text-xs font-semibold uppercase tracking-widest text-[#102A43]/60">
                             Plan. Design. Manufacture. Deliver.
@@ -78,13 +78,12 @@ export default function HowWeWork() {
                 </div>
 
                 {/* Video Cards */}
-
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
 
                     {steps.map((step) => (
                         <div
                             key={step.number}
-                            className={`group relative isolate min-h-[310px] overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#102A43] shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl ${step.layout} md:min-h-[350px]`}
+                            className={`group relative isolate min-h-[250px] overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#102A43] shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl ${step.layout} md:min-h-[350px]`}
                         >
 
                             {/* Background Media */}
@@ -112,7 +111,7 @@ export default function HowWeWork() {
                             <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#102A43]/40 via-[#102A43]/15 to-[#102A43]/5 transition-all duration-500 group-hover:from-[#102A43]/90" />
 
                             {/* Top Details */}
-                            <div className="absolute left-7 right-7 top-7 z-20 flex items-center justify-between">
+                            <div className="absolute sm:left-7 sm:right-7 sm:top-7 top-2 left-2 right-2 z-20 flex items-center justify-between">
 
                                 <span className="text-sm font-bold tracking-widest text-white">
                                     / {step.number}
@@ -125,7 +124,7 @@ export default function HowWeWork() {
                             </div>
 
                             {/* Content */}
-                            <div className="absolute bottom-0 left-0 right-0 z-20 p-7 md:p-9">
+                            <div className="absolute bottom-0 left-0 right-0 z-20 p-2 sm:p-7 md:p-9">
 
                                 <div className="mb-4 h-[3px] w-10 bg-[#F58220] transition-all duration-500 group-hover:w-16" />
 

@@ -111,14 +111,14 @@ export default function Hero() {
                 <div className="flex mt-20 flex-wrap justify-center gap-4">
                     <a
                         href="/our-products"
-                        className="bg-[#F58220] hover:bg-white hover:text-[#102A43]! text-white px-8 py-4 rounded-full font-semibold transition-all duration-300"
+                        className="bg-[#F58220] hover:bg-white hover:text-[#102A43]! text-white px-5 sm:px-8 py-4 rounded-full font-semibold transition-all duration-300"
                     >
                         Explore Products
                     </a>
 
                     <a
                         href="/contact-us"
-                        className="border border-white hover:bg-white hover:text-[#102A43]! px-8 py-4 rounded-full font-semibold transition-all duration-300"
+                        className="border border-white hover:bg-white hover:text-[#102A43]! px-5 sm:px-8 py-4 rounded-full font-semibold transition-all duration-300"
                     >
                         Get A Quote
                     </a>

@@ -183,7 +183,7 @@ export default function Navbar() {
                                             {link.dropdown.map((item) => (
                                                 <Link
                                                     key={item.name}
-                                                    href={item.href}
+                                                    href={item.slug}
                                                     onClick={() => {
                                                         setMobileOpen(false);
                                                         setProductOpen(false);

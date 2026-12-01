@@ -89,7 +89,7 @@ Requirement: ${requirement}`;
     };
 
     return (
-        <section className="bg-[#F8FAFC] px-5 py-10 border border-gray-300 md:px-10">
+        <section className="bg-[#F8FAFC] px-3 py-10 border border-gray-300 md:px-10">
 
             <div className="mx-auto max-w-[1440px]">
 

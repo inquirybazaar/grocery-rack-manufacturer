@@ -64,10 +64,10 @@ export default function TestimonialsSection() {
     return (
         <section className="bg-[#E9EDF2] px-3 py-5 sm:px-6 sm:py-8">
 
-            <div className="mx-auto max-w-[1500px] bg-white rounded-2xl px-5 pb-16 pt-12 sm:px-10 md:px-12 md:pb-24 md:pt-16 lg:px-20">
+            <div className="mx-auto max-w-[1500px] bg-white rounded-2xl px-5 pb-10 pt-12 sm:px-10 md:px-12 md:pb-24 md:pt-16 lg:px-20">
 
                 {/* Image Collage + Heading */}
-                <div className="relative mx-auto h-[350px] max-w-[1100px] md:h-[440px]">
+                <div className="relative mx-auto h-[120px] max-w-[1100px] md:h-[440px]">
 
                     {/* Desktop Image Collage */}
                     <div className="absolute inset-0 hidden md:block">
@@ -85,7 +85,7 @@ export default function TestimonialsSection() {
                     </div>
 
                     {/* Mobile Image Collage */}
-                    <div className="grid h-[190px] grid-cols-4 gap-2 md:hidden">
+                    <div className="grid h-[190px] grid-cols-4 gap-2 hidden">
                         {galleryImages.slice(0, 8).map((image, index) => (
                             <div
                                 key={index}
@@ -121,7 +121,7 @@ export default function TestimonialsSection() {
                 </div>
 
                 {/* Testimonials */}
-                <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-12">
+                <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-12">
 
                     {testimonials.map((item, index) => (
                         <div key={index} className="flex flex-col bg-[#FAFAF9] border border-gray-200 p-4 rounded-2xl">
