@@ -98,7 +98,7 @@ function StatCard({ stat }) {
 export default function AboutUs() {
     return (
         <section className="py-15 bg-white">
-            <div className="max-w-[1400px] mx-auto px-5">
+            <div className="max-w-[1400px] mx-auto px-3">
                 {/* Heading */}
                 <div className="text-center mb-10">
                     <span className="text-[#F58220] text-xs font-bold tracking-[4px] uppercase">
@@ -140,7 +140,7 @@ export default function AboutUs() {
                         </div>
 
                         {/* Stats */}
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid md:grid-cols-2 gap-4">
                             {stats.map((stat, index) => (
                                 <StatCard key={index} stat={stat} />
                             ))}
