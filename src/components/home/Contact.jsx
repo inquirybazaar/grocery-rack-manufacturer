@@ -152,6 +152,8 @@ Requirement: ${requirement}`;
                                 <input
                                     type="tel"
                                     name="phone"
+                                    minlength="10"
+                                    maxlength="13"
                                     value={formData.phone}
                                     onChange={handleChange}
                                     placeholder="Enter phone number"
@@ -192,30 +194,18 @@ Requirement: ${requirement}`;
                                     required
                                     className="h-[52px] w-full rounded-lg border border-white/15 bg-[#183B59] px-4 text-sm text-white outline-none transition focus:border-[#F58220]"
                                 >
-                                    <option value="" className="">
-                                        Select Requirement
-                                    </option>
-                                    <option value="Grocery Racks" className="">
-                                        Grocery Racks
-                                    </option>
-                                    <option value="Supermarket Racks" className="">
-                                        Supermarket Racks
-                                    </option>
-                                    <option value="Gondola Racks" className="">
-                                        Gondola Racks
-                                    </option>
-                                    <option value="Wall Mounted Racks" className="">
-                                        Wall Mounted Racks
-                                    </option>
-                                    <option value="Customized Racks" className="">
-                                        Customized Racks
-                                    </option>
-                                    <option value="Bulk Order" className="">
-                                        Bulk Order
-                                    </option>
-                                    <option value="Other" className="">
-                                        Other
-                                    </option>
+                                    <option value="">Select Product</option>
+                                    <option value="Grocery Wall Racks">Grocery Wall Racks</option>
+                                    <option value="Double Sided Grocery Racks">Double Sided Grocery Racks</option>
+                                    <option value="Kirana Shop Grocery Racks">Kirana Shop Grocery Racks</option>
+                                    <option value="General & Provision Store Grocery Racks">General & Provision Store Grocery Racks</option>
+                                    <option value="Departmental Store & Mini Supermarket Grocery Racks">Departmental Store & Mini Supermarket Grocery Racks</option>
+                                    <option value="Heavy Duty Grocery Racks">Heavy Duty Grocery Racks</option>
+                                    <option value="Masala, Dry Fruit & Biscuit Grocery Racks">Masala, Dry Fruit & Biscuit Grocery Racks</option>
+                                    <option value="Fruit & Vegetable Grocery Racks">Fruit & Vegetable Grocery Racks</option>
+                                    <option value="Hanging & Display Stand Grocery Racks">Hanging & Display Stand Grocery Racks</option>
+                                    <option value="Grocery Counter, Corner & Storage Racks">Grocery Counter, Corner & Storage Racks</option>
+                                    <option value="Other">Other Requirements</option>
                                 </select>
                             </div>
 

@@ -156,7 +156,7 @@ export default function Footer() {
                         </h4>
 
                         <p className="max-w-[280px] text-sm leading-7 text-white/80">
-                            Arya Display provides quality grocery and supermarket
+                            Arya Insulation provides quality grocery and supermarket
                             shelving solutions designed to organize retail spaces
                             and improve product presentation.
                         </p>
@@ -306,7 +306,7 @@ export default function Footer() {
 
                     {/* Copyright */}
                     <p className="text-center text-xs text-white/80">
-                        © {new Date().getFullYear()} Arya Display. All Rights Reserved.
+                      Website Designed By <a href="https://inquirybazaar.com/" target="_blank" rel="noopener noreferrer" className="text-[#F58220]! hover:underline!">Inquiry Bazaar Pvt. Ltd.</a> B2B Marketplace
                     </p>
 
                     {/* Bottom Socials */}

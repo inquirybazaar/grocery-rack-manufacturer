@@ -1,6 +1,7 @@
 
 "use client";
 
+import axios from "axios";
 import React, { useState } from "react";
 import {
     FaInstagram,
@@ -69,26 +70,127 @@ const contactInfo = [
 ];
 
 export default function Contact() {
-    const [form, setForm] = useState({
+    const [formData, setFormData] = useState({
         name: "",
-        email: "",
         phone: "",
-        company: "",
-        subject: "",
+        email: "",
+        requirement: "",
+        place: "",
         message: "",
     });
 
     const [loading, setLoading] = useState(false);
+
     const [status, setStatus] = useState({
         type: "",
         message: "",
     });
 
     const handleChange = (e) => {
-        setForm({
-            ...form,
-            [e.target.name]: e.target.value,
+        const { name, value } = e.target;
+
+        setFormData((prev) => ({
+            ...prev,
+            [name]: value,
+        }));
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        if (loading) return;
+
+        setLoading(true);
+
+        setStatus({
+            type: "",
+            message: "",
         });
+
+        const { name, phone, email, requirement, place, message } = formData;
+
+        // Open WhatsApp tab during the user interaction.
+
+
+        try {
+            const websiteUrl =
+                window.location.hostname + window.location.pathname;
+
+            const formPayload = {
+                platform: websiteUrl,
+                platformEmail: EMAIL,
+                supplierToken: "6a29506d0dd27bd1398dd5f8",
+                name,
+                phone,
+                email,
+                place,
+                product: requirement,
+                message,
+            };
+
+            const { data } = await axios.post(
+                "https://brandbnalo.com/api/form/add",
+                formPayload
+            );
+
+            if (data?.success) {
+                setStatus({
+                    type: "success",
+                    message: "Your enquiry has been submitted successfully!",
+                });
+
+                const whatsappText = `Hello Arya Display!
+
+Name: ${name}
+Phone: ${phone}
+Email: ${email}
+Place: ${place}
+Requirement: ${requirement}
+Message: ${message}`;
+
+                const waUrl = `${WHATSAPP}?text=${encodeURIComponent(whatsappText)}`;
+                const whatsappTab = window.open("about:blank", "_blank");
+                // Redirect the already opened tab.
+                if (whatsappTab && !whatsappTab.closed) {
+                    whatsappTab.location.href = waUrl;
+                }
+
+                // Reset form.
+                setFormData({
+                    name: "",
+                    phone: "",
+                    email: "",
+                    requirement: "",
+                    place: "",
+                    message: "",
+                });
+
+            } else {
+                if (whatsappTab && !whatsappTab.closed) {
+                    whatsappTab.close();
+                }
+
+                setStatus({
+                    type: "error",
+                    message: data?.message || "Failed to submit enquiry. Please try again.",
+                });
+            }
+
+        } catch (error) {
+            console.error("Contact Form Error:", error);
+
+            if (whatsappTab && !whatsappTab.closed) {
+                whatsappTab.close();
+            }
+
+            setStatus({
+                type: "error",
+                message: "Something went wrong. Please try again later.",
+            });
+
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -285,7 +387,7 @@ export default function Contact() {
                                 </h3>
                             </div>
 
-                            <form className="space-y-5">
+                            <form onSubmit={handleSubmit} className="space-y-5">
                                 <div className="grid sm:grid-cols-2 gap-5">
 
                                     <div>
@@ -296,7 +398,7 @@ export default function Contact() {
                                         <input
                                             type="text"
                                             name="name"
-                                            value={form.name}
+                                            value={formData.name}
                                             onChange={handleChange}
                                             placeholder="Enter your name"
                                             required
@@ -312,7 +414,9 @@ export default function Contact() {
                                         <input
                                             type="tel"
                                             name="phone"
-                                            value={form.phone}
+                                            minlength="10"
+                                            maxlength="13"
+                                            value={formData.phone}
                                             onChange={handleChange}
                                             placeholder="Enter phone number"
                                             pattern="[+]?[0-9\s()-]{10,16}"
@@ -333,7 +437,7 @@ export default function Contact() {
                                         <input
                                             type="email"
                                             name="email"
-                                            value={form.email}
+                                            value={formData.email}
                                             onChange={handleChange}
                                             placeholder="Enter email address"
                                             required
@@ -343,15 +447,15 @@ export default function Contact() {
 
                                     <div>
                                         <label className="block text-sm font-semibold text-[#102A43] mb-2">
-                                            Company Name
+                                            Place / Company Name
                                         </label>
 
                                         <input
                                             type="text"
-                                            name="company"
-                                            value={form.company}
+                                            name="place"
+                                            value={formData.place}
                                             onChange={handleChange}
-                                            placeholder="Enter company name"
+                                            placeholder="Enter place or company name"
                                             className="w-full px-4 py-3.5 rounded-lg border border-gray-200 outline-none focus:border-[#F58220] focus:ring-2 focus:ring-[#F58220]/10 transition-all"
                                         />
                                     </div>
@@ -364,20 +468,24 @@ export default function Contact() {
                                     </label>
 
                                     <select
-                                        name="subject"
-                                        value={form.subject}
+                                        name="requirement"
+                                        value={formData.requirement}
                                         onChange={handleChange}
                                         required
                                         className="w-full px-4 py-3.5 rounded-lg border border-gray-200 bg-white outline-none focus:border-[#F58220] transition-all"
                                     >
-                                        <option value="">Select your requirement</option>
-                                        <option value="Supermarket Racks">Supermarket Racks</option>
-                                        <option value="Grocery Display Racks">Grocery Display Racks</option>
-                                        <option value="Pharmacy Racks">Pharmacy Racks</option>
-                                        <option value="Retail Display Racks">Retail Display Racks</option>
-                                        <option value="Shopping Trolleys">Shopping Trolleys</option>
-                                        <option value="Customized Racks">Customized Racks</option>
-                                        <option value="Other Enquiry">Other Enquiry</option>
+                                        <option value="">Select Product</option>
+                                        <option value="Grocery Wall Racks">Grocery Wall Racks</option>
+                                        <option value="Double Sided Grocery Racks">Double Sided Grocery Racks</option>
+                                        <option value="Kirana Shop Grocery Racks">Kirana Shop Grocery Racks</option>
+                                        <option value="General & Provision Store Grocery Racks">General & Provision Store Grocery Racks</option>
+                                        <option value="Departmental Store & Mini Supermarket Grocery Racks">Departmental Store & Mini Supermarket Grocery Racks</option>
+                                        <option value="Heavy Duty Grocery Racks">Heavy Duty Grocery Racks</option>
+                                        <option value="Masala, Dry Fruit & Biscuit Grocery Racks">Masala, Dry Fruit & Biscuit Grocery Racks</option>
+                                        <option value="Fruit & Vegetable Grocery Racks">Fruit & Vegetable Grocery Racks</option>
+                                        <option value="Hanging & Display Stand Grocery Racks">Hanging & Display Stand Grocery Racks</option>
+                                        <option value="Grocery Counter, Corner & Storage Racks">Grocery Counter, Corner & Storage Racks</option>
+                                        <option value="Other">Other Requirements</option>
                                     </select>
                                 </div>
 
@@ -388,7 +496,7 @@ export default function Contact() {
 
                                     <textarea
                                         name="message"
-                                        value={form.message}
+                                        value={formData.message}
                                         onChange={handleChange}
                                         rows="4"
                                         placeholder="Tell us about your requirements..."
@@ -398,10 +506,12 @@ export default function Contact() {
                                 </div>
 
                                 {status.message && (
-                                    <div className={`p-4 rounded-lg text-sm ${status.type === "success"
-                                        ? "bg-green-50 text-green-700"
-                                        : "bg-red-50 text-red-600"
-                                        }`}>
+                                    <div
+                                        className={`p-4 rounded-lg text-sm font-medium ${status.type === "success"
+                                            ? "bg-green-50 text-green-700 border border-green-200"
+                                            : "bg-red-50 text-red-600 border border-red-200"
+                                            }`}
+                                    >
                                         {status.message}
                                     </div>
                                 )}
@@ -411,8 +521,17 @@ export default function Contact() {
                                     disabled={loading}
                                     className="w-full flex items-center justify-center gap-3 bg-[#F58220] text-white py-4 rounded-lg font-bold hover:bg-[#102A43] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                                 >
-                                    {loading ? "Submitting..." : "Submit Your Enquiry"}
-                                    {!loading && <FaPaperPlane />}
+                                    {loading ? (
+                                        <>
+                                            <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                                            Submitting...
+                                        </>
+                                    ) : (
+                                        <>
+                                            Submit Your Enquiry
+                                            <FaPaperPlane />
+                                        </>
+                                    )}
                                 </button>
                             </form>
                         </div>

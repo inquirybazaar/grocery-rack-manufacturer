@@ -294,10 +294,12 @@ Contact: ${phone}`;
                                 <input
                                     type="tel"
                                     name="phone"
+                                    minlength="10"
+                                    maxlength="13"
                                     value={form.phone}
                                     onChange={handleChange}
                                     placeholder="Phone number"
-                                    pattern="[+]?[0-9\s-]{10,15}"
+                                    pattern="[+]?[0-9\s-]{10,13}"
                                     required
                                     className="w-full px-4 py-3 rounded-lg border border-gray-200 outline-none focus:border-orange-500 transition"
                                 />
