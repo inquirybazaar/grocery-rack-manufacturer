@@ -42,9 +42,9 @@ export default function About() {
 
                     </nav>
 
-                    <h1 className="text-4xl mt-4 font-semibold tracking-tight text-white md:text-6xl lg:text-7xl">
+                    <h2 className="text-4xl mt-4 font-semibold tracking-tight text-white md:text-6xl lg:text-7xl">
                         About <span className="text-[#F58220]">Us</span>
-                    </h1>
+                    </h2>
                 </div>
 
             </section>

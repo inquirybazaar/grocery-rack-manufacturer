@@ -16,9 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Arya Insulation Pvt. Ltd. | Grocery Rack Manufacturer",
+  title: "Grocery Rack Manufacturer in Delhi | Arya Insulation",
   description:
-    "Arya Insulation Pvt. Ltd. manufactures premium supermarket racks, grocery display racks, retail shelving and customized storage solutions.",
+    "Grocery rack manufacturer in Delhi for kirana, provision and departmental stores. Wall, double-sided, heavy-duty and fruit racks, supplied across India.",
 };
 
 export default function RootLayout({ children }) {
