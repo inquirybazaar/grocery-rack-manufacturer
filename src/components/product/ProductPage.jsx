@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import "swiper/css";
 import { FaWhatsapp } from "react-icons/fa";
+import Popup from "../layouts/Popup";
 
 const applications = [
     { name: "Grocery Stores", icon: ShoppingBasket, },
@@ -40,7 +41,7 @@ const applications = [
 
 export default function ProductPage({ product, category, relatedProducts }) {
     const [activeApplication, setActiveApplication] = useState(0);
-
+    const [isPopupOpen, setIsPopupOpen] = useState(false);
     const whatsappLink = `https://wa.me/918587901795?text=${encodeURIComponent(
         `Hello Arya Display, I am interested in ${product.name}. Please share product details and quotation.`
     )}`;
@@ -157,15 +158,12 @@ export default function ProductPage({ product, category, relatedProducts }) {
                             <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
 
                                 {/* Get Quote */}
-                                <Link
-                                    href={whatsappLink}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
+                                <button onClick={() => setIsPopupOpen(true)}
                                     className="group flex h-14 items-center justify-center gap-2 rounded-xl bg-[#102A43] px-3 text-xs font-bold text-white! transition-all duration-300 hover:bg-[#F58220] hover:text-[#102A43]"
                                 >
                                     Get Quote Now
                                     <ArrowUpRight size={17} />
-                                </Link>
+                                </button>
 
                                 {/* Call */}
                                 <a
@@ -546,6 +544,11 @@ export default function ProductPage({ product, category, relatedProducts }) {
                     </Swiper>
                 </div>
             </section>
+
+            <Popup
+                isOpen={isPopupOpen}
+                onClose={() => setIsPopupOpen(false)}
+            />
         </main>
     );
 }

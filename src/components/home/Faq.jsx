@@ -4,6 +4,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Plus, Minus, ArrowUpRight, MessageCircle, Headset } from "lucide-react";
+import Popup from "../layouts/Popup";
 
 const faqs = [
     {
@@ -45,6 +46,7 @@ const faqs = [
 
 export default function FAQSection() {
     const [activeIndex, setActiveIndex] = useState(0);
+    const [isPopupOpen, setIsPopupOpen] = useState(false);
 
     return (
         <section className="bg-[#F8FAFC] px-5 py-10 md:px-10 md:py-16">
@@ -85,16 +87,16 @@ export default function FAQSection() {
                                             </span>
 
                                             <h3 className={`text-base font-semibold transition-colors md:text-lg ${isOpen
-                                                    ? "text-[#F58220]"
-                                                    : "text-[#102A43]"
+                                                ? "text-[#F58220]"
+                                                : "text-[#102A43]"
                                                 }`}>
                                                 {faq.question}
                                             </h3>
                                         </div>
 
                                         <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all ${isOpen
-                                                ? "bg-[#F58220] text-white"
-                                                : "bg-[#E2E8F0] text-[#102A43]"
+                                            ? "bg-[#F58220] text-white"
+                                            : "bg-[#E2E8F0] text-[#102A43]"
                                             }`}>
                                             {isOpen ? (
                                                 <Minus size={17} />
@@ -106,8 +108,8 @@ export default function FAQSection() {
 
                                     <div
                                         className={`grid transition-all duration-300 ease-in-out ${isOpen
-                                                ? "grid-rows-[1fr] opacity-100"
-                                                : "grid-rows-[0fr] opacity-0"
+                                            ? "grid-rows-[1fr] opacity-100"
+                                            : "grid-rows-[0fr] opacity-0"
                                             }`}
                                     >
                                         <div className="overflow-hidden">
@@ -169,16 +171,16 @@ export default function FAQSection() {
                                 ))}
                             </div>
 
-                            <Link
-                                href="/contact"
+                            <button
+                                onClick={() => setIsPopupOpen(true)}
                                 className="mt-9 flex w-full items-center justify-between rounded-xl bg-[#F58220] px-5 py-4 text-sm font-semibold text-[#102A43] transition-all duration-300 hover:bg-white"
                             >
                                 Get a Free Quote
                                 <ArrowUpRight size={19} />
-                            </Link>
+                            </button>
 
                             <a
-                                href="https://wa.me/91XXXXXXXXXX"
+                                href="https://wa.me/918587901795"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl text-white! border border-white/20 px-5 py-4 text-sm font-medium text-white transition hover:bg-white/10"
@@ -196,6 +198,11 @@ export default function FAQSection() {
                 </div>
 
             </div>
+
+            <Popup
+                isOpen={isPopupOpen}
+                onClose={() => setIsPopupOpen(false)}
+            />
         </section>
     );
 }

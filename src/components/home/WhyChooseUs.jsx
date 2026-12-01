@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 
 const reasons = [
     {
@@ -131,7 +132,7 @@ export default function WhyChooseUs() {
                                                 </motion.p>
                                             </AnimatePresence>
 
-                                            <div className="mt-auto flex items-center gap-2">
+                                            <Link href="/about-us" className="mt-auto flex items-center gap-2">
                                                 <span className="text-[12px] font-semibold text-[#102A43]">
                                                     Read More
                                                 </span>
@@ -139,7 +140,7 @@ export default function WhyChooseUs() {
                                                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F58220] text-white">
                                                     <ArrowUpRight size={14} />
                                                 </span>
-                                            </div>
+                                            </Link>
                                         </>
                                     ) : (
                                         <>

@@ -162,7 +162,7 @@ export default function Footer() {
                         </p>
 
                         <Link
-                            href="/about"
+                            href="/about-us"
                             className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-white transition hover:text-[#F58220]"
                         >
                             Know More <FaArrowRight size={11} />

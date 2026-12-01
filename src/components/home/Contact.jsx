@@ -8,6 +8,7 @@ import {
     FaInstagram,
     FaYoutube,
 } from "react-icons/fa";
+import axios from "axios";
 
 export default function ContactFormSection() {
     const [formData, setFormData] = useState({
@@ -17,6 +18,11 @@ export default function ContactFormSection() {
         requirement: "",
     });
 
+    const EMAIL = "aryaindustry36@gmail.com";
+    const WHATSAPP = "https://wa.me/918587901795";
+    const [loading, setLoading] = useState(false);
+    const [status, setStatus] = useState("");
+
     const handleChange = (e) => {
         setFormData({
             ...formData,
@@ -24,20 +30,62 @@ export default function ContactFormSection() {
         });
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
-        const message = `Hello Arya Display!
+        if (loading) return;
 
-Name: ${formData.name}
-Phone: ${formData.phone}
-Email: ${formData.email}
-Requirement: ${formData.requirement}`;
+        setLoading(true);
+        setStatus("Sending...");
 
-        window.open(
-            `https://wa.me/918587901795?text=${encodeURIComponent(message)}`,
-            "_blank"
-        );
+        const { name, phone, email, requirement } = formData;
+
+        try {
+            const webisteUrl = window.location.hostname + window.location.pathname;
+            const formPayload = {
+                platform: webisteUrl,
+                platformEmail: EMAIL,
+                supplierToken: "6a29506d0dd27bd1398dd5f8",
+                name,
+                phone,
+                email,
+                place: "N/A",
+                product: requirement,
+                message: requirement,
+            };
+
+            const { data } = await axios.post("https://brandbnalo.com/api/form/add", formPayload);
+
+            if (data?.success) {
+                setStatus("Enquiry sent successfully!");
+                const whatsappText = `Hello Arya Display!
+
+Name: ${name}
+Phone: ${phone}
+Email: ${email}
+Requirement: ${requirement}`;
+
+                const waUrl = `${WHATSAPP}?text=${encodeURIComponent(whatsappText)}`;
+                setFormData({
+                    name: "",
+                    phone: "",
+                    email: "",
+                    requirement: "",
+                });
+
+                setTimeout(() => { window.open(waUrl, "_blank"); }, 1000);
+                setTimeout(() => { onClose(); setStatus(""); }, 3000);
+            } else {
+                setStatus("Failed to send. Please try again.");
+            }
+
+        } catch (error) {
+            console.log(error);
+            setStatus("Server error. Try again later.");
+
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -91,7 +139,7 @@ Requirement: ${formData.requirement}`;
                                     onChange={handleChange}
                                     placeholder="Enter your name"
                                     required
-                                    className="h-[52px] w-full rounded-lg border border-white/15 bg-white/10 px-4 text-sm text-white outline-none placeholder:text-white/35 transition focus:border-[#F58220] focus:bg-white/15"
+                                    className="h-[52px] w-full rounded-lg border border-white/15 bg-white/10 px-4 text-sm text-white outline-none placeholder:text-white/50 transition focus:border-[#F58220] focus:bg-white/15"
                                 />
                             </div>
 
@@ -110,7 +158,7 @@ Requirement: ${formData.requirement}`;
                                     required
                                     pattern="[0-9+\-\s()]{10,18}"
                                     title="Please enter a valid phone number"
-                                    className="h-[52px] w-full rounded-lg border border-white/15 bg-white/10 px-4 text-sm text-white outline-none placeholder:text-white/35 transition focus:border-[#F58220] focus:bg-white/15"
+                                    className="h-[52px] w-full rounded-lg border border-white/15 bg-white/10 px-4 text-sm text-white outline-none placeholder:text-white/50 transition focus:border-[#F58220] focus:bg-white/15"
                                 />
                             </div>
 
@@ -127,7 +175,7 @@ Requirement: ${formData.requirement}`;
                                     onChange={handleChange}
                                     placeholder="Enter your email"
                                     required
-                                    className="h-[52px] w-full rounded-lg border border-white/15 bg-white/10 px-4 text-sm text-white outline-none placeholder:text-white/35 transition focus:border-[#F58220] focus:bg-white/15"
+                                    className="h-[52px] w-full rounded-lg border border-white/15 bg-white/10 px-4 text-sm text-white outline-none placeholder:text-white/50 transition focus:border-[#F58220] focus:bg-white/15"
                                 />
                             </div>
 
@@ -144,28 +192,28 @@ Requirement: ${formData.requirement}`;
                                     required
                                     className="h-[52px] w-full rounded-lg border border-white/15 bg-[#183B59] px-4 text-sm text-white outline-none transition focus:border-[#F58220]"
                                 >
-                                    <option value="" className="text-gray-900">
+                                    <option value="" className="">
                                         Select Requirement
                                     </option>
-                                    <option value="Grocery Racks" className="text-gray-900">
+                                    <option value="Grocery Racks" className="">
                                         Grocery Racks
                                     </option>
-                                    <option value="Supermarket Racks" className="text-gray-900">
+                                    <option value="Supermarket Racks" className="">
                                         Supermarket Racks
                                     </option>
-                                    <option value="Gondola Racks" className="text-gray-900">
+                                    <option value="Gondola Racks" className="">
                                         Gondola Racks
                                     </option>
-                                    <option value="Wall Mounted Racks" className="text-gray-900">
+                                    <option value="Wall Mounted Racks" className="">
                                         Wall Mounted Racks
                                     </option>
-                                    <option value="Customized Racks" className="text-gray-900">
+                                    <option value="Customized Racks" className="">
                                         Customized Racks
                                     </option>
-                                    <option value="Bulk Order" className="text-gray-900">
+                                    <option value="Bulk Order" className="">
                                         Bulk Order
                                     </option>
-                                    <option value="Other" className="text-gray-900">
+                                    <option value="Other" className="">
                                         Other
                                     </option>
                                 </select>
@@ -173,10 +221,10 @@ Requirement: ${formData.requirement}`;
 
                             {/* Submit Button */}
                             <button
-                                type="submit"
-                                className="group flex h-[52px] items-center justify-center gap-3 rounded-lg bg-[#F58220] px-5 text-sm font-bold text-[#102A43] transition-all duration-300 hover:bg-white"
+                                type="submit" disabled={loading}
+                                className="group flex h-[52px] items-center justify-center gap-3 rounded-lg bg-[#F58220] px-5 text-sm font-bold text-white! hover:text-[#102A43]! transition-all duration-300 hover:bg-white"
                             >
-                                Send Enquiry
+                                {loading ? "Sending..." : "Send Enquiry"}
                                 <ArrowUpRight
                                     size={18}
                                     className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
@@ -194,6 +242,17 @@ Requirement: ${formData.requirement}`;
                                 <Send size={13} className="text-[#F58220]" />
                                 Get in touch with our team for customized rack solutions.
                             </div>
+
+                            {status && (
+                                <p className={`text-sm font-semibold ${status.includes("successfully")
+                                    ? "text-green-600"
+                                    : status === "Sending..."
+                                        ? "text-orange-500"
+                                        : "text-red-500"
+                                    }`}>
+                                    {status}
+                                </p>
+                            )}
 
                             {/* Social Media Buttons */}
                             <div className="flex items-center gap-3">

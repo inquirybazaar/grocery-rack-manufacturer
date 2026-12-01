@@ -14,6 +14,7 @@ import {
 import { FaWhatsapp } from "react-icons/fa";
 import { products } from "@/utils/data";
 import { usePathname } from "next/navigation";
+import Popup from "./Popup";
 
 const navLinks = [
     { name: "Home", href: "/" },
@@ -33,7 +34,7 @@ const WHATSAPP_NUMBER = "918587901795";
 
 export default function Navbar() {
     const pathName = usePathname()
-
+    const [isPopupOpen, setIsPopupOpen] = useState(false);
     if (pathName.startsWith("/admin")) {
         return null;
     }
@@ -119,8 +120,7 @@ export default function Navbar() {
                     </a>
 
                     {/* GET QUOTE */}
-                    <Link
-                        href="/contact-us"
+                    <button onClick={() => setIsPopupOpen(true)}
                         className="group flex items-center gap-3 bg-secondary hover:bg-primary text-white! px-5 h-11 rounded-full transition-all duration-300"
                     >
                         <span className="text-[13px] font-bold whitespace-nowrap">
@@ -131,7 +131,7 @@ export default function Navbar() {
                             size={17}
                             className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                         />
-                    </Link>
+                    </button>
 
                 </div>
 
@@ -231,6 +231,10 @@ export default function Navbar() {
                 </div>
             </div>
 
+            <Popup
+                isOpen={isPopupOpen}
+                onClose={() => setIsPopupOpen(false)}
+            />
         </header>
     );
 }

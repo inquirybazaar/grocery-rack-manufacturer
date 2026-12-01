@@ -1,10 +1,11 @@
 
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import Popup from "../layouts/Popup";
 
 const cards = [
     {
@@ -23,7 +24,7 @@ const cards = [
     {
         id: 3,
         type: "imageText",
-       image: "/categories/1.webp",
+        image: "/categories/1.webp",
         eyebrow: "OUR EXPERTISE",
         title: "Built for Strength. Designed for Retail.",
     },
@@ -36,7 +37,7 @@ const cards = [
     {
         id: 5,
         type: "imageText",
-       image: "/categories/5.webp",
+        image: "/categories/5.webp",
         eyebrow: "SMART SOLUTIONS",
         title: "Making Every Retail Space Count.",
     },
@@ -51,7 +52,7 @@ const cards = [
     {
         id: 7,
         type: "image",
-      image: "/categories/9.webp",
+        image: "/categories/9.webp",
         alt: "Supermarket rack installation",
     },
     {
@@ -234,6 +235,7 @@ function BentoCard({ card }) {
 }
 
 export default function WhoWeAre() {
+    const [isPopupOpen, setIsPopupOpen] = useState(false);
     return (
         <section className="bg-[#F8FAFC] px-5 py-10 md:px-10 md:py-16">
             <div className="mx-auto max-w-[1440px]">
@@ -275,16 +277,21 @@ export default function WhoWeAre() {
                         </p>
                     </div>
 
-                    <Link
-                        href="/contact-us"
+                    <button
+                        onClick={() => setIsPopupOpen(true)}
                         className="inline-flex items-center gap-3 rounded-full bg-[#102A43] px-6 py-3 text-sm font-semibold text-white! transition hover:bg-[#F58220] hover:text-[#102A43]"
                     >
                         Get in Touch
                         <ArrowUpRight size={17} />
-                    </Link>
+                    </button>
 
                 </div>
             </div>
+
+            <Popup
+                isOpen={isPopupOpen}
+                onClose={() => setIsPopupOpen(false)}
+            />
         </section>
     );
 }
