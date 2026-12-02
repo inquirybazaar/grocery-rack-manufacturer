@@ -11,7 +11,7 @@ const cards = [
     {
         id: 1,
         type: "experience",
-        years: "10+",
+        years: "15+",
         label: "Years of Experience",
         image: "/products/7.webp",
     },

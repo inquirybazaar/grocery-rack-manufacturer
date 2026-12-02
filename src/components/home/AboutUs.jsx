@@ -14,7 +14,7 @@ const stats = [
     {
         icon: Award,
         label: "Years of Excellence",
-        value: 10,
+        value: 15,
         suffix: "+",
         description: "Experience that defines quality.",
     },

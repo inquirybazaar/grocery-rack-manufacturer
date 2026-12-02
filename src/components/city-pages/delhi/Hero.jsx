@@ -6,27 +6,27 @@ import { MapPin, Check, ArrowRight } from "lucide-react";
 
 export default function CityHero() {
     return (
-        <section className="relative isolate min-h-[750px] overflow-hidden bg-[#102A43]">
+        <section className="relative isolate min-h-[500px] overflow-hidden bg-[#102A43]">
 
             {/* Background Image */}
             <div
                 className="absolute inset-0 -z-20 bg-cover bg-center"
-                style={{ backgroundImage: "url('/images/delhi-grocery-hero.webp')", }}
+                style={{ backgroundImage: "url('/categories/1.webp')", }}
             />
 
             {/* Dark Overlay */}
-            <div className="absolute inset-0 -z-10 bg-[#08172B]/85" />
+            <div className="absolute inset-0 -z-10 bg-[#08172B]/55" />
 
             {/* Gradient Overlay */}
-            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#08172B]/95 via-[#102A43]/80 to-[#102A43]/45" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#08172B]/25 via-[#102A43]/10 to-[#102A43]/5" />
 
-            <div className="mx-auto grid max-w-[1500px] grid-cols-1 items-center gap-12 px-5 py-16 md:px-10 lg:min-h-[750px] lg:grid-cols-[1.2fr_0.8fr] lg:gap-16 lg:py-12">
+            <div className="mx-auto grid max-w-[1500px] grid-cols-1 items-center gap-12 px-5 py-16 md:px-10 lg:min-h-[500px] lg:grid-cols-[1.2fr_0.8fr] lg:gap-16 lg:py-12">
 
                 {/* LEFT CONTENT */}
                 <div className="text-white">
 
                     {/* Location Badge */}
-                    <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur-md">
+                    <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur-md">
                         <MapPin size={17} className="text-[#F58220]" />
                         Serving all of Delhi
                     </div>
@@ -40,14 +40,6 @@ export default function CityHero() {
 
                     <p className="mt-7 max-w-[750px] text-lg font-medium leading-relaxed text-white/90 md:text-xl">
                         Grocery racks that carry atta bags, oil tins and rice sacks without bending, with every shelf's load rating written on your quote.
-                    </p>
-
-                    <p className="mt-6 max-w-[760px] text-sm leading-[1.9] text-white/65 md:text-base">
-                        Delhi provision stores move a lot of weight every day:
-                        10 kg atta bags, 15-litre oil tins, 25 kg rice sacks.
-                        Arya Insulation builds grocery racks with shelves rated
-                        for that load, makes them in its own factory and fits
-                        them anywhere in Delhi.
                     </p>
 
                     {/* Benefits */}
@@ -69,15 +61,13 @@ export default function CityHero() {
 
                     </div>
 
-                    {/* Reviews */}
                     <p className="mt-8 text-sm font-medium text-white/80">
                         [4.X★] from [X] Google reviews · [X]+ Delhi grocery stores fitted
                     </p>
-
                 </div>
 
                 {/* RIGHT FORM */}
-                <div className="w-full rounded-2xl bg-white p-5 shadow-2xl sm:p-8">
+                <div className="w-full rounded-2xl bg-white p-5 shadow-2xl sm:p-6">
 
                     <h2 className="text-2xl font-extrabold text-[#102A43]">
                         Get a Grocery Rack Quote
@@ -87,31 +77,33 @@ export default function CityHero() {
                         Takes 30 seconds. We call back within 2 hours.
                     </p>
 
-                    <form className="mt-6 space-y-5">
-                        {/* Name */}
-                        <div>
-                            <label className="mb-2 block text-sm font-semibold text-[#102A43]">
-                                Name
-                            </label>
-                            <input
-                                type="text"
-                                placeholder="Enter your name"
-                                required
-                                className="h-[54px] w-full rounded-lg border border-gray-300 px-4 text-sm outline-none transition focus:border-[#F58220] focus:ring-2 focus:ring-[#F58220]/15"
-                            />
-                        </div>
+                    <form className="mt-6 space-y-4">
+                        <div className="grid grid-cols-2 gap-3">
+                            {/* Name */}
+                            <div>
+                                <label className="mb-2 block text-sm font-semibold text-[#102A43]">
+                                    Name
+                                </label>
+                                <input
+                                    type="text"
+                                    placeholder="Enter your name"
+                                    required
+                                    className="h-[54px] w-full rounded-lg border border-gray-300 px-4 text-sm outline-none transition focus:border-[#F58220] focus:ring-2 focus:ring-[#F58220]/15"
+                                />
+                            </div>
 
-                        {/* Mobile */}
-                        <div>
-                            <label className="mb-2 block text-sm font-semibold text-[#102A43]">
-                                Mobile / WhatsApp number
-                            </label>
-                            <input
-                                type="tel"
-                                placeholder="Enter mobile number"
-                                required
-                                className="h-[54px] w-full rounded-lg border border-gray-300 px-4 text-sm outline-none transition focus:border-[#F58220] focus:ring-2 focus:ring-[#F58220]/15"
-                            />
+                            {/* Mobile */}
+                            <div>
+                                <label className="mb-2 block text-sm font-semibold text-[#102A43]">
+                                    Mobile / WhatsApp number
+                                </label>
+                                <input
+                                    type="tel"
+                                    placeholder="Enter mobile number"
+                                    required
+                                    className="h-[54px] w-full rounded-lg border border-gray-300 px-4 text-sm outline-none transition focus:border-[#F58220] focus:ring-2 focus:ring-[#F58220]/15"
+                                />
+                            </div>
                         </div>
 
                         {/* Area + Shop Size */}
