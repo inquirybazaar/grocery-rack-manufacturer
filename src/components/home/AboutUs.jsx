@@ -59,13 +59,13 @@ function StatCard({ stat }) {
 
             {/* Background Number */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
-                <span className="text-[140px] font-extrabold text-[#102A43]/[0.095] leading-none tracking-tight">
+                <span className="text-[90px] md:text-[140px] font-extrabold text-[#102A43]/[0.095] leading-none tracking-tight">
                     {stat.value}
                 </span>
             </div>
 
             {/* Icon */}
-            <div className="relative z-10 w-14 h-14 bg-white border border-[#E9E2D9] shadow-md rounded-2xl flex items-center justify-center mb-2 group-hover:-translate-y-1 transition-transform duration-300">
+            <div className="relative z-10 w-12 h-12 md:w-14 md:h-14 bg-white border border-[#E9E2D9] shadow-md rounded-2xl flex items-center justify-center mb-2 group-hover:-translate-y-1 transition-transform duration-300">
                 <Icon
                     size={29}
                     strokeWidth={1.6}
@@ -100,7 +100,7 @@ export default function AboutUs() {
         <section className="py-15 bg-white">
             <div className="max-w-[1400px] mx-auto px-3">
                 {/* Heading */}
-                <div className="text-center mb-10">
+                <div className="text-center mb-5 md:mb-10">
                     <span className="text-[#F58220] text-xs font-bold tracking-[4px] uppercase">
                         About Us
                     </span>
@@ -140,7 +140,7 @@ export default function AboutUs() {
                         </div>
 
                         {/* Stats */}
-                        <div className="grid md:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-2 gap-4">
                             {stats.map((stat, index) => (
                                 <StatCard key={index} stat={stat} />
                             ))}
@@ -152,7 +152,7 @@ export default function AboutUs() {
                         {/* Mission & Vision */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             {/* Mission */}
-                            <div className="bg-[#FAFAF9] border border-[#E9E2D9] rounded-2xl p-6 min-h-[260px] flex flex-col justify-between hover:shadow-lg transition-all duration-300 group">
+                            <div className="bg-[#FAFAF9] border border-[#E9E2D9] rounded-2xl md:p-6 p-3 flex flex-col justify-between hover:shadow-lg transition-all duration-300 group">
                                 <div className="w-12 h-12 bg-white border border-[#E9E2D9] rounded-xl flex items-center justify-center">
                                     <Target
                                         size={25}
@@ -160,7 +160,7 @@ export default function AboutUs() {
                                     />
                                 </div>
 
-                                <div>
+                                <div className="mt-3">
                                     <h3 className="text-2xl font-bold text-[#102A43] mb-3">
                                         Our Mission
                                     </h3>
@@ -175,7 +175,7 @@ export default function AboutUs() {
                             </div>
 
                             {/* Vision */}
-                            <div className="bg-[#FAFAF9] border border-[#E9E2D9] rounded-2xl p-6 min-h-[260px] flex flex-col justify-between hover:shadow-lg transition-all duration-300 group">
+                            <div className="bg-[#FAFAF9] border border-[#E9E2D9] rounded-2xl md:p-6 p-3 flex flex-col justify-between hover:shadow-lg transition-all duration-300 group">
                                 <div className="w-12 h-12 bg-white border border-[#E9E2D9] rounded-xl flex items-center justify-center">
                                     <Eye
                                         size={25}
@@ -183,7 +183,7 @@ export default function AboutUs() {
                                     />
                                 </div>
 
-                                <div>
+                                <div className="mt-3">
                                     <h3 className="text-2xl font-bold text-[#102A43] mb-3">
                                         Our Vision
                                     </h3>

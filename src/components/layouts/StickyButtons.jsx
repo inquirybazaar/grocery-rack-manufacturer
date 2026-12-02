@@ -38,7 +38,7 @@ export default function StickyButtons() {
                 </a>
             </div>
 
-            <div className="fixed -bottom-1 left-0 right-0 z-50 border-t border-[#102A43]/10 bg-white shadow-[0_-3px_15px_rgba(16,42,67,0.15)] sm:hidden">
+            <div className="fixed px-1 -bottom-1 left-0 right-0 z-50 border-t border-[#102A43]/10 bg-white shadow-[0_-3px_15px_rgba(16,42,67,0.15)] sm:hidden">
                 <div className="flex items-center justify-between px-1 py-3">
 
                     {/* Navigation */}

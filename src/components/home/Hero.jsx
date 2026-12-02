@@ -71,14 +71,12 @@ export default function Hero() {
     return (
         <section
             key={currentSlide}
-            className="relative min-h-[85vh] flex items-center justify-center overflow-hidden"
+            className="relative h-[60vh] lg:h-[85vh] flex items-center justify-center overflow-hidden"
         >
             {/* Zooming Background */}
             <div
                 className="absolute inset-0 bg-cover bg-center animate-hero-zoom"
-                style={{
-                    backgroundImage: `url(${slide.bgImg})`,
-                }}
+                style={{ backgroundImage: `url(${slide.bgImg})`, }}
             />
 
             {/* Overlay */}

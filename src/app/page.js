@@ -15,8 +15,8 @@ export default function page() {
   return (
     <>
       <Hero />
-      <AboutUs />
       <CategorySection />
+      <AboutUs />
       <YoutubeShowcase />
       <ProductSlider />
       <WhyChooseUs />

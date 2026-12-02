@@ -3,13 +3,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { products } from "@/utils/data";
+import { ArrowRightCircle } from "lucide-react";
 
 export default function CategorySection() {
     return (
-        <section className="py-16 bg-[#F5F7FA]">
-            <div className="max-w-[1500px] mx-auto px-5">
+        <section className="md:py-16 py-10 bg-[#F5F7FA]">
+            <div className="max-w-[1500px] mx-auto px-3">
                 {/* Heading */}
-                <div className="text-center mb-10">
+                <div className="text-center mb-5 md:mb-10">
                     <p className="text-[#F58220] font-bold tracking-[3px] text-sm uppercase mb-1">
                         Explore Our Categories
                     </p>
@@ -23,7 +24,7 @@ export default function CategorySection() {
                 </div>
 
                 {/* Category Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 md:gap-5">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 md:gap-5">
 
                     {products.map((category, index) => (
                         <Link
@@ -40,7 +41,11 @@ export default function CategorySection() {
                                     height={1254}
                                     className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                                 />
+                                <div className="absolute top-2 right-2 text-[#F58220] opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300">
+                                    <ArrowRightCircle className="transition-transform rotate-[-45deg] duration-300 md:group-hover:rotate-[-45deg]" />
+                                </div>
                             </div>
+
 
                             {/* Name */}
                             <div className="px-1 py-2 text-center border-t border-gray-100">

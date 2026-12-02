@@ -1,8 +1,14 @@
 
 "use client";
 
-import { User } from "lucide-react";
-import React from "react";
+import { User, ChevronLeft, ChevronRight } from "lucide-react";
+import React, { useRef } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Pagination, Navigation } from "swiper/modules";
+
+import "swiper/css";
+import "swiper/css/pagination";
+import "swiper/css/navigation";
 
 const galleryImages = [
     { src: "/categories/11.webp", className: "left-[7%] top-[22%] h-[150px] w-[106px]" },
@@ -21,25 +27,29 @@ const galleryImages = [
 
 const testimonials = [
     {
-        quote:
-            "The grocery racks transformed our store completely. The quality, finish and space utilization are exactly what we needed.",
+        quote: "The grocery racks transformed our store completely. The quality, finish and space utilization are exactly what we needed.",
         name: "Rahul Sharma",
         role: "Supermarket Owner",
-        avatar: "/images/testimonials/customer-1.jpg",
     },
     {
-        quote:
-            "Excellent rack quality and professional service. Their shelving solutions helped us organize our products much better.",
+        quote: "Excellent rack quality and professional service. Their shelving solutions helped us organize our products much better.",
         name: "Amit Verma",
         role: "Retail Store Owner",
-        avatar: "/images/testimonials/customer-2.jpg",
     },
     {
-        quote:
-            "From planning to installation, the entire process was smooth. The racks are sturdy, functional and look fantastic.",
+        quote: "From planning to installation, the entire process was smooth. The racks are sturdy, functional and look fantastic.",
         name: "Vikas Gupta",
         role: "Grocery Business Owner",
-        avatar: "/images/testimonials/customer-3.jpg",
+    },
+    {
+        quote: "Their customized display racks helped us utilize every corner of our retail store. Great design and excellent finishing.",
+        name: "Sandeep Kumar",
+        role: "Retail Business Owner",
+    },
+    {
+        quote: "A reliable manufacturing team with excellent product quality. We are very happy with the shelving solutions provided.",
+        name: "Manish Agarwal",
+        role: "Departmental Store Owner",
     },
 ];
 
@@ -61,10 +71,12 @@ function StarRating() {
 }
 
 export default function TestimonialsSection() {
+    const prevRef = useRef(null);
+    const nextRef = useRef(null);
+
     return (
         <section className="bg-[#E9EDF2] px-3 py-5 sm:px-6 sm:py-8">
-
-            <div className="mx-auto max-w-[1500px] bg-white rounded-2xl px-5 pb-10 pt-12 sm:px-10 md:px-12 md:pb-24 md:pt-16 lg:px-20">
+            <div className="mx-auto max-w-[1500px] rounded-2xl bg-white px-5 pb-10 pt-12 sm:px-10 md:px-12 md:pb-14 md:pt-16 lg:px-20">
 
                 {/* Image Collage + Heading */}
                 <div className="relative mx-auto h-[120px] max-w-[1100px] md:h-[440px]">
@@ -72,30 +84,14 @@ export default function TestimonialsSection() {
                     {/* Desktop Image Collage */}
                     <div className="absolute inset-0 hidden md:block">
                         {galleryImages.map((image, index) => (
-                            <div key={index}
-                                className={`absolute rounded-[18px] ${image.className}`}
+                            <div
+                                key={index}
+                                className={`absolute overflow-hidden rounded-[18px] ${image.className}`}
                             >
                                 <img
                                     src={image.src}
                                     alt="Supermarket shelving and grocery rack installation"
                                     className="h-full w-full object-cover transition-transform duration-700 hover:scale-110"
-                                />
-                            </div>
-                        ))}
-                    </div>
-
-                    {/* Mobile Image Collage */}
-                    <div className="grid h-[190px] grid-cols-4 gap-2 hidden">
-                        {galleryImages.slice(0, 8).map((image, index) => (
-                            <div
-                                key={index}
-                                className={`overflow-hidden rounded-xl ${index % 3 === 0 ? "h-[125px]" : "h-[100px]"
-                                    }`}
-                            >
-                                <img
-                                    src={image.src}
-                                    alt="Grocery rack installation"
-                                    className="h-full w-full object-cover"
                                 />
                             </div>
                         ))}
@@ -115,49 +111,126 @@ export default function TestimonialsSection() {
                                 grocery businesses across India
                             </span>
                         </h2>
-
                     </div>
-
                 </div>
 
-                {/* Testimonials */}
-                <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-12">
+                {/* Testimonials Slider */}
+                <div className="relative mt-10">
 
-                    {testimonials.map((item, index) => (
-                        <div key={index} className="flex flex-col bg-[#FAFAF9] border border-gray-200 p-4 rounded-2xl">
+                    <Swiper
+                        modules={[Autoplay, Pagination, Navigation]}
+                        spaceBetween={20}
+                        slidesPerView={1}
+                        loop={true}
+                        speed={700}
+                        autoplay={{
+                            delay: 3500,
+                            disableOnInteraction: false,
+                            pauseOnMouseEnter: true,
+                        }}
+                        pagination={{
+                            clickable: true,
+                            el: ".testimonial-pagination",
+                        }}
+                        navigation={{
+                            prevEl: prevRef.current,
+                            nextEl: nextRef.current,
+                        }}
+                        onBeforeInit={(swiper) => {
+                            if (typeof swiper.params.navigation !== "boolean") {
+                                swiper.params.navigation.prevEl = prevRef.current;
+                                swiper.params.navigation.nextEl = nextRef.current;
+                            }
+                        }}
+                        breakpoints={{
+                            640: {
+                                slidesPerView: 2,
+                                spaceBetween: 20,
+                            },
+                            1024: {
+                                slidesPerView: 3,
+                                spaceBetween: 24,
+                            },
+                        }}
+                        className="!pb-12"
+                    >
+                        {testimonials.map((item, index) => (
+                            <SwiperSlide key={index} className="!h-auto">
+                                <div className="flex h-full min-h-[190px] flex-col rounded-2xl border border-gray-200 bg-[#FAFAF9] p-5">
 
-                            {/* Stars */}
-                            <StarRating />
+                                    {/* Stars */}
+                                    <StarRating />
 
-                            {/* Review */}
-                            <p className="mb-5 max-w-[370px] text-[13px] leading-[1.7] text-[#64748B]">
-                                "{item.quote}"
-                            </p>
-
-                            {/* Customer Details */}
-                            <div className="mt-auto flex items-center gap-3">
-
-                                <div className="h-10 w-10 shrink-0 overflow-hidden flex justify-center items-center rounded-full bg-[#E2E8F0]">
-                                    <User />
-                                </div>
-
-                                <div>
-                                    <h4 className="text-[13px] font-bold text-[#102A43]">
-                                        {item.name}
-                                    </h4>
-                                    <p className="mt-0.5 text-xs text-[#64748B]">
-                                        {item.role}
+                                    {/* Review */}
+                                    <p className="mb-5 text-[13px] leading-[1.8] text-[#64748B]">
+                                        "{item.quote}"
                                     </p>
+
+                                    {/* Customer Details */}
+                                    <div className="mt-auto flex items-center gap-3">
+                                        <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E2E8F0] text-[#102A43]">
+                                            <User size={20} />
+                                        </div>
+
+                                        <div>
+                                            <h4 className="text-[13px] font-bold text-[#102A43]">
+                                                {item.name}
+                                            </h4>
+
+                                            <p className="mt-0.5 text-xs text-[#64748B]">
+                                                {item.role}
+                                            </p>
+                                        </div>
+                                    </div>
                                 </div>
+                            </SwiperSlide>
+                        ))}
+                    </Swiper>
 
-                            </div>
+                    {/* Slider Controls */}
+                    <div className="mt-2 flex items-center justify-between">
 
+                        <div className="testimonial-pagination flex items-center gap-2" />
+
+                        <div className="flex items-center gap-2">
+                            <button
+                                ref={prevRef}
+                                aria-label="Previous testimonial"
+                                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#102A43]/20 text-[#102A43] transition hover:bg-[#102A43] hover:text-white"
+                            >
+                                <ChevronLeft size={18} />
+                            </button>
+
+                            <button
+                                ref={nextRef}
+                                aria-label="Next testimonial"
+                                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F58220] text-white transition hover:bg-[#102A43]"
+                            >
+                                <ChevronRight size={18} />
+                            </button>
                         </div>
-                    ))}
-
+                    </div>
                 </div>
 
             </div>
+
+            {/* Pagination Styling */}
+            <style jsx global>{`
+                .testimonial-pagination .swiper-pagination-bullet {
+                    width: 7px;
+                    height: 7px;
+                    background: #102a43;
+                    opacity: 0.25;
+                    transition: all 0.3s ease;
+                }
+
+                .testimonial-pagination .swiper-pagination-bullet-active {
+                    width: 22px;
+                    border-radius: 20px;
+                    background: #f58220;
+                    opacity: 1;
+                }
+            `}</style>
         </section>
     );
 }

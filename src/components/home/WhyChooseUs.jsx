@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
@@ -40,21 +40,12 @@ const reasons = [
 export default function WhyChooseUs() {
     const [active, setActive] = useState(0);
 
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setActive((prev) => (prev + 1) % reasons.length);
-        }, 3500);
-
-        return () => clearInterval(interval);
-    }, []);
-
     return (
-        <section className="w-full bg-white py-16 overflow-hidden">
+        <section className="w-full bg-white py-10 md:py-16 overflow-hidden">
             <div className="mx-auto max-w-[1400px] px-5 md:px-10">
 
                 {/* Header */}
                 <div className="mb-8 flex items-end justify-between gap-5">
-
                     <div>
                         <p className="mb-2 text-xs font-bold uppercase tracking-[3px] text-[#F58220]">
                             Why Choose Arya
@@ -70,7 +61,7 @@ export default function WhyChooseUs() {
                         </h2>
                     </div>
 
-                    <a
+                    <Link
                         href="/about-us"
                         className="group hidden items-center gap-2 text-xs font-bold uppercase text-[#102A43] sm:flex"
                     >
@@ -79,13 +70,13 @@ export default function WhyChooseUs() {
                         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F1F3F5] transition group-hover:bg-[#F58220] group-hover:text-white">
                             <ArrowUpRight size={15} />
                         </span>
-                    </a>
-
+                    </Link>
                 </div>
 
-                {/* Why Choose Cards */}
-                <div id="why-choose"
-                    className="flex flex-col gap-3 md:h-[245px] md:flex-row"
+                {/* DESKTOP + TABLET */}
+                <div
+                    id="why-choose"
+                    className="hidden md:flex flex-row gap-3 h-[260px] lg:h-[280px]"
                 >
                     {reasons.map((reason, index) => {
                         const isActive = active === index;
@@ -96,39 +87,58 @@ export default function WhyChooseUs() {
                                 layout
                                 onMouseEnter={() => setActive(index)}
                                 onClick={() => setActive(index)}
-                                animate={{ flex: isActive ? 2.2 : 1, }}
-                                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], }}
-                                className={`group relative flex min-h-[180px] cursor-pointer overflow-hidden rounded-2xl p-5 md:min-h-0 ${reason.color}`}
+                                animate={{
+                                    flex: isActive ? 2.2 : 1,
+                                }}
+                                transition={{
+                                    duration: 0.6,
+                                    ease: [0.22, 1, 0.36, 1],
+                                }}
+                                className={`group relative flex min-w-0 cursor-pointer overflow-hidden rounded-2xl p-3 md:p-4 lg:p-5 ${reason.color}`}
                             >
-
                                 {/* Content */}
                                 <div
                                     className={`relative z-10 flex min-w-0 flex-col ${isActive
-                                        ? "flex-1"
-                                        : "w-full h-full items-center justify-center text-center"
+                                            ? "flex-1"
+                                            : "h-full w-full items-center justify-center text-center"
                                         }`}
                                 >
                                     {isActive ? (
                                         <>
-                                            <h3 className="max-w-[190px] text-base font-bold leading-tight text-[#102A43] md:text-lg">
+                                            <h3 className="max-w-[190px] text-sm font-bold leading-tight text-[#102A43] lg:text-lg">
                                                 {reason.title}
                                             </h3>
 
                                             <AnimatePresence mode="wait">
                                                 <motion.p
                                                     key={reason.title}
-                                                    initial={{ opacity: 0, y: 12 }}
-                                                    animate={{ opacity: 1, y: 0 }}
-                                                    exit={{ opacity: 0, y: 5 }}
-                                                    transition={{ duration: 0.35 }}
-                                                    className="mt-3 max-w-[210px] text-[11px] leading-[1.8] text-gray-600 md:text-sm"
+                                                    initial={{
+                                                        opacity: 0,
+                                                        y: 12,
+                                                    }}
+                                                    animate={{
+                                                        opacity: 1,
+                                                        y: 0,
+                                                    }}
+                                                    exit={{
+                                                        opacity: 0,
+                                                        y: 5,
+                                                    }}
+                                                    transition={{
+                                                        duration: 0.3,
+                                                    }}
+                                                    className="mt-3 max-w-[210px] text-[10px] leading-[1.7] text-gray-600 lg:text-sm"
                                                 >
                                                     {reason.description}
                                                 </motion.p>
                                             </AnimatePresence>
 
-                                            <Link href="/about-us" className="mt-auto flex items-center gap-2">
-                                                <span className="text-[12px] font-semibold text-[#102A43]">
+                                            <Link
+                                                href="/about-us"
+                                                onClick={(e) => e.stopPropagation()}
+                                                className="mt-auto flex items-center gap-2 pt-2"
+                                            >
+                                                <span className="text-[11px] font-semibold text-[#102A43] lg:text-xs">
                                                     Read More
                                                 </span>
 
@@ -140,7 +150,7 @@ export default function WhyChooseUs() {
                                     ) : (
                                         <>
                                             {/* Background Number */}
-                                            <span className="absolute inset-0 flex items-center justify-center text-[110px] md:text-[130px] font-black text-[#102A43]/[0.045] select-none pointer-events-none">
+                                            <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-[90px] font-black text-[#102A43]/[0.045] select-none lg:text-[130px]">
                                                 {String(index + 1).padStart(2, "0")}
                                             </span>
 
@@ -148,21 +158,21 @@ export default function WhyChooseUs() {
                                             <motion.div
                                                 initial={{ opacity: 0, y: 10 }}
                                                 animate={{ opacity: 1, y: 0 }}
-                                                transition={{ duration: 0.4 }}
+                                                transition={{ duration: 0.3 }}
                                                 className="relative z-10 flex flex-col items-center justify-center"
                                             >
-                                                <span className="mb-3 text-[10px] font-bold tracking-[3px] text-[#F58220]">
+                                                <span className="mb-3 text-[9px] font-bold tracking-[2px] text-[#F58220] lg:text-[10px]">
                                                     WHY ARYA
                                                 </span>
 
-                                                <h3 className="max-w-[190px] text-lg md:text-xl font-bold leading-tight text-[#102A43]">
+                                                <h3 className="max-w-[160px] text-center text-sm font-bold leading-tight text-[#102A43] lg:text-xl">
                                                     {reason.title}
                                                 </h3>
 
-                                                <div className="mt-4 flex items-center gap-2 text-[12px] font-bold uppercase tracking-wider text-[#102A43]">
+                                                <div className="mt-4 flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[#102A43] lg:text-[12px]">
                                                     Explore More
 
-                                                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#F58220] group-hover:bg-[#F58220] group-hover:text-white transition-all duration-300">
+                                                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#F58220] transition-all duration-300 group-hover:bg-[#F58220] group-hover:text-white">
                                                         <ArrowUpRight size={13} />
                                                     </span>
                                                 </div>
@@ -171,7 +181,7 @@ export default function WhyChooseUs() {
                                     )}
                                 </div>
 
-                                {/* Active Card Image */}
+                                {/* Active Image */}
                                 <AnimatePresence>
                                     {isActive && (
                                         <motion.div
@@ -191,9 +201,9 @@ export default function WhyChooseUs() {
                                                 x: 15,
                                             }}
                                             transition={{
-                                                duration: 0.5,
+                                                duration: 0.4,
                                             }}
-                                            className="relative ml-2 w-[44%] rounded-xl"
+                                            className="relative ml-2 w-[40%] min-w-0 rounded-xl lg:w-[44%]"
                                         >
                                             <img
                                                 src={reason.image}
@@ -203,30 +213,72 @@ export default function WhyChooseUs() {
                                         </motion.div>
                                     )}
                                 </AnimatePresence>
-
-                                {/* Mobile Image */}
-                                {/* <div className="absolute right-4 top-4 h-20 w-20 overflow-hidden rounded-lg md:hidden">
-                                    <img
-                                        src={reason.image}
-                                        alt={reason.title}
-                                        className="h-full w-full object-contain"
-                                    />
-                                </div> */}
-
                             </motion.div>
                         );
                     })}
                 </div>
 
+                {/* MOBILE - NORMAL CARDS */}
+                <div className="flex flex-col gap-4 md:hidden">
+                    {reasons.map((reason, index) => (
+                        <div
+                            key={reason.title}
+                            className={`relative flex min-h-[160px] items-center gap-3 overflow-hidden rounded-2xl p-4 ${reason.color}`}
+                        >
+                            {/* Background Number */}
+                            <span className="pointer-events-none absolute -bottom-5 left-2 text-[100px] font-black text-[#102A43]/[0.045]">
+                                {String(index + 1).padStart(2, "0")}
+                            </span>
+
+                            {/* Text */}
+                            <div className="relative z-10 flex flex-1 flex-col">
+                                <span className="mb-2 text-[9px] font-bold tracking-[2px] text-[#F58220]">
+                                    WHY ARYA
+                                </span>
+
+                                <h3 className="text-base font-bold leading-tight text-[#102A43]">
+                                    {reason.title}
+                                </h3>
+
+                                <p className="mt-2 text-[10px] leading-[1.7] text-gray-600">
+                                    {reason.description}
+                                </p>
+
+                                <Link
+                                    href="/about-us"
+                                    className="mt-3 flex items-center gap-2"
+                                >
+                                    <span className="text-[11px] font-semibold text-[#102A43]">
+                                        Read More
+                                    </span>
+
+                                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F58220] text-white">
+                                        <ArrowUpRight size={13} />
+                                    </span>
+                                </Link>
+                            </div>
+
+                            {/* Image */}
+                            <div className="relative z-10 h-[110px] w-[105px] shrink-0">
+                                <img
+                                    src={reason.image}
+                                    alt={reason.title}
+                                    className="h-full w-full object-contain"
+                                />
+                            </div>
+                        </div>
+                    ))}
+                </div>
+
                 {/* Mobile Read More */}
                 <div className="mt-5 flex justify-end sm:hidden">
-                    <a
+                    <Link
                         href="/about-us"
                         className="flex items-center gap-2 text-[10px] font-bold uppercase text-[#102A43]"
                     >
                         Read More
                         <ArrowUpRight size={15} />
-                    </a>
+                    </Link>
                 </div>
 
             </div>
