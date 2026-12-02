@@ -5,7 +5,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation } from "swiper/modules";
+import { Autoplay, Navigation } from "swiper/modules";
 import {
     ArrowRight,
     ArrowUpRight,
@@ -48,7 +48,7 @@ export default function ProductPage({ product, category, relatedProducts }) {
 
     return (
         <main className="overflow-hidden bg-white">
-            <section className="bg-[#F8FAFC] px-5 pb-8 pt-8 md:px-10 md:pb-10 md:pt-12">
+            <section className="bg-[#F8FAFC] px-4 pb-8 pt-8 md:px-10 md:pb-10 md:pt-12">
                 <div className="mx-auto max-w-[1440px]">
                     <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
                         {/* LEFT - PRODUCT IMAGE */}
@@ -73,12 +73,12 @@ export default function ProductPage({ product, category, relatedProducts }) {
                                 </div>
 
                                 {/* Image Label */}
-                                <div className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full border border-white bg-white/90 px-4 py-2.5 shadow-sm backdrop-blur">
+                                {/* <div className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full border border-white bg-white/90 px-4 py-2.5 shadow-sm backdrop-blur">
                                     <span className="h-2 w-2 rounded-full bg-[#F58220]" />
                                     <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#102A43]">
                                         Arya Display
                                     </span>
-                                </div>
+                                </div> */}
 
                                 <span className="absolute right-5 top-5 text-[10px] font-bold tracking-widest text-[#94A3B8]">
                                     PRODUCT / 001
@@ -155,7 +155,7 @@ export default function ProductPage({ product, category, relatedProducts }) {
                             </div>
 
                             {/* THREE ACTION BUTTONS */}
-                            <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
 
                                 {/* Get Quote */}
                                 <button onClick={() => setIsPopupOpen(true)}
@@ -179,7 +179,7 @@ export default function ProductPage({ product, category, relatedProducts }) {
                                     href={whatsappLink}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex h-14 items-center justify-center gap-2 rounded-xl border border-green-2z00 bg-white px-3 text-xs font-bold text-green-500! transition-all hover:border-green-500 hover:bg-green-100"
+                                    className="flex h-14 sm:col-span-1 col-span-2 items-center justify-center gap-2 rounded-xl border border-green-2z00 bg-white px-3 text-xs font-bold text-green-500! transition-all hover:border-green-500 hover:bg-green-100"
                                 >
                                     <FaWhatsapp size={22} className="text-green-500" />
                                     WhatsApp
@@ -284,7 +284,7 @@ export default function ProductPage({ product, category, relatedProducts }) {
                 <div className="mx-auto max-w-[1440px]">
                     <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
                         <div className="relative">
-                            <div className="relative h-[300px] overflow-hidden rounded-[22px] bg-[#EDF2F7] md:h-[450px]">
+                            <div className="relative h-[220px] overflow-hidden rounded-[22px] bg-[#EDF2F7] md:h-[450px]">
                                 <Image
                                     src={"/product-key.webp"}
                                     alt="Grocery wall rack features"
@@ -470,7 +470,7 @@ export default function ProductPage({ product, category, relatedProducts }) {
 
                     {/* Applications Slider */}
                     <Swiper
-                        modules={[Navigation]}
+                        modules={[Navigation, Autoplay]}
                         navigation={{
                             prevEl: ".application-prev",
                             nextEl: ".application-next",
@@ -478,6 +478,12 @@ export default function ProductPage({ product, category, relatedProducts }) {
                         spaceBetween={16}
                         slidesPerView={1.5}
                         watchOverflow={true}
+                        autoplay={{
+                            delay: 3000,
+                            disableOnInteraction: false,
+                        }}
+                        loop={true}
+                        speed={800}
                         breakpoints={{
                             480: {
                                 slidesPerView: 2,
