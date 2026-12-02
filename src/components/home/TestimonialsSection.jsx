@@ -86,7 +86,7 @@ export default function TestimonialsSection() {
                         {galleryImages.map((image, index) => (
                             <div
                                 key={index}
-                                className={`absolute overflow-hidden rounded-[18px] ${image.className}`}
+                                className={`absolute rounded-[18px] ${image.className}`}
                             >
                                 <img
                                     src={image.src}
@@ -152,7 +152,7 @@ export default function TestimonialsSection() {
                                 spaceBetween: 24,
                             },
                         }}
-                        className="!pb-12"
+                        className="!pb-5"
                     >
                         {testimonials.map((item, index) => (
                             <SwiperSlide key={index} className="!h-auto">
@@ -188,7 +188,7 @@ export default function TestimonialsSection() {
                     </Swiper>
 
                     {/* Slider Controls */}
-                    <div className="mt-2 flex items-center justify-between">
+                    <div className="flex items-center justify-between">
 
                         <div className="testimonial-pagination flex items-center gap-2" />
 
