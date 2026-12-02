@@ -3,40 +3,45 @@
 
 import Image from "next/image";
 import { AlertCircle } from "lucide-react";
+import Link from "next/link";
 
 const rackTypes = [
     {
-        title: "Standard Grocery Rack",
-        load: "Up to [X kg] per shelf",
+        title: "Grocery Wall Rack for Shop",
+        href: "/grocery-wall-rack-for-shop",
+        load: "Up to 20 kg per shelf",
         description:
             "For packets, jars, boxes and 1 kg packs. 6–7 ft tall with 5–6 adjustable shelves.",
-        price: "From ₹[X]",
+        price: "From ₹6800",
         image: "/categories/11.webp",
     },
     {
-        title: "Heavy-Duty Grocery Rack",
-        load: "Up to [X kg] per shelf",
+        title: "Fruit and Vegetable Rack",
+        href: "/fruit-and-vegetable-grocery-rack",
+        load: "Up to 30 kg per shelf",
         description:
             "For atta bags, oil tins and 5 kg packs. Thicker shelves with reinforcing bars underneath.",
-        price: "From ₹[X]",
-        image: "/categories/12.webp",
+        price: "From ₹8100",
+        image: "/categories/15.webp",
         featured: true,
     },
     {
-        title: "Bulk-Bag Platform Rack",
-        load: "Up to [X kg] per level",
+        title: "Single Sided Grocery Wall Rack",
+        href: "/single-sided-grocery-wall-rack",
+        load: "Up to 25 kg per level",
         description:
             "Low, wide platforms that keep 25–50 kg rice and sugar sacks off a damp floor.",
-        price: "From ₹[X]",
-        image: "/categories/13.webp",
+        price: "From ₹5300",
+        image: "/products/18.webp",
     },
     {
-        title: "Back-Store Godown Rack",
-        load: "Up to [X kg] per shelf",
+        title: "Center Island Grocery Rack",
+        href: "/center-island-grocery-rack",
+        load: "Up to 30 kg per shelf",
         description:
             "A slotted angle frame for reserve stock behind the shop, re-set as your stock changes.",
-        price: "From ₹[X]",
-        image: "/categories/14.webp",
+        price: "From ₹13500",
+        image: "/categories/16.webp",
     },
 ];
 
@@ -65,7 +70,7 @@ export default function GroceryRacksByLoad() {
                 {/* Rack Cards */}
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                     {rackTypes.map((rack, index) => (
-                        <div
+                        <Link href={rack.href}
                             key={index}
                             className={`group overflow-hidden rounded-[18px] border bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${rack.featured
                                 ? "border-2 border-[#F58220]"
@@ -117,7 +122,7 @@ export default function GroceryRacksByLoad() {
                                     {rack.price}
                                 </p>
                             </div>
-                        </div>
+                        </Link>
                     ))}
                 </div>
 

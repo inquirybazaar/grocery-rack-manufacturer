@@ -14,9 +14,9 @@ export default function Noida() {
         <>
             <CityHero />
             <StatsSection />
+            <GroceryRackTypes />
             <ShopLayoutComparison />
             <WeekendInstallation />
-            <GroceryRackTypes />
             <NoidaAreas />
             <ProjectsSection />
             <TestimonialsSection />

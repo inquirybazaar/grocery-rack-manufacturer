@@ -10,50 +10,54 @@ import {
     ShoppingBag,
     ArrowRight,
 } from "lucide-react";
+import Link from "next/link";
 
 const rackItems = [
     {
         quantity: "USUALLY 6–10",
-        title: "Wall Grocery Rack",
-        description:
-            "6–7 ft, with 5–6 adjustable shelves for staples, packets, jars and everyday grocery products.",
-        price: "From ₹[X]",
+        title: "Center Island Grocery Rack",
+        href: "/center-island-grocery-rack",
+        description: "6–7 ft, with 5–6 adjustable shelves for staples, packets, jars and everyday grocery products.",
+        price: "From ₹13,950",
         image: "/products/11.webp",
         icon: Layers3,
     },
     {
         quantity: "USUALLY 1–2",
-        title: "Low Centre Rack",
-        description:
-            "Double-sided grocery rack, designed to organize products while maintaining visibility across the store.",
-        price: "From ₹[X]",
+        title: "Small Kirana Shop Grocery Rack",
+        href: "/small-kirana-shop-grocery-rack",
+        description: "Double-sided grocery rack, designed to organize products while maintaining visibility across the store.",
+        price: "From ₹1,416",
         image: "/products/14.webp",
         icon: ShoppingBasket,
     },
     {
         quantity: "USUALLY 1",
-        title: "Fruit & Vegetable Rack",
+        title: "Fruit and Vegetable Rack",
+        href: "/fruit-and-vegetable-grocery-rack",
         description:
             "Tiered display crates near the entrance for fresh fruits, vegetables and daily essentials.",
-        price: "From ₹[X]",
-        image: "/products/18.webp",
+        price: "From ₹2,500",
+        image: "/products/23.webp",
         icon: Apple,
     },
     {
         quantity: "USUALLY 1",
-        title: "Billing Counter",
+        title: "Grocery Wall Rack with Top Shelf",
+        href: "/7-feet-grocery-wall-rack-with-top-shelf",
         description:
             "Functional checkout counter with front display shelves for impulse purchases and secure storage.",
-        price: "From ₹[X]",
-        image: "/products/19.webp",
+        price: "From ₹10,499",
+        image: "/products/20.webp",
         icon: CreditCard,
     },
     {
         quantity: "USUALLY 1",
-        title: "Shopping Basket Stand",
+        title: "Kirana Grocery Rack with Price Strip",
+        href: "/kirana-grocery-rack-with-price-strip",
         description:
             "Convenient entrance basket stand to help customers collect their shopping baskets easily.",
-        price: "From ₹[X]",
+        price: "From ₹2,499",
         image: "/products/33.webp",
         icon: ShoppingBag,
     },
@@ -103,7 +107,7 @@ export default function GroceryRackTypes() {
                         const Icon = item.icon;
 
                         return (
-                            <article
+                            <Link href={item.href}
                                 key={item.title}
                                 className="group flex flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white transition-all duration-500 hover:-translate-y-2 hover:border-[#F58220] hover:shadow-xl"
                             >
@@ -157,7 +161,7 @@ export default function GroceryRackTypes() {
 
                                     </div>
                                 </div>
-                            </article>
+                            </Link>
                         );
                     })}
                 </div>

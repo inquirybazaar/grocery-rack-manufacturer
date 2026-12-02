@@ -1,3 +1,4 @@
+import GroceryRacksByLoad from '@/components/city-pages/delhi/GroceryRacksByLoad'
 import FAQSection from '@/components/city-pages/gurugram/FAQSection'
 import GroceryRackAreas from '@/components/city-pages/gurugram/GroceryRackAreas'
 import GroceryRackDepthGuide from '@/components/city-pages/gurugram/GroceryRackDepthGuide'
@@ -13,6 +14,7 @@ export default function Gurugram() {
         <>
             <CityHero />
             <StatsSection />
+            <GroceryRacksByLoad />
             <SpaceSavingRacks />
             <GroceryRackDepthGuide />
             <GroceryRackAreas />
