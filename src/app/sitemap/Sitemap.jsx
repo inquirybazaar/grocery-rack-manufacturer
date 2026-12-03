@@ -1,14 +1,26 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight, Boxes, Map, Package, MoveRight } from "lucide-react";
+import { ArrowUpRight, MapPin, MoveRight, Newspaper } from "lucide-react";
 import { getAllCategories } from "@/utils/products";
+import { connectDB } from "@/libs/db";
+import Blog from "@/models/Blog";
 
-export default function Sitemap() {
+export default async function Sitemap() {
     const categories = getAllCategories();
-    const productCount = categories.reduce(
-        (total, category) => total + category.products.length,
-        0
-    );
+    let blogs = [];
+
+    try {
+        await connectDB();
+        blogs = await Blog.find({
+            publishDate: { $lte: new Date() },
+        })
+            .select("title slug publishDate")
+            .sort({ publishDate: -1, _id: -1 })
+            .lean();
+    } catch (error) {
+        console.error("Sitemap articles error:", error);
+    }
+
     const pages = [
         { name: "Home", href: "/", description: "Discover Arya Display." },
         { name: "About Us", href: "/about-us", description: "Get to know our company." },
@@ -17,6 +29,23 @@ export default function Sitemap() {
         { name: "Our Articles", href: "/our-articles", description: "Read our latest articles." },
         { name: "Contact Us", href: "/contact-us", description: "Talk to our team or request a quote." },
         { name: "Sitemap", href: "/sitemap", description: "Browse all pages on this website." },
+    ];
+    const locationPages = [
+        {
+            name: "Grocery Racks in Delhi",
+            href: "/grocery-racks-in-delhi",
+            description: "Grocery rack solutions and installation in Delhi.",
+        },
+        {
+            name: "Grocery Racks in Gurugram",
+            href: "/grocery-racks-in-gurugram",
+            description: "Grocery rack solutions and installation in Gurugram.",
+        },
+        {
+            name: "Grocery Racks in Noida",
+            href: "/grocery-racks-in-noida",
+            description: "Grocery rack solutions and installation in Noida.",
+        },
     ];
 
     return (
@@ -89,6 +118,81 @@ export default function Sitemap() {
                     </ul>
                 </section>
 
+                <section aria-labelledby="location-pages-heading">
+                    <div className="mb-5">
+                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F58220]">
+                            Service locations
+                        </p>
+                        <h2 id="location-pages-heading" className="mt-2 text-2xl font-bold text-[#102A43] md:text-3xl">
+                            Grocery rack locations
+                        </h2>
+                    </div>
+                    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        {locationPages.map((page) => (
+                            <li key={page.href}>
+                                <Link
+                                    href={page.href}
+                                    className="group flex h-full items-center gap-4 rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#F58220]/50 hover:shadow-md"
+                                >
+                                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FFF7ED] text-[#F58220]">
+                                        <MapPin size={20} aria-hidden="true" />
+                                    </span>
+                                    <span className="min-w-0">
+                                        <span className="block font-bold text-[#102A43] transition group-hover:text-[#F58220]">
+                                            {page.name}
+                                        </span>
+                                        <span className="mt-1 block text-sm leading-6 text-[#64748B]">
+                                            {page.description}
+                                        </span>
+                                    </span>
+                                    <ArrowUpRight size={18} className="ml-auto shrink-0 text-[#F58220]" />
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
+                <section aria-labelledby="articles-heading">
+                    <div className="mb-5">
+                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F58220]">
+                            Latest insights
+                        </p>
+                        <h2 id="articles-heading" className="mt-2 text-2xl font-bold text-[#102A43] md:text-3xl">
+                            Blog articles
+                        </h2>
+                    </div>
+                    {blogs.length > 0 ? (
+                        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                            {blogs.map((blog) => (
+                                <li key={blog._id?.toString() || blog.slug}>
+                                    <Link
+                                        href={`/our-articles/${blog.slug}`}
+                                        className="group flex h-full items-center gap-4 rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#F58220]/50 hover:shadow-md"
+                                    >
+                                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FFF7ED] text-[#F58220]">
+                                            <Newspaper size={20} aria-hidden="true" />
+                                        </span>
+                                        <span className="min-w-0">
+                                            <span className="line-clamp-2 block font-bold leading-6 text-[#102A43] transition group-hover:text-[#F58220]">
+                                                {blog.title}
+                                            </span>
+                                        </span>
+                                        <ArrowUpRight size={18} className="ml-auto shrink-0 text-[#F58220]" />
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    ) : (
+                        <Link
+                            href="/our-articles"
+                            className="inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-5 py-3 text-sm font-bold text-[#102A43] transition hover:border-[#F58220]/50 hover:text-[#F58220]"
+                        >
+                            Browse articles
+                            <ArrowUpRight size={16} aria-hidden="true" />
+                        </Link>
+                    )}
+                </section>
+
                 <section aria-labelledby="product-pages-heading">
                     <div className="mb-5">
                         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F58220]">
@@ -125,7 +229,7 @@ export default function Sitemap() {
                                     <Link
                                         href={`/${category.slug}`}
                                         aria-label={`View ${category.name} category`}
-                                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F8FAFC] text-[#F58220] transition hover:bg-[#102A43] hover:text-white"
+                                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F8FAFC] text-[#F58220] transition hover:bg-[#102A43] hover:text-white!"
                                     >
                                         <MoveRight size={17} />
                                     </Link>
