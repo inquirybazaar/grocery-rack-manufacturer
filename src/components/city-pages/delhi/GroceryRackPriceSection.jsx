@@ -8,32 +8,32 @@ const rackPrices = [
     {
         name: "Standard grocery rack",
         size: "6 ft × 3 ft, 5 shelves",
-        price: "₹[X]",
+        price: "₹1,416/Feet",
     },
     {
         name: "Heavy-duty grocery rack",
         size: "7 ft × 4 ft, 5 shelves",
-        price: "₹[X]",
+        price: "₹218/sq ft",
     },
     {
         name: "Double sided centre rack",
         size: "4.5 ft × 3 ft",
-        price: "₹[X]",
+        price: "₹13,950/Piece",
     },
     {
         name: "Loose grain bin rack",
         size: "[12] bins",
-        price: "₹[X]",
+        price: "₹2,500/sq ft",
     },
     {
         name: "Bulk-bag platform rack",
         size: "2 levels, 6 ft wide",
-        price: "₹[X]",
+        price: "₹3,000/sq ft",
     },
     {
         name: "Godown slotted angle rack",
         size: "7 ft × 3 ft, 5 shelves",
-        price: "₹[X]",
+        price: "₹3,416/Feet",
     },
 ];
 
@@ -53,9 +53,9 @@ export default function GroceryRackPriceSection() {
                     </h2>
 
                     <p className="mt-6 max-w-[520px] text-base leading-[1.8] text-[#334155] md:text-xl">
-                        Starting prices, [including / excluding] GST.
+                        Starting prices, excluding GST.
                         Delivery and installation anywhere in Delhi are
-                        [included / ₹X extra].
+                        included.
                     </p>
 
                     <Link

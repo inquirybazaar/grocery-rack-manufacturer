@@ -8,24 +8,24 @@ import { ArrowUpRight } from "lucide-react";
 const projects = [
     {
         category: "Provision Store",
-        name: "[Store name], [Locality], Gurugram",
+        name: "Premium Racks Installation, Gurugram",
         description:
-            "[X] heavy-duty racks for atta and oil · fitted in [X] day",
-        image: "/projects/Gurugram-project-1.webp",
+            "Heavy-duty racks for atta and oil · fitted in 2 days",
+        image: "/projects/2.jpeg",
     },
     {
         category: "Loose Staples Shop",
-        name: "[Store name], [Locality], Gurugram",
+        name: "Modern Departmental Store Setup, Gurugram",
         description:
-            "[X] bin racks with [X] bins · [what you supplied]",
-        image: "/projects/Gurugram-project-2.webp",
+            "Designed and installed in 2 days",
+        image: "/projects/4.jpeg",
     },
     {
         category: "Wholesale Godown",
-        name: "[Trader name], [Market], Gurugram",
+        name: "Complete Grocery Display Setup, Gurugram",
         description:
-            "[X] godown racks and bulk-bag platforms · [what you supplied]",
-        image: "/projects/Gurugram-project-3.webp",
+            "Grocery racks for wholesale · fitted in 1 days",
+        image: "/projects/7.jpeg",
     },
 ];
 
@@ -96,7 +96,7 @@ export default function ProjectsSection() {
                                 </p>
 
                                 {/* Bottom Accent */}
-                                <div className="mt-4 flex items-center justify-between border-t border-[#E2E8F0] pt-2">
+                                {/* <div className="mt-4 flex items-center justify-between border-t border-[#E2E8F0] pt-2">
                                     <span className="text-xs font-semibold text-[#102A43]">
                                         Arya Insulation
                                     </span>
@@ -104,7 +104,7 @@ export default function ProjectsSection() {
                                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFF1E5] text-[#F58220] transition-all duration-300 group-hover:bg-[#F58220] group-hover:text-white">
                                         <ArrowUpRight size={18} />
                                     </span>
-                                </div>
+                                </div> */}
                             </div>
                         </div>
                     ))}

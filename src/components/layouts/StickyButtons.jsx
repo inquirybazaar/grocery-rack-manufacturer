@@ -21,20 +21,20 @@ export default function StickyButtons() {
                 <a
                     href={`tel:${PHONE_NUMBER}`}
                     aria-label="Call us"
-                    className="flex justify-center h-12 items-center animate-pulse gap-3 rounded-full bg-red-500 px-4 text-sm font-semibold text-white! shadow-lg shadow-slate-900/20 transition duration-200 hover:-translate-y-0.5 hover:bg-red-600 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    className="animate-pulse rounded-full bg-red-500 p-3 text-sm font-semibold text-white! shadow-lg shadow-slate-900/20 transition duration-200 hover:-translate-y-0.5 hover:bg-red-600 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                    <Phone size={20} aria-hidden="true" />
-                    <span>Call Us</span>
+                    <Phone size={25} aria-hidden="true" />
+                    {/* <span>Call Us</span> */}
                 </a>
                 <a
                     href={`https://wa.me/${WHATSAPP_NUMBER}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Chat with us on WhatsApp"
-                    className="flex h-12 items-center gap-3 animate-pulse rounded-full bg-[#25D366] px-4 text-sm font-semibold text-white! shadow-lg shadow-green-900/20 transition duration-200 hover:-translate-y-0.5 hover:bg-[#1fb95a] hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700"
+                    className="animate-pulse rounded-full bg-[#25D366] p-3 text-sm font-semibold text-white! shadow-lg shadow-green-900/20 transition duration-200 hover:-translate-y-0.5 hover:bg-[#1fb95a] hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700"
                 >
-                    <FaWhatsapp size={22} aria-hidden="true" />
-                    <span>WhatsApp</span>
+                    <FaWhatsapp size={28} aria-hidden="true" />
+                    {/* <span>WhatsApp</span> */}
                 </a>
             </div>
 

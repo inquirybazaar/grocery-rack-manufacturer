@@ -6,6 +6,8 @@ import {
     Layers3,
     UsersRound,
     ShieldCheck,
+    User2,
+    UserRoundGroup,
 } from "lucide-react";
 
 const stats = [
@@ -15,7 +17,7 @@ const stats = [
         icon: CalendarDays,
     },
     {
-        value: "500+",
+        value: "5000+",
         label: "Projects Delivered",
         icon: Layers3,
     },
@@ -28,6 +30,11 @@ const stats = [
         value: "100%",
         label: "Quality Focus",
         icon: ShieldCheck,
+    },
+    {
+        value: "150+",
+        label: "Employees",
+        icon: UserRoundGroup,
     },
 ];
 

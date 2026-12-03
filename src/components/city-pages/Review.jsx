@@ -2,27 +2,28 @@
 "use client";
 
 import { User, ChevronLeft, ChevronRight } from "lucide-react";
-import React, { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import React, { useRef, useLayoutEffect } from "react";
+import gsap from "gsap";
 
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 
 const galleryImages = [
-    { src: "/categories/11.webp", className: "left-[7%] top-[22%] h-[150px] w-[106px]" },
-    { src: "/categories/12.webp", className: "left-[18%] top-[13%] h-[110px] w-[106px]" },
-    { src: "/categories/13.webp", className: "left-[29%] top-[22%] h-[190px] w-[106px]" },
-    { src: "/categories/14.webp", className: "left-[42%] top-[7%] h-[235px] w-[106px]" },
-    { src: "/categories/15.webp", className: "left-[56%] top-[7%] h-[235px] w-[106px]" },
-    { src: "/categories/16.webp", className: "left-[69%] top-[22%] h-[190px] w-[106px]" },
-    { src: "/categories/17.webp", className: "left-[80%] top-[13%] h-[110px] w-[106px]" },
-    { src: "/categories/18.webp", className: "left-[91%] top-[22%] h-[150px] w-[106px]" },
-    { src: "/categories/19.webp", className: "left-[7%] top-[72%] h-[150px] w-[106px]" },
-    { src: "/categories/20.webp", className: "left-[18%] top-[63%] h-[110px] w-[106px]" },
-    { src: "/categories/11.webp", className: "left-[80%] top-[63%] h-[110px] w-[106px]" },
-    { src: "/categories/13.webp", className: "left-[91%] top-[72%] h-[150px] w-[106px]" },
+    { src: "/categories/11.webp", className: "left-[1%] top-[2%] h-[200px] w-[150px]" },
+    { src: "/categories/12.webp", className: "left-[15%] top-[10%] h-[210px] w-[150px]" },
+    { src: "/categories/13.webp", className: "left-[29%] top-[22%] h-[290px] w-[150px]" },
+    { src: "/categories/14.webp", className: "left-[42%] top-[7%] h-[235px] w-[150px]" },
+    { src: "/categories/15.webp", className: "left-[54%] top-[7%] h-[235px] w-[150px]" },
+    { src: "/categories/16.webp", className: "left-[69%] top-[22%] h-[290px] w-[150px]" },
+    { src: "/categories/17.webp", className: "left-[80%] top-[13%] h-[210px] w-[150px]" },
+    { src: "/categories/18.webp", className: "left-[91%] top-[22%] h-[250px] w-[150px]" },
+    { src: "/categories/19.webp", className: "left-[1%] top-[72%] h-[250px] w-[150px]" },
+    { src: "/categories/20.webp", className: "left-[15%] top-[65%] h-[210px] w-[150px]" },
+    { src: "/categories/11.webp", className: "left-[75%] top-[63%] h-[210px] w-[150px]" },
+    { src: "/categories/13.webp", className: "left-[91%] top-[70%] h-[290px] w-[150px]" },
 ];
 
 const testimonials = [
@@ -73,6 +74,27 @@ function StarRating() {
 export default function TestimonialsSection() {
     const prevRef = useRef(null);
     const nextRef = useRef(null);
+    const galleryRef = useRef(null);
+
+    useLayoutEffect(() => {
+        const ctx = gsap.context(() => {
+            const images = gsap.utils.toArray(".gallery-image");
+
+            images.forEach((image, index) => {
+                gsap.to(image, {
+                    y: index % 2 === 0 ? -14 : 14,
+                    x: index % 2 === 0 ? 5 : -5,
+                    duration: 2.5 + (index % 3) * 0.5,
+                    ease: "sine.inOut",
+                    repeat: -1,
+                    yoyo: true,
+                    delay: index * 0.15,
+                });
+            });
+        }, galleryRef);
+
+        return () => ctx.revert();
+    }, []);
 
     return (
         <section className="bg-[#E9EDF2] px-3 py-5 sm:px-6 sm:py-8">
@@ -80,13 +102,14 @@ export default function TestimonialsSection() {
 
                 {/* Image Collage + Heading */}
                 <div className="relative mx-auto h-[120px] max-w-[1100px] md:h-[440px]">
-
-                    {/* Desktop Image Collage */}
-                    <div className="absolute inset-0 hidden md:block">
+                    <div
+                        ref={galleryRef}
+                        className="absolute inset-0 hidden md:block"
+                    >
                         {galleryImages.map((image, index) => (
                             <div
                                 key={index}
-                                className={`absolute rounded-[18px] ${image.className}`}
+                                className={`gallery-image absolute rounded-[18px] ${image.className}`}
                             >
                                 <img
                                     src={image.src}

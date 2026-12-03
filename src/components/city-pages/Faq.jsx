@@ -4,47 +4,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Plus, Minus, ArrowUpRight, MessageCircle, Headset } from "lucide-react";
-import Popup from "../../layouts/Popup";
+import Popup from "../layouts/Popup";
 
-const faqs = [
-    {
-        question: "What is the price of a grocery rack in Noida?",
-        answer:
-            "A standard 6 ft × 3 ft grocery rack starts at ₹[X], and a heavy-duty one at ₹[X]. See the price list above, or send us your shop size for an exact quote.",
-    },
-    {
-        question: "How much weight can a grocery rack shelf hold?",
-        answer:
-            "Our standard shelf is rated up to [X kg] and our heavy-duty shelf up to [X kg], spread evenly. The rating for each shelf is written on your quote. Use the load checker above to see what your stock needs.",
-    },
-    {
-        question: "Why do grocery rack shelves bend?",
-        answer:
-            "Usually because the shelf is too thin for the load, or heavy packs are bunched in the middle. A reinforced shelf with the load spread along its length stays straight.",
-    },
-    {
-        question: "Where should heavy items go on a grocery rack?",
-        answer:
-            "On the bottom two shelves. Heavy packs are safer to lift from there, and a rack with its weight low stays steady.",
-    },
-    {
-        question: "Do you make racks for loose dal and spices?",
-        answer:
-            "Yes. Our bin racks hold [12–24] lidded bins with front scoop openings and price labels, sized for the varieties you sell.",
-    },
-    {
-        question: "Do you make godown racks for wholesalers?",
-        answer:
-            "Yes. We supply slotted angle godown racks and bulk-bag platforms for back stores and wholesale godowns across Noida.",
-    },
-    {
-        question: "What is your contact number in Noida?",
-        answer:
-            "Call or WhatsApp +91 [number], [Mon–Sat, 9:30 am – 7 pm].",
-    },
-];
-
-export default function FAQSection() {
+export default function CityPageFaq({ faqs }) {
     const [activeIndex, setActiveIndex] = useState(0);
     const [isPopupOpen, setIsPopupOpen] = useState(false);
 

@@ -1,12 +1,49 @@
 import React from "react";
 import { MapPin, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 
 const projects = [
     {
         id: 1,
         name: "Modern Grocery Store Display",
-        location: "New Delhi, India",
-        image: "/project.webp",
+        location: "Noida, Uttar Pradesh",
+        image: "/projects/1.jpeg",
+    },
+    {
+        id: 2,
+        name: "Premium Racks Installation",
+        location: "Gurugram, Haryana",
+        image: "/projects/2.jpeg",
+    },
+    {
+        id: 3,
+        name: "Retail Display & Shelving Solutions",
+        location: "Ghaziabad, Uttar Pradesh",
+        image: "/projects/3.jpeg",
+    },
+    {
+        id: 4,
+        name: "Modern Departmental Store Setup",
+        location: "Faridabad, Haryana",
+        image: "/projects/4.jpeg",
+    },
+    {
+        id: 5,
+        name: "Organized Kirana Store Racking",
+        location: "Greater Noida, Uttar Pradesh",
+        image: "/projects/5.jpeg",
+    },
+    {
+        id: 6,
+        name: "Commercial Retail Rack Installation",
+        location: "Dwarka, New Delhi",
+        image: "/projects/6.jpeg",
+    },
+    {
+        id: 7,
+        name: "Complete Grocery Display Setup",
+        location: "Bahadurgarh, Haryana",
+        image: "/projects/7.jpeg",
     },
 ];
 
@@ -80,9 +117,10 @@ export default function Projects() {
                                 {/* Project Image */}
                                 <div className="relative aspect-square overflow-hidden bg-gray-200">
 
-                                    <img
+                                    <Image
                                         src={project.image}
                                         alt={project.name}
+                                        fill
                                         loading="lazy"
                                         className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                                     />

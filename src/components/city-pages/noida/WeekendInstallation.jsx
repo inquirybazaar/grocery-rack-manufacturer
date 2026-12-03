@@ -99,8 +99,8 @@ export default function WeekendInstallation() {
                             <div
                                 key={step.number}
                                 className={`group overflow-hidden rounded-2xl border border-white/10 transition-all duration-500 hover:-translate-y-2 hover:border-[#F58220]/70 hover:shadow-[0_15px_40px_rgba(0,0,0,0.2)] ${isLast
-                                    ? "bg-[#F58220] text-[#102A43]"
-                                    : "bg-[#172F49] text-white"
+                                    ? "bg-[#172F49] text-[#fff]"
+                                    : "bg-[#fff] text-[#102A43]"
                                     }`}
                             >
                                 {/* Image */}
@@ -131,7 +131,7 @@ export default function WeekendInstallation() {
 
                                     <span
                                         className={`mb-2 text-[11px] font-extrabold tracking-[0.12em] ${isLast
-                                            ? "text-[#102A43]/70"
+                                            ? "text-[#F58220]/890"
                                             : "text-[#F58220]"
                                             }`}
                                     >
@@ -144,8 +144,8 @@ export default function WeekendInstallation() {
 
                                     <p
                                         className={`mt-3 text-sm leading-6 ${isLast
-                                            ? "text-[#102A43]/80"
-                                            : "text-slate-300"
+                                            ? "text-[#fff]/80"
+                                            : "text-[#102A43]/80"
                                             }`}
                                     >
                                         {step.description}

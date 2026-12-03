@@ -21,7 +21,7 @@ const layouts = {
         title: "Traditional Counter-Service Kirana Store",
         description:
             "In a traditional kirana store, customers depend on staff to find products. Stock stays behind the counter, making browsing and product discovery difficult.",
-        image: "/products/35.webp",
+        image: "/download.png",
         imageAlt: "Traditional Indian kirana store with counter service",
         features: [
             "Customers can only purchase products they request.",
@@ -36,7 +36,7 @@ const layouts = {
         title: "Modern Self-Service Grocery Store",
         description:
             "Transform your kirana store into a modern shopping destination. Organized grocery racks allow customers to browse, compare and select products independently.",
-        image: "/categories/25.webp",
+        image: "/why3.webp",
         imageAlt: "Modern Indian grocery store with organized retail display racks",
         features: [
             "Customers freely browse and select products.",
@@ -122,7 +122,7 @@ export default function ShopLayoutComparison() {
                             key={current.image}
                             src={current.image}
                             alt={current.imageAlt}
-                            className="absolute inset-0 h-full w-full object-cover transition-all duration-700"
+                            className="absolute inset-0 h-full w-full object-cover transition-all duration-700 scale-0 sm:scale-110"
                         />
 
                         {/* Image Overlay */}

@@ -8,24 +8,24 @@ import { ArrowUpRight } from "lucide-react";
 const projects = [
     {
         category: "Provision Store",
-        name: "[Store name], [Locality], Delhi",
+        name: "Commercial Retail Rack Installation, Delhi",
         description:
-            "[X] heavy-duty racks for atta and oil · fitted in [X] day",
-        image: "/projects/delhi-project-1.webp",
+            "Heavy-duty racks for atta and oil · fitted in 3 days",
+        image: "/projects/6.jpeg",
     },
     {
         category: "Loose Staples Shop",
-        name: "[Store name], [Locality], Delhi",
+        name: "Retail Display & Shelving Solutions, Delhi",
         description:
-            "[X] bin racks with [X] bins · [what you supplied]",
-        image: "/projects/delhi-project-2.webp",
+            "Installed in 2 days",
+        image: "/projects/3.jpeg",
     },
     {
         category: "Wholesale Godown",
-        name: "[Trader name], [Market], Delhi",
+        name: "Wholesale Godown Racking, Delhi",
         description:
-            "[X] godown racks and bulk-bag platforms · [what you supplied]",
-        image: "/projects/delhi-project-3.webp",
+            "Godown racks and bulk-bag platforms",
+        image: "/projects/4.jpeg",
     },
 ];
 
@@ -96,7 +96,7 @@ export default function DelhiProjectsSection() {
                                 </p>
 
                                 {/* Bottom Accent */}
-                                <div className="mt-4 flex items-center justify-between border-t border-[#E2E8F0] pt-2">
+                                {/* <div className="mt-4 flex items-center justify-between border-t border-[#E2E8F0] pt-2">
                                     <span className="text-xs font-semibold text-[#102A43]">
                                         Arya Insulation
                                     </span>
@@ -104,7 +104,7 @@ export default function DelhiProjectsSection() {
                                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFF1E5] text-[#F58220] transition-all duration-300 group-hover:bg-[#F58220] group-hover:text-white">
                                         <ArrowUpRight size={18} />
                                     </span>
-                                </div>
+                                </div> */}
                             </div>
                         </div>
                     ))}

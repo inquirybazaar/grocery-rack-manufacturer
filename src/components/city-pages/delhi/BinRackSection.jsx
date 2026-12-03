@@ -7,7 +7,7 @@ import { Check } from "lucide-react";
 export default function BinRackSection() {
     const features = [
         "Food-grade bins with lids and front scoop openings",
-        "[12–24] bins per rack, labelled by variety and price",
+        "12–24 bins per rack, labelled by variety and price",
         "Sloped base so the last kilo slides to the front",
         "Easy-clean powder coat for daily wiping",
     ];
