@@ -21,7 +21,7 @@ const stats = [
     {
         icon: BriefcaseBusiness,
         label: "Projects Completed",
-        value: 500,
+        value: 5000,
         suffix: "+",
         description: "Delivering excellence across India.",
     },
