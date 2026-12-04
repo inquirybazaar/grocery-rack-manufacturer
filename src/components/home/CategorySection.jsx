@@ -1,14 +1,13 @@
-"use client";
 
 import Link from "next/link";
 import Image from "next/image";
 import { products } from "@/utils/data";
-import { ArrowRightCircle } from "lucide-react";
 
 export default function CategorySection() {
     return (
         <section className="md:py-16 py-10 bg-[#F5F7FA]">
             <div className="max-w-[1500px] mx-auto px-3">
+
                 {/* Heading */}
                 <div className="text-center mb-5 md:mb-10">
                     <p className="text-[#F58220] font-bold tracking-[3px] text-sm uppercase mb-1">
@@ -26,26 +25,43 @@ export default function CategorySection() {
                 {/* Category Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 md:gap-5">
 
-                    {products.map((category, index) => (
+                    {products.map((category) => (
                         <Link
                             href={category.slug}
-                            key={index}
-                            className="group bg-white rounded-xl overflow-hidden border border-gray-200 hover:border-[#F58220] hover:shadow-xl transition-all duration-300"
+                            key={category.slug}
+                            aria-label={`Explore ${category.name}`}
+                            className="group bg-white rounded-xl overflow-hidden border border-gray-200 hover:border-[#F58220] hover:shadow-xl transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F58220]"
                         >
+
                             {/* Image */}
                             <div className="relative aspect-square overflow-hidden bg-white p-4">
+
                                 <Image
                                     src={category.image}
                                     alt={category.name}
-                                    width={1254}
-                                    height={1254}
-                                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                                    fill
+                                    sizes="(max-width: 639px) 50vw, (max-width: 767px) 33vw, (max-width: 1500px) 20vw, 300px"
+                                    loading="lazy"
+                                    quality={75}
+                                    className="object-contain p-4 group-hover:scale-105 transition-transform duration-500"
                                 />
-                                <div className="absolute top-2 right-2 text-[#F58220] opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300">
-                                    <ArrowRightCircle className="transition-transform rotate-[-45deg] duration-300 md:group-hover:rotate-[-45deg]" />
-                                </div>
-                            </div>
 
+                                {/* Arrow */}
+                                <span className="absolute top-3 right-3 flex items-center justify-center w-8 h-8 rounded-full text-[#F58220] opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        className="w-6 h-6 -rotate-45"
+                                        aria-hidden="true"
+                                    >
+                                        <circle cx="12" cy="12" r="10" />
+                                        <path d="M8 12h8M12 8l4 4-4 4" />
+                                    </svg>
+                                </span>
+
+                            </div>
 
                             {/* Name */}
                             <div className="px-1 py-2 text-center border-t border-gray-100">
@@ -53,6 +69,7 @@ export default function CategorySection() {
                                     {category.name}
                                 </h3>
                             </div>
+
                         </Link>
                     ))}
 

@@ -1,8 +1,9 @@
 
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useCallback } from "react";
+import Image from "next/image";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
@@ -39,6 +40,15 @@ const reasons = [
 
 export default function WhyChooseUs() {
     const [active, setActive] = useState(0);
+    const shouldReduceMotion = useReducedMotion();
+
+    const handleActive = useCallback((index) => {
+        setActive(index);
+    }, []);
+
+    const animationTransition = shouldReduceMotion
+        ? { duration: 0 }
+        : { duration: 0.4, ease: [0.22, 1, 0.36, 1] };
 
     return (
         <section className="w-full bg-white py-10 md:py-16 overflow-hidden">
@@ -84,24 +94,22 @@ export default function WhyChooseUs() {
                         return (
                             <motion.div
                                 key={reason.title}
-                                layout
-                                onMouseEnter={() => setActive(index)}
-                                onClick={() => setActive(index)}
+                                onMouseEnter={() => handleActive(index)}
+                                onFocus={() => handleActive(index)}
+                                onClick={() => handleActive(index)}
                                 animate={{
                                     flex: isActive ? 2.2 : 1,
                                 }}
-                                transition={{
-                                    duration: 0.6,
-                                    ease: [0.22, 1, 0.36, 1],
-                                }}
+                                transition={animationTransition}
                                 className={`group relative flex min-w-0 cursor-pointer overflow-hidden rounded-2xl p-3 md:p-4 lg:p-5 ${reason.color}`}
                             >
                                 {/* Content */}
                                 <div
-                                    className={`relative z-10 flex min-w-0 flex-col ${isActive
+                                    className={`relative z-10 flex min-w-0 flex-col ${
+                                        isActive
                                             ? "flex-1"
                                             : "h-full w-full items-center justify-center text-center"
-                                        }`}
+                                    }`}
                                 >
                                     {isActive ? (
                                         <>
@@ -109,29 +117,24 @@ export default function WhyChooseUs() {
                                                 {reason.title}
                                             </h3>
 
-                                            <AnimatePresence mode="wait">
-                                                <motion.p
-                                                    key={reason.title}
-                                                    initial={{
-                                                        opacity: 0,
-                                                        y: 12,
-                                                    }}
-                                                    animate={{
-                                                        opacity: 1,
-                                                        y: 0,
-                                                    }}
-                                                    exit={{
-                                                        opacity: 0,
-                                                        y: 5,
-                                                    }}
-                                                    transition={{
-                                                        duration: 0.3,
-                                                    }}
-                                                    className="mt-3 max-w-[210px] text-[10px] leading-[1.7] text-gray-600 lg:text-sm"
-                                                >
-                                                    {reason.description}
-                                                </motion.p>
-                                            </AnimatePresence>
+                                            <motion.p
+                                                key={reason.title}
+                                                initial={
+                                                    shouldReduceMotion
+                                                        ? false
+                                                        : { opacity: 0, y: 12 }
+                                                }
+                                                animate={{
+                                                    opacity: 1,
+                                                    y: 0,
+                                                }}
+                                                transition={{
+                                                    duration: shouldReduceMotion ? 0 : 0.3,
+                                                }}
+                                                className="mt-3 max-w-[210px] text-[10px] leading-[1.7] text-gray-600 lg:text-sm"
+                                            >
+                                                {reason.description}
+                                            </motion.p>
 
                                             <Link
                                                 href="/about-us"
@@ -155,12 +158,7 @@ export default function WhyChooseUs() {
                                             </span>
 
                                             {/* Center Content */}
-                                            <motion.div
-                                                initial={{ opacity: 0, y: 10 }}
-                                                animate={{ opacity: 1, y: 0 }}
-                                                transition={{ duration: 0.3 }}
-                                                className="relative z-10 flex flex-col items-center justify-center"
-                                            >
+                                            <div className="relative z-10 flex flex-col items-center justify-center">
                                                 <span className="mb-3 text-[9px] font-bold tracking-[2px] text-[#F58220] lg:text-[10px]">
                                                     WHY ARYA
                                                 </span>
@@ -176,20 +174,24 @@ export default function WhyChooseUs() {
                                                         <ArrowUpRight size={13} />
                                                     </span>
                                                 </div>
-                                            </motion.div>
+                                            </div>
                                         </>
                                     )}
                                 </div>
 
                                 {/* Active Image */}
-                                <AnimatePresence>
+                                <AnimatePresence initial={false}>
                                     {isActive && (
                                         <motion.div
-                                            initial={{
-                                                opacity: 0,
-                                                scale: 0.9,
-                                                x: 20,
-                                            }}
+                                            initial={
+                                                shouldReduceMotion
+                                                    ? false
+                                                    : {
+                                                        opacity: 0,
+                                                        scale: 0.9,
+                                                        x: 20,
+                                                    }
+                                            }
                                             animate={{
                                                 opacity: 1,
                                                 scale: 1,
@@ -200,15 +202,17 @@ export default function WhyChooseUs() {
                                                 scale: 0.95,
                                                 x: 15,
                                             }}
-                                            transition={{
-                                                duration: 0.4,
-                                            }}
+                                            transition={animationTransition}
                                             className="relative ml-2 w-[40%] min-w-0 rounded-xl lg:w-[44%]"
                                         >
-                                            <img
+                                            <Image
                                                 src={reason.image}
                                                 alt={reason.title}
-                                                className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-105"
+                                                fill
+                                                sizes="(max-width: 1023px) 40vw, 300px"
+                                                quality={75}
+                                                loading="lazy"
+                                                className="object-contain transition-transform duration-700 group-hover:scale-105"
                                             />
                                         </motion.div>
                                     )}
@@ -260,10 +264,14 @@ export default function WhyChooseUs() {
 
                             {/* Image */}
                             <div className="relative z-10 h-[110px] w-[105px] shrink-0">
-                                <img
+                                <Image
                                     src={reason.image}
                                     alt={reason.title}
-                                    className="h-full w-full object-contain"
+                                    fill
+                                    sizes="105px"
+                                    quality={75}
+                                    loading="lazy"
+                                    className="object-contain"
                                 />
                             </div>
                         </div>

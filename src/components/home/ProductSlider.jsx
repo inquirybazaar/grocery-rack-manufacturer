@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -20,70 +20,80 @@ const products = [
     {
         id: 1,
         name: "Grocery Wall Rack for Shop",
-        description: "Smart shelving solutions for organized grocery product displays.",
+        description:
+            "Smart shelving solutions for organized grocery product displays.",
         image: "/products/3.webp",
         href: "/grocery-wall-rack-for-shop",
     },
     {
         id: 2,
         name: "Double Sided Grocery Rack",
-        description: "Versatile double-sided shelving designed for modern supermarkets.",
+        description:
+            "Versatile double-sided shelving designed for modern supermarkets.",
         image: "/products/2.webp",
         href: "/double-sided-grocery-rack",
     },
     {
         id: 3,
         name: "Kirana Shop Grocery Rack",
-        description: "Space-saving wall shelving for efficient retail product presentation.",
+        description:
+            "Space-saving wall shelving for efficient retail product presentation.",
         image: "/products/8.webp",
         href: "/kirana-shop-grocery-rack",
     },
     {
         id: 4,
         name: "Provision Store Double Sided Grocery Rack",
-        description: "Strong metal shelving solutions for demanding storage requirements.",
+        description:
+            "Strong metal shelving solutions for demanding storage requirements.",
         image: "/products/7.webp",
         href: "/provision-store-double-sided-grocery-rack",
     },
     {
         id: 5,
         name: "Departmental Store Grocery Rack",
-        description: "Functional retail counters designed for smooth checkout experiences.",
+        description:
+            "Functional retail counters designed for smooth checkout experiences.",
         image: "/products/4.webp",
         href: "/departmental-store-grocery-rack",
     },
     {
         id: 6,
         name: "Heavy Duty Grocery Rack",
-        description: "Modern wall shelving systems for organized retail environments.",
+        description:
+            "Modern wall shelving systems for organized retail environments.",
         image: "/products/13.webp",
         href: "/heavy-duty-grocery-rack",
     },
     {
         id: 7,
         name: "Masala Grocery Rack for Shop",
-        description: "Practical display solutions for attractive product presentation.",
+        description:
+            "Practical display solutions for attractive product presentation.",
         image: "/products/9.webp",
         href: "/masala-grocery-rack-for-shop",
     },
     {
         id: 8,
         name: "Fruit and Vegetable Grocery Rack",
-        description: "Durable metal storage systems for organized inventory management.",
+        description:
+            "Durable metal storage systems for organized inventory management.",
         image: "/products/24.webp",
         href: "/fruit-and-vegetable-grocery-rack",
     },
     {
         id: 9,
         name: "Hanging Stand Grocery Rack",
-        description: "Space-efficient shelving for high-capacity supermarket displays.",
+        description:
+            "Space-efficient shelving for high-capacity supermarket displays.",
         image: "/products/26.webp",
         href: "/hanging-stand-grocery-rack",
     },
     {
         id: 10,
         name: "Grocery Counter Rack",
-        description: "Professional checkout solutions for modern grocery stores.",
+        description:
+            "Professional checkout solutions for modern grocery stores.",
         image: "/products/12.webp",
         href: "/grocery-counter-rack",
     },
@@ -91,49 +101,80 @@ const products = [
 
 export default function ProductSlider() {
     const [swiperInstance, setSwiperInstance] = useState(null);
+    const animationFrameRef = useRef(null);
 
-    // Apply scale and opacity based on actual slide position
+    // Optimized card positioning
     const updateCardPositions = useCallback((swiper) => {
         if (!swiper || swiper.destroyed) return;
 
-        swiper.slides.forEach((slide) => {
-            const distance = Math.abs(slide.progress);
-            const card = slide.querySelector(".arya-product-card");
+        // Avoid multiple DOM updates in the same browser frame
+        if (animationFrameRef.current !== null) {
+            cancelAnimationFrame(animationFrameRef.current);
+        }
 
-            if (!card) return;
+        animationFrameRef.current = requestAnimationFrame(() => {
+            if (!swiper || swiper.destroyed) return;
 
-            let scale = 0.65;
-            let opacity = 0.3;
-            let zIndex = 1;
-            let brightness = 0.88;
+            swiper.slides.forEach((slide) => {
+                const distance = Math.abs(slide.progress);
+                const card = slide.querySelector(".arya-product-card");
 
-            if (distance < 0.5) {
-                scale = 1;
-                opacity = 1;
-                zIndex = 30;
-                brightness = 1;
-            } else if (distance < 1.5) {
-                scale = 0.88;
-                opacity = 0.95;
-                zIndex = 20;
-                brightness = 0.98;
-            } else if (distance < 2.5) {
-                scale = 0.76;
-                opacity = 0.75;
-                zIndex = 10;
-                brightness = 0.95;
-            }
+                if (!card) return;
 
-            slide.style.zIndex = zIndex;
-            card.style.transform = `scale(${scale})`;
-            card.style.opacity = opacity;
-            card.style.filter = `brightness(${brightness})`;
+                let scale = 0.65;
+                let opacity = 0.3;
+                let zIndex = 1;
+                let brightness = 0.88;
+
+                if (distance < 0.5) {
+                    scale = 1;
+                    opacity = 1;
+                    zIndex = 30;
+                    brightness = 1;
+                } else if (distance < 1.5) {
+                    scale = 0.88;
+                    opacity = 0.95;
+                    zIndex = 20;
+                    brightness = 0.98;
+                } else if (distance < 2.5) {
+                    scale = 0.76;
+                    opacity = 0.75;
+                    zIndex = 10;
+                    brightness = 0.95;
+                }
+
+                slide.style.zIndex = zIndex;
+
+                card.style.transform = `scale(${scale})`;
+                card.style.opacity = opacity;
+                card.style.filter = `brightness(${brightness})`;
+            });
+
+            animationFrameRef.current = null;
         });
     }, []);
 
-    const handleSlideChange = (swiper) => {
-        updateCardPositions(swiper);
-    };
+    const handleSwiperInit = useCallback(
+        (swiper) => {
+            setSwiperInstance(swiper);
+            updateCardPositions(swiper);
+        },
+        [updateCardPositions]
+    );
+
+    const handleSlideChange = useCallback(
+        (swiper) => {
+            updateCardPositions(swiper);
+        },
+        [updateCardPositions]
+    );
+
+    const handleSliderDestroy = useCallback(() => {
+        if (animationFrameRef.current !== null) {
+            cancelAnimationFrame(animationFrameRef.current);
+            animationFrameRef.current = null;
+        }
+    }, []);
 
     return (
         <section className="relative overflow-hidden bg-[#F8FAFC] pt-10 md:pt-15">
@@ -157,36 +198,26 @@ export default function ProductSlider() {
                     </span>
                 </h2>
 
-                {/* <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#64748B]">
-                    Discover our range of quality shelving and display
-                    solutions designed for modern retail spaces.
-                </p> */}
-
             </div>
 
-            {/* Slider Viewport - IMPORTANT: Controls visible card count */}
+            {/* Slider Viewport */}
             <div className="arya-slider-viewport relative z-10 mx-auto w-full max-w-[1400px] overflow-hidden px-0">
 
                 <Swiper
                     modules={[Autoplay]}
-                    onSwiper={(swiper) => {
-                        setSwiperInstance(swiper);
-
-                        requestAnimationFrame(() => {
-                            updateCardPositions(swiper);
-                        });
-                    }}
+                    onSwiper={handleSwiperInit}
+                    onBeforeDestroy={handleSliderDestroy}
                     onProgress={updateCardPositions}
                     onSetTranslate={updateCardPositions}
                     onSlideChange={handleSlideChange}
-                    centeredSlides={true}
+                    centeredSlides
                     slidesPerView="auto"
                     spaceBetween={-80}
-                    grabCursor={true}
-                    loop={true}
-                    loopAdditionalSlides={5}
+                    grabCursor
+                    loop
+                    loopAdditionalSlides={3}
                     speed={850}
-                    watchSlidesProgress={true}
+                    watchSlidesProgress
                     autoplay={{
                         delay: 3200,
                         disableOnInteraction: false,
@@ -209,7 +240,7 @@ export default function ProductSlider() {
                     }}
                 >
 
-                    {products.map((product) => (
+                    {products.map((product, index) => (
                         <SwiperSlide
                             key={product.id}
                             className="!h-auto !w-[230px] sm:!w-[250px] md:!w-[280px]"
@@ -225,14 +256,11 @@ export default function ProductSlider() {
                                         src={product.image}
                                         alt={product.name}
                                         fill
-                                        sizes="280px"
+                                        sizes="(max-width: 639px) 230px, (max-width: 767px) 250px, 280px"
+                                        quality={75}
+                                        loading={index < 3 ? "eager" : "lazy"}
                                         className="object-contain p-5 transition-transform duration-700 group-hover:scale-105"
                                     />
-
-                                    {/* Brand Label */}
-                                    {/* <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[9px] font-bold uppercase tracking-widest text-[#102A43] shadow-sm">
-                                        Arya Display
-                                    </span> */}
 
                                 </div>
 
@@ -276,7 +304,7 @@ export default function ProductSlider() {
             </div>
 
             {/* Navigation */}
-            <div className="relative z-20 py-10 flex items-center justify-center gap-5">
+            <div className="relative z-20 flex items-center justify-center gap-5 py-10">
 
                 <button
                     type="button"

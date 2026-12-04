@@ -1,14 +1,20 @@
 
 "use client";
 
+import React, { memo, useEffect, useRef } from "react";
+import Image from "next/image";
+
 import { User, ChevronLeft, ChevronRight } from "lucide-react";
-import React, { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, Navigation } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
+
+/* ---------------------------------
+   Gallery Images
+--------------------------------- */
 
 const galleryImages = [
     { src: "/categories/11.webp", className: "left-[7%] top-[22%] h-[150px] w-[106px]" },
@@ -24,6 +30,10 @@ const galleryImages = [
     { src: "/categories/11.webp", className: "left-[80%] top-[63%] h-[110px] w-[106px]" },
     { src: "/categories/13.webp", className: "left-[91%] top-[72%] h-[150px] w-[106px]" },
 ];
+
+/* ---------------------------------
+   Testimonials Data
+--------------------------------- */
 
 const testimonials = [
     {
@@ -53,14 +63,22 @@ const testimonials = [
     },
 ];
 
-function StarRating() {
+/* ---------------------------------
+   Star Rating
+--------------------------------- */
+
+const StarRating = memo(function StarRating() {
     return (
-        <div className="mb-4 flex gap-0.5 text-[#F58220]">
+        <div
+            className="mb-4 flex gap-0.5 text-[#F58220]"
+            aria-label="5 out of 5 stars"
+        >
             {[1, 2, 3, 4, 5].map((star) => (
                 <svg
                     key={star}
                     viewBox="0 0 20 20"
                     fill="currentColor"
+                    aria-hidden="true"
                     className="h-[15px] w-[15px]"
                 >
                     <path d="M10 1.5l2.6 5.3 5.9.9-4.25 4.15 1 5.85L10 14.95l-5.25 2.75 1-5.85L1.5 7.7l5.9-.9L10 1.5z" />
@@ -68,36 +86,131 @@ function StarRating() {
             ))}
         </div>
     );
-}
+});
+
+/* ---------------------------------
+   Testimonial Card
+--------------------------------- */
+
+const TestimonialCard = memo(function TestimonialCard({ item }) {
+    return (
+        <div className="flex h-full min-h-[190px] flex-col rounded-2xl border border-gray-200 bg-[#FAFAF9] p-5">
+
+            <StarRating />
+
+            <p className="mb-5 text-[13px] leading-[1.8] text-[#64748B]">
+                "{item.quote}"
+            </p>
+
+            <div className="mt-auto flex items-center gap-3">
+
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E2E8F0] text-[#102A43]">
+                    <User size={20} aria-hidden="true" />
+                </div>
+
+                <div>
+                    <h4 className="text-[13px] font-bold text-[#102A43]">
+                        {item.name}
+                    </h4>
+
+                    <p className="mt-0.5 text-xs text-[#64748B]">
+                        {item.role}
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    );
+});
+
+/* ---------------------------------
+   Main Component
+--------------------------------- */
 
 export default function TestimonialsSection() {
+    const sectionRef = useRef(null);
+    const swiperRef = useRef(null);
+
     const prevRef = useRef(null);
     const nextRef = useRef(null);
+    const paginationRef = useRef(null);
+    const observerRef = useRef(null);
+
+    /* Pause autoplay outside viewport */
+
+    const handleSwiper = (swiper) => {
+        swiperRef.current = swiper;
+
+        if (!sectionRef.current || !("IntersectionObserver" in window)) {
+            return;
+        }
+
+        observerRef.current?.disconnect();
+
+        observerRef.current = new IntersectionObserver(
+            ([entry]) => {
+                if (!swiper || swiper.destroyed) return;
+
+                if (entry.isIntersecting) {
+                    swiper.autoplay.start();
+                } else {
+                    swiper.autoplay.stop();
+                }
+            },
+            {
+                rootMargin: "100px",
+                threshold: 0,
+            }
+        );
+
+        observerRef.current.observe(sectionRef.current);
+    };
+
+    /* Cleanup */
+
+    useEffect(() => {
+        return () => {
+            observerRef.current?.disconnect();
+            swiperRef.current = null;
+        };
+    }, []);
 
     return (
-        <section className="bg-[#E9EDF2] px-3 py-5 sm:px-6 sm:py-8">
+        <section
+            ref={sectionRef}
+            className="bg-[#E9EDF2] px-3 py-5 sm:px-6 sm:py-8"
+        >
             <div className="mx-auto max-w-[1500px] rounded-2xl bg-white px-5 pb-10 pt-12 sm:px-10 md:px-12 md:pb-14 md:pt-16 lg:px-20">
 
                 {/* Image Collage + Heading */}
+
                 <div className="relative mx-auto h-[120px] max-w-[1100px] md:h-[440px]">
 
                     {/* Desktop Image Collage */}
+
                     <div className="absolute inset-0 hidden md:block">
+
                         {galleryImages.map((image, index) => (
                             <div
-                                key={index}
+                                key={image.src + index}
                                 className={`absolute rounded-[18px] ${image.className}`}
                             >
-                                <img
+                                <Image
                                     src={image.src}
-                                    alt="Supermarket shelving and grocery rack installation"
-                                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-110"
+                                    alt="Retail shelving and display racks"
+                                    fill
+                                    sizes="106px"
+                                    quality={70}
+                                    loading="lazy"
+                                    className="object-cover transition-transform duration-700 hover:scale-110"
                                 />
                             </div>
                         ))}
+
                     </div>
 
                     {/* Center Heading */}
+
                     <div className="absolute left-1/2 top-[64%] z-10 w-full -translate-x-1/2 -translate-y-1/2 px-2 text-center md:top-[78%]">
 
                         <span className="mb-4 inline-flex rounded-full border border-[#102A43]/25 px-5 py-2 text-xs font-medium text-[#102A43]">
@@ -111,18 +224,39 @@ export default function TestimonialsSection() {
                                 grocery businesses across India
                             </span>
                         </h2>
+
                     </div>
+
                 </div>
 
                 {/* Testimonials Slider */}
+
                 <div className="relative mt-10">
 
                     <Swiper
                         modules={[Autoplay, Pagination, Navigation]}
+                        onSwiper={handleSwiper}
+                        onBeforeInit={(swiper) => {
+                            if (
+                                swiper.params.navigation &&
+                                typeof swiper.params.navigation !== "boolean"
+                            ) {
+                                swiper.params.navigation.prevEl = prevRef.current;
+                                swiper.params.navigation.nextEl = nextRef.current;
+                            }
+
+                            if (
+                                swiper.params.pagination &&
+                                typeof swiper.params.pagination !== "boolean"
+                            ) {
+                                swiper.params.pagination.el = paginationRef.current;
+                            }
+                        }}
                         spaceBetween={20}
                         slidesPerView={1}
                         loop={true}
-                        speed={700}
+                        speed={600}
+                        watchOverflow={true}
                         autoplay={{
                             delay: 3500,
                             disableOnInteraction: false,
@@ -130,17 +264,11 @@ export default function TestimonialsSection() {
                         }}
                         pagination={{
                             clickable: true,
-                            el: ".testimonial-pagination",
+                            el: paginationRef.current,
                         }}
                         navigation={{
                             prevEl: prevRef.current,
                             nextEl: nextRef.current,
-                        }}
-                        onBeforeInit={(swiper) => {
-                            if (typeof swiper.params.navigation !== "boolean") {
-                                swiper.params.navigation.prevEl = prevRef.current;
-                                swiper.params.navigation.nextEl = nextRef.current;
-                            }
                         }}
                         breakpoints={{
                             640: {
@@ -154,47 +282,31 @@ export default function TestimonialsSection() {
                         }}
                         className="!pb-5"
                     >
-                        {testimonials.map((item, index) => (
-                            <SwiperSlide key={index} className="!h-auto">
-                                <div className="flex h-full min-h-[190px] flex-col rounded-2xl border border-gray-200 bg-[#FAFAF9] p-5">
-
-                                    {/* Stars */}
-                                    <StarRating />
-
-                                    {/* Review */}
-                                    <p className="mb-5 text-[13px] leading-[1.8] text-[#64748B]">
-                                        "{item.quote}"
-                                    </p>
-
-                                    {/* Customer Details */}
-                                    <div className="mt-auto flex items-center gap-3">
-                                        <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E2E8F0] text-[#102A43]">
-                                            <User size={20} />
-                                        </div>
-
-                                        <div>
-                                            <h4 className="text-[13px] font-bold text-[#102A43]">
-                                                {item.name}
-                                            </h4>
-
-                                            <p className="mt-0.5 text-xs text-[#64748B]">
-                                                {item.role}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
+                        {testimonials.map((item) => (
+                            <SwiperSlide
+                                key={item.name}
+                                className="!h-auto"
+                            >
+                                <TestimonialCard item={item} />
                             </SwiperSlide>
                         ))}
+
                     </Swiper>
 
                     {/* Slider Controls */}
+
                     <div className="flex items-center justify-between">
 
-                        <div className="testimonial-pagination flex items-center gap-2" />
+                        <div
+                            ref={paginationRef}
+                            className="testimonial-pagination flex items-center gap-2"
+                        />
 
                         <div className="flex items-center gap-2">
+
                             <button
                                 ref={prevRef}
+                                type="button"
                                 aria-label="Previous testimonial"
                                 className="flex h-9 w-9 items-center justify-center rounded-full border border-[#102A43]/20 text-[#102A43] transition hover:bg-[#102A43] hover:text-white"
                             >
@@ -203,18 +315,23 @@ export default function TestimonialsSection() {
 
                             <button
                                 ref={nextRef}
+                                type="button"
                                 aria-label="Next testimonial"
                                 className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F58220] text-white transition hover:bg-[#102A43]"
                             >
                                 <ChevronRight size={18} />
                             </button>
+
                         </div>
+
                     </div>
+
                 </div>
 
             </div>
 
             {/* Pagination Styling */}
+
             <style jsx global>{`
                 .testimonial-pagination .swiper-pagination-bullet {
                     width: 7px;
@@ -231,6 +348,7 @@ export default function TestimonialsSection() {
                     opacity: 1;
                 }
             `}</style>
+
         </section>
     );
 }
