@@ -16,6 +16,7 @@ import {
 } from "react-icons/fa";
 import { products } from "@/utils/data";
 import { usePathname } from "next/navigation";
+import { handleCallClick, handleWhatsappClick } from "@/libs/track";
 
 const WHATSAPP = "https://wa.me/918587901795";
 const EMAIL = "aryaindustry36@gmail.com";
@@ -153,6 +154,7 @@ function FooterCTA() {
           <div className="mt-5 flex flex-col gap-3">
             <a
               href={WHATSAPP}
+              onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-between rounded-md bg-[#F58220] px-4 py-3 text-sm font-bold text-[#102A43] transition hover:bg-[#102A43] text-white!"
@@ -163,6 +165,7 @@ function FooterCTA() {
 
             <a
               href={`tel:${PHONE}`}
+              onClick={() => handleCallClick({ source: "Website Navbar" })}
               className="flex items-center justify-center gap-2 text-xs font-semibold text-[#102A43] hover:text-[#F58220]"
             >
               <FaPhoneAlt className="text-[#F58220]" />
@@ -260,6 +263,11 @@ export default function Footer() {
                   <a
                     key={href}
                     href={href}
+                    onClick={href === WHATSAPP
+                      ? () => handleWhatsappClick({ source: "Website Navbar" })
+                      : href.startsWith("tel:")
+                        ? () => handleCallClick({ source: "Website Navbar" })
+                        : undefined}
                     {...(external
                       ? {
                           target: "_blank",

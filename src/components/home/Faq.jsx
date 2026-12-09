@@ -10,6 +10,7 @@ import {
     Headset,
 } from "lucide-react";
 
+import { handleWhatsappClick } from "@/libs/track";
 import Popup from "../layouts/Popup";
 
 /* ---------------------------------
@@ -206,6 +207,7 @@ const AssistanceCard = memo(function AssistanceCard({ onQuote }) {
 
                 <a
                     href="https://wa.me/918587901795"
+                    onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-white/20 px-5 py-4 text-sm font-medium text-white! transition hover:bg-white/10"

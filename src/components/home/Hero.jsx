@@ -133,14 +133,14 @@ export default function Hero() {
 
                     <a
                         href="/our-products"
-                        className="bg-[#F58220] hover:bg-white hover:text-[#102A43] text-white px-5 sm:px-8 py-4 rounded-full font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                        className="bg-[#F58220] hover:bg-white hover:text-[#102A43]! text-white px-5 sm:px-8 py-4 rounded-full font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                     >
                         Explore Products
                     </a>
 
                     <a
                         href="/contact-us"
-                        className="border border-white hover:bg-white hover:text-[#102A43] px-5 sm:px-8 py-4 rounded-full font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                        className="border border-white hover:bg-white hover:text-[#102A43]! px-5 sm:px-8 py-4 rounded-full font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                     >
                         Get A Quote
                     </a>

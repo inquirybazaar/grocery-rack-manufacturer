@@ -4,6 +4,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { ArrowRight } from "lucide-react";
+import { handleWhatsappClick } from "@/libs/track";
 
 export default function Form() {
     const [name, setName] = useState("");
@@ -72,6 +73,7 @@ I am interested in grocery racks. Please share a quotation.`;
                 setStockType("Packaged groceries");
 
                 // Open WhatsApp
+                handleWhatsappClick({ source: "Website Navbar" });
                 window.open(waUrl, "_blank");
 
             } else {

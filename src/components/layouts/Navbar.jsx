@@ -13,6 +13,7 @@ import {
 
 import { FaWhatsapp } from "react-icons/fa";
 import { products } from "@/utils/data";
+import { handleWhatsappClick } from "@/libs/track";
 import { usePathname } from "next/navigation";
 import Popup from "./Popup";
 
@@ -115,6 +116,7 @@ export default function Navbar() {
                     {/* WHATSAPP */}
                     <a
                         href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                        onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="w-11 h-11 flex  items-center justify-center rounded-full border border-green-500 text-green-600! hover:bg-green-500 hover:text-white! transition-all duration-300"
@@ -213,6 +215,7 @@ export default function Navbar() {
 
                         <a
                             href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                            onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex-1 flex items-center justify-center gap-2 border border-green-500 text-green-600! py-3 rounded-full text-sm font-bold"

@@ -3,6 +3,7 @@
 
 import axios from "axios";
 import React, { useState } from "react";
+import { handleCallClick, handleWhatsappClick } from "@/libs/track";
 import {
     FaInstagram,
     FaFacebook,
@@ -152,6 +153,7 @@ Message: ${message}`;
                 const whatsappTab = window.open("about:blank", "_blank");
                 // Redirect the already opened tab.
                 if (whatsappTab && !whatsappTab.closed) {
+                    handleWhatsappClick({ source: "Website Navbar" });
                     whatsappTab.location.href = waUrl;
                 }
 
@@ -259,6 +261,11 @@ Message: ${message}`;
                             return (
                                 <a
                                     href={item.link}
+                                    onClick={item.title === "WhatsApp"
+                                        ? () => handleWhatsappClick({ source: "Website Navbar" })
+                                        : item.title === "Call Us"
+                                            ? () => handleCallClick({ source: "Website Navbar" })
+                                        : undefined}
                                     key={index}
                                     target={item.title === "WhatsApp" || item.title === "Our Location" ? "_blank" : undefined}
                                     rel="noopener noreferrer"

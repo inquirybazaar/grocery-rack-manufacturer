@@ -9,6 +9,7 @@ import {
   FaYoutube,
 } from "react-icons/fa";
 import axios from "axios";
+import { handleWhatsappClick } from "@/libs/track";
 
 const EMAIL = "aryaindustry36@gmail.com";
 const WHATSAPP = "https://wa.me/918587901795";
@@ -122,6 +123,7 @@ Requirement: ${requirement}`;
       setFormData({ ...INITIAL_FORM });
 
       // Open WhatsApp after successful form submission.
+      handleWhatsappClick({ source: "Website Navbar" });
       window.open(waUrl, "_blank", "noopener,noreferrer");
 
       // Clear success message.

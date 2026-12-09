@@ -4,6 +4,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import Image from "next/image";
+import { handleCallClick, handleWhatsappClick } from "@/libs/track";
 
 import {
     FaInstagram,
@@ -114,6 +115,7 @@ Contact: ${phone}`;
                 });
 
                 setTimeout(() => {
+                    handleWhatsappClick({ source: "Website Navbar" });
                     window.open(waUrl, "_blank");
                 }, 1000);
 
@@ -182,6 +184,7 @@ Contact: ${phone}`;
 
                             <a
                                 href={PHONE.startsWith("+") ? `tel:${PHONE}` : `tel:${PHONE}`}
+                                onClick={() => handleCallClick({ source: "Website Navbar" })}
                                 className="flex items-center gap-4 group"
                             >
                                 <div className="w-12 h-12 shrink-0 rounded-lg bg-white/10 flex items-center justify-center text-orange-400 group-hover:bg-orange-500 group-hover:text-white transition">
@@ -208,6 +211,7 @@ Contact: ${phone}`;
 
                             <a
                                 href={WHATSAPP}
+                                onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex items-center gap-4 group"

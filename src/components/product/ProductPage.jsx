@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import "swiper/css";
 import { FaWhatsapp } from "react-icons/fa";
+import { handleCallClick, handleWhatsappClick } from "@/libs/track";
 import Popup from "../layouts/Popup";
 
 const applications = [
@@ -168,6 +169,7 @@ export default function ProductPage({ product, category, relatedProducts }) {
                                 {/* Call */}
                                 <a
                                     href="tel:+918587901795"
+                                    onClick={() => handleCallClick({ source: "Website Navbar" })}
                                     className="flex h-14 items-center justify-center gap-2 rounded-xl border border-[#102A43]/20 bg-white px-3 text-xs font-bold text-[#102A43] transition-all hover:border-[#F58220] hover:bg-[#F58220] hover:text-white!"
                                 >
                                     <Phone size={16} />
@@ -177,6 +179,7 @@ export default function ProductPage({ product, category, relatedProducts }) {
                                 {/* WhatsApp */}
                                 <Link
                                     href={whatsappLink}
+                                    onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="flex h-14 sm:col-span-1 col-span-2 items-center justify-center gap-2 rounded-xl border border-green-2z00 bg-white px-3 text-xs font-bold text-green-500! transition-all hover:border-green-500 hover:bg-green-100"
@@ -232,6 +235,7 @@ export default function ProductPage({ product, category, relatedProducts }) {
 
                                 <Link
                                     href={whatsappLink}
+                                    onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="inline-flex items-center gap-3 rounded-lg bg-[#F58220] px-7 py-4 text-sm font-bold text-white! transition-all duration-300 hover:bg-[#102A43]"
