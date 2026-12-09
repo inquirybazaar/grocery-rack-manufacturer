@@ -86,12 +86,12 @@ export default function Products() {
                         Arya Display Product Collection
                     </span>
 
-                    <h2 className="mt-5 text-4xl font-semibold tracking-tight text-white md:text-6xl">
+                    <h1 className="mt-5 text-4xl font-semibold tracking-tight text-white md:text-6xl">
                         Explore Our
                         <span className="text-[#F58220]">
                             {" "}Products.
                         </span>
-                    </h2>
+                    </h1>
                 </div>
 
             </section>

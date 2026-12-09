@@ -246,13 +246,13 @@ export default function WhoWeAre() {
                         Get to Know Us
                     </span>
 
-                    <h2 className="text-3xl font-semibold tracking-tight text-[#102A43] md:text-5xl">
+                    <h1 className="text-3xl font-semibold tracking-tight text-[#102A43] md:text-5xl">
                         Transforming Retail Spaces
                         <br className="hidden md:block" />
                         <span className="text-[#F58220]">
                             with Smarter Display Solutions.
                         </span>
-                    </h2>
+                    </h1>
 
                 </div>
 
