@@ -15,10 +15,52 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://groceryracks.in/#organization",
+      name: "Arya Insulation Pvt. Ltd.",
+      url: "https://groceryracks.in/",
+      description:
+        "Manufacturer and supplier of grocery racks, supermarket racks, departmental store racks, retail display racks, fruit and vegetable racks, and shop shelving solutions.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://groceryracks.in/#website",
+      url: "https://groceryracks.in/",
+      name: "Grocery Racks",
+      publisher: {
+        "@id": "https://groceryracks.in/#organization",
+      },
+      inLanguage: "en-IN",
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://groceryracks.in/#webpage",
+      url: "https://groceryracks.in/",
+      name: "Grocery Racks Manufacturer in India",
+      description:
+        "Explore grocery racks, supermarket display racks and retail shelving solutions for grocery stores and departmental stores.",
+      isPartOf: {
+        "@id": "https://groceryracks.in/#website",
+      },
+      about: {
+        "@id": "https://groceryracks.in/#organization",
+      },
+      inLanguage: "en-IN",
+    },
+  ],
+};
+
 export const metadata = {
   title: "Grocery Rack Manufacturer in Delhi | Arya Insulation",
   description:
     "Grocery rack manufacturer in Delhi for kirana, provision and departmental stores. Wall, double-sided, heavy-duty and fruit racks, supplied across India.",
+  alternates: {
+    canonical: "https://groceryracks.in/",
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -28,6 +70,10 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <body className="min-h-screen flex flex-col antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <SmoothScroll>
           <Navbar />
           <main className="flex-1">{children}</main>
