@@ -32,10 +32,6 @@ export async function generateMetadata({ params }) {
     return {
         title: result.data.metaTitle || `${result.data.name} | Arya Insulation`,
         description: result.data.metaDescription || `Explore ${result.data.name} from Arya Insulation. Discover premium storage and display rack solutions for your business.`,
-        openGraph: {
-            title: result.data.name,
-            images: [result.data.image],
-        },
     };
 }
 
