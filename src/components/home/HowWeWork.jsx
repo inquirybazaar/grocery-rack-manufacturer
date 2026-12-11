@@ -12,6 +12,7 @@ const steps = [
             "We understand your store size, product categories and display requirements to plan the right shelving solution.",
         tag: "PLANNING",
         media: "/how-1.webp",
+        alt: "Retail rack planning and design process",
         type: "image",
         layout: "lg:col-span-1",
     },
@@ -43,6 +44,7 @@ const steps = [
         tag: "DELIVERY",
         type: "image",
         media: "/how-2.webp",
+        alt: "Retail shelving solutions for modern stores",
         layout: "lg:col-span-1",
     },
 ];
@@ -66,7 +68,7 @@ const ProcessCard = memo(function ProcessCard({ step }) {
                 isVisible = entry.isIntersecting;
 
                 if (isVisible) {
-                    video.play().catch(() => {});
+                    video.play().catch(() => { });
                 } else {
                     video.pause();
                 }
@@ -107,7 +109,7 @@ const ProcessCard = memo(function ProcessCard({ step }) {
             ) : (
                 <Image
                     src={step.media}
-                    alt={step.title}
+                    alt={step.alt}
                     fill
                     sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 66vw"
                     quality={75}
