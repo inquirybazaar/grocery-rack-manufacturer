@@ -23,15 +23,25 @@ export async function generateMetadata({ params }) {
     const { slug } = await params;
 
     const result = getDataBySlug(slug);
+
     if (!result) {
         return {
             title: "Page Not Found",
         };
     }
 
+    const canonicalUrl = `https://groceryracks.in/${slug}`;
+
     return {
         title: result.data.metaTitle || `${result.data.name} | Arya Insulation`,
-        description: result.data.metaDescription || `Explore ${result.data.name} from Arya Insulation. Discover premium storage and display rack solutions for your business.`,
+
+        description:
+            result.data.metaDescription ||
+            `Explore ${result.data.name} from Arya Insulation. Discover premium storage and display rack solutions for your business.`,
+
+        alternates: {
+            canonical: canonicalUrl,
+        },
     };
 }
 
