@@ -55,9 +55,8 @@ const structuredData = {
 };
 
 export const metadata = {
-  title: "Grocery Rack Manufacturer in Delhi | Arya Insulation",
-  description:
-    "Grocery rack manufacturer in Delhi for kirana, provision and departmental stores. Wall, double-sided, heavy-duty and fruit racks, supplied across India.",
+  title: "Grocery Racks for Shops & Supermarkets | Arya Insulation",
+  description: "Explore grocery racks for kirana shops and supermarkets. Compare wall, gondola, produce and storage options, then contact Arya Insulation for details today.",
   alternates: {
     canonical: "https://groceryracks.in/",
   },
