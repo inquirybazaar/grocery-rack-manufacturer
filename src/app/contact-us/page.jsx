@@ -2,8 +2,8 @@ import React from 'react'
 import Contact from './Contact'
 
 export const metadata = {
-    title: "Grocery Rack Price & Free Quote | Arya Insulation",
-    description: "Call or WhatsApp +91 85879 01795 for grocery rack prices and a free quote. Share your shop size and get a custom rack plan. Supply across Delhi NCR and India.",
+    title: "Contact Arya Insulation | Grocery Rack Enquiries",
+    description: "Contact Arya Insulation for product details and quotations on kirana shop, supermarket and retail shelving. Share your store layout and rack requirements.",
     alternates: {
         canonical: "https://groceryracks.in/contact-us",
     },
