@@ -9,21 +9,21 @@ const values = [
         description:
             "Our professional and passionate team is the key to our success in India. Consisting of engineers, quality experts and sales & marketing professionals, our team works together to satisfy industry requirements while ensuring customer satisfaction. We regularly conduct training sessions, seminars and workshops to stay updated.",
         image: "/why1.webp",
-        imageAlt: "Arya Display team",
+        imageAlt: "Premium quality retail display rack manufacturing",
     },
     {
         title: "Our Mission",
         description:
             "At Arya Industry, our mission is to empower businesses with innovative, durable, and high-quality storage and display solutions that enhance efficiency and aesthetics. We strive to exceed customer expectations by delivering.",
         image: "/why2.webp",
-        imageAlt: "Grocery rack manufacturing",
+        imageAlt: "Customized grocery and supermarket rack solutions",
     },
     {
         title: "Our Vision",
         description:
             "Our vision is to become a global leader in the storage and display industry, recognized for our commitment to quality, design innovation, and customer satisfaction. We aim to inspire progress across industries by providing cutting-edge solutions that blend functionality, durability, and style.",
         image: "/why3.webp",
-        imageAlt: "Modern supermarket shelving",
+        imageAlt: "Smart space utilization with retail display shelving",
     },
 ];
 

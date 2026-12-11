@@ -17,18 +17,18 @@ import "swiper/css/navigation";
 --------------------------------- */
 
 const galleryImages = [
-    { src: "/categories/11.webp", className: "left-[7%] top-[22%] h-[150px] w-[106px]" },
-    { src: "/categories/12.webp", className: "left-[18%] top-[13%] h-[110px] w-[106px]" },
-    { src: "/categories/13.webp", className: "left-[29%] top-[22%] h-[190px] w-[106px]" },
-    { src: "/categories/14.webp", className: "left-[42%] top-[7%] h-[235px] w-[106px]" },
-    { src: "/categories/15.webp", className: "left-[56%] top-[7%] h-[235px] w-[106px]" },
-    { src: "/categories/16.webp", className: "left-[69%] top-[22%] h-[190px] w-[106px]" },
-    { src: "/categories/17.webp", className: "left-[80%] top-[13%] h-[110px] w-[106px]" },
-    { src: "/categories/18.webp", className: "left-[91%] top-[22%] h-[150px] w-[106px]" },
-    { src: "/categories/19.webp", className: "left-[7%] top-[72%] h-[150px] w-[106px]" },
-    { src: "/categories/20.webp", className: "left-[18%] top-[63%] h-[110px] w-[106px]" },
-    { src: "/categories/11.webp", className: "left-[80%] top-[63%] h-[110px] w-[106px]" },
-    { src: "/categories/13.webp", className: "left-[91%] top-[72%] h-[150px] w-[106px]" },
+    { src: "/categories/11.webp", alt: "Blue double-sided grocery rack displaying packaged food, grains, spices and household products", className: "left-[7%] top-[22%] h-[150px] w-[106px]" },
+    { src: "/categories/12.webp", alt: "Retail shelving display for household goods, kitchenware, textiles and grocery products", className: "left-[18%] top-[13%] h-[110px] w-[106px]" },
+    { src: "/categories/13.webp", alt: "Grocery wall rack displaying packaged food, beverages, toiletries and household products", className: "left-[29%] top-[22%] h-[190px] w-[106px]" },
+    { src: "/categories/14.webp", alt: "Retail pharmacy shelving displaying medicines, first aid, healthcare and personal care products", className: "left-[42%] top-[7%] h-[235px] w-[106px]" },
+    { src: "/categories/15.webp", alt: "Fresh fruit and vegetable display rack with black produce baskets and green shelf edges", className: "left-[56%] top-[7%] h-[235px] w-[106px]" },
+    { src: "/categories/16.webp", alt: "Multi-tier grocery display rack with biscuits, snacks, beverages and packaged food", className: "left-[69%] top-[22%] h-[190px] w-[106px]" },
+    { src: "/categories/17.webp", alt: "Retail display cabinet with shelves for smartphones, headphones, smartwatches and electronics", className: "left-[80%] top-[13%] h-[110px] w-[106px]" },
+    { src: "/categories/18.webp", alt: "Illuminated retail shelving displaying cosmetics, skincare and personal care products", className: "left-[91%] top-[22%] h-[150px] w-[106px]" },
+    { src: "/categories/19.webp", alt: "Black retail display rack showcasing stationery, toys, gifts and decorative products", className: "left-[7%] top-[72%] h-[150px] w-[106px]" },
+    { src: "/categories/20.webp", alt: "Retail wall rack displaying paint cans, hardware tools, electrical goods and supplies", className: "left-[18%] top-[63%] h-[110px] w-[106px]" },
+    { src: "/categories/11.webp", alt: "Blue double-sided grocery rack displaying packaged food, grains, spices and household products", className: "left-[80%] top-[63%] h-[110px] w-[106px]" },
+    { src: "/categories/13.webp", alt: "Grocery wall rack displaying packaged food, beverages, toiletries and household products", className: "left-[91%] top-[72%] h-[150px] w-[106px]" },
 ];
 
 /* ---------------------------------
@@ -197,7 +197,7 @@ export default function TestimonialsSection() {
                             >
                                 <Image
                                     src={image.src}
-                                    alt="Retail shelving and display racks"
+                                    alt={image?.alt || "Supermarket shelving and grocery rack installation"}
                                     fill
                                     sizes="106px"
                                     quality={70}

@@ -12,6 +12,7 @@ const projects = [
         description:
             "Heavy-duty racks for atta and oil · fitted in 3 days",
         image: "/projects/1.jpeg",
+        imageAlt: "Retail shelving installation project showcase image 1",
     },
     {
         category: "Loose Staples Shop",
@@ -19,6 +20,7 @@ const projects = [
         description:
             "Installed in 2 days",
         image: "/projects/5.jpeg",
+        imageAlt: "Retail shelving installation project showcase image 5",
     },
     {
         category: "Wholesale Godown",
@@ -26,6 +28,7 @@ const projects = [
         description:
             "Vegetable and grocery racks for wholesale · fitted in 1 days",
         image: "/projects/3.jpeg",
+        imageAlt: "Retail shelving installation project showcase image 3",
     },
 ];
 
@@ -61,7 +64,7 @@ export default function ProjectsSection() {
 
                                 <Image
                                     src={project.image}
-                                    alt={project.category + " grocery rack project in Noida"}
+                                    alt={project.imageAlt}
                                     fill
                                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                     className="object-cover transition-transform duration-700 group-hover:scale-110"

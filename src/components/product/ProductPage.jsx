@@ -65,7 +65,7 @@ export default function ProductPage({ product, category, relatedProducts }) {
                                 <div className="relative z-10 h-[85%] w-[90%]">
                                     <Image
                                         src={product.image}
-                                        alt={product.name}
+                                        alt={product.imgAlt || product.name}
                                         fill
                                         priority
                                         sizes="(max-width: 1024px) 100vw, 50vw"
@@ -291,7 +291,7 @@ export default function ProductPage({ product, category, relatedProducts }) {
                             <div className="relative h-[220px] overflow-hidden rounded-[22px] bg-[#EDF2F7] md:h-[450px]">
                                 <Image
                                     src={"/product-key.webp"}
-                                    alt="Grocery wall rack features"
+                                    alt="Arya Insulation retail shelving range featuring grocery gondola, produce and wall display racks"
                                     fill
                                     unoptimized
                                     sizes="(max-width: 1024px) 100vw, 50vw"

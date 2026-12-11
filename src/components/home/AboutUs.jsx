@@ -198,7 +198,7 @@ export default function AboutUs() {
 
                                 <Image
                                     src="/why3.webp"
-                                    alt="Arya Insulation Customer Support"
+                                    alt="Smart space utilization with retail display shelving"
                                     fill
                                     sizes="(max-width: 1023px) 50vw, 25vw"
                                     quality={75}

@@ -23,6 +23,7 @@ const products = [
         description:
             "Smart shelving solutions for organized grocery product displays.",
         image: "/products/3.webp",
+        alt: "Black and white multi-tier grocery wall shelving rack for retail stores",
         href: "/grocery-wall-rack-for-shop",
     },
     {
@@ -31,6 +32,7 @@ const products = [
         description:
             "Versatile double-sided shelving designed for modern supermarkets.",
         image: "/products/2.webp",
+        alt: "Dark grey double-sided supermarket gondola rack with green shelf edges",
         href: "/double-sided-grocery-rack",
     },
     {
@@ -47,6 +49,7 @@ const products = [
         description:
             "Strong metal shelving solutions for demanding storage requirements.",
         image: "/products/7.webp",
+        alt: "Blue and white double-sided grocery gondola rack with multiple display shelves",
         href: "/provision-store-double-sided-grocery-rack",
     },
     {
@@ -254,7 +257,7 @@ export default function ProductSlider() {
 
                                     <Image
                                         src={product.image}
-                                        alt={product.name}
+                                        alt={product?.alt || product.name}
                                         fill
                                         sizes="(max-width: 639px) 230px, (max-width: 767px) 250px, 280px"
                                         quality={75}

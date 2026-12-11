@@ -13,6 +13,7 @@ const reasons = [
         description:
             "We manufacture high-quality retail display racks using durable materials and precision engineering to ensure long-lasting performance.",
         image: "/categories/11.webp",
+        imageAlt: "Blue double-sided grocery rack displaying packaged food, grains, spices and household products",
         color: "bg-[#EAF0F5]",
     },
     {
@@ -20,6 +21,7 @@ const reasons = [
         description:
             "Every retail space is different. We provide customized rack designs according to your store layout, product requirements and available space.",
         image: "/categories/15.webp",
+        imageAlt: "Fresh fruit and vegetable display rack with black produce baskets and green shelf edges",
         color: "bg-[#FFF0E3]",
     },
     {
@@ -27,6 +29,7 @@ const reasons = [
         description:
             "Our innovative shelving systems help maximize storage capacity, improve product visibility and create organized shopping environments.",
         image: "/categories/13.webp",
+        imageAlt: "Grocery wall rack displaying packaged food, beverages, toiletries and household products",
         color: "bg-[#EEF2ED]",
     },
     {
@@ -34,6 +37,7 @@ const reasons = [
         description:
             "From design and manufacturing to final delivery, we focus on quality, reliability and customer satisfaction at every stage.",
         image: "/categories/14.webp",
+        imageAlt: "Retail pharmacy shelving displaying medicines, first aid, healthcare and personal care products",
         color: "bg-[#F2EDF5]",
     },
 ];
@@ -105,11 +109,10 @@ export default function WhyChooseUs() {
                             >
                                 {/* Content */}
                                 <div
-                                    className={`relative z-10 flex min-w-0 flex-col ${
-                                        isActive
-                                            ? "flex-1"
-                                            : "h-full w-full items-center justify-center text-center"
-                                    }`}
+                                    className={`relative z-10 flex min-w-0 flex-col ${isActive
+                                        ? "flex-1"
+                                        : "h-full w-full items-center justify-center text-center"
+                                        }`}
                                 >
                                     {isActive ? (
                                         <>

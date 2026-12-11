@@ -52,7 +52,7 @@ export default function Navbar() {
                 <Link href="/" className="shrink-0 flex items-center gap-2">
                     <img
                         src="/logo.webp"
-                        alt="Arya Insulation Pvt. Ltd."
+                        alt="Arya Insulation Pvt Ltd company logo"
                         className="h-14 w-14 object-contain"
                     />
                     <div>

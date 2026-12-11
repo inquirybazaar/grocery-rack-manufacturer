@@ -14,12 +14,12 @@ import "swiper/css";
 import "swiper/css/navigation";
 
 const industries = [
-    { name: "Supermarkets", number: "01", image: "/categories/11.webp" },
-    { name: "Grocery Stores", number: "02", image: "/categories/15.webp" },
-    { name: "Hypermarkets", number: "03", image: "/categories/16.webp" },
-    { name: "Convenience Stores", number: "04", image: "/categories/12.webp" },
-    { name: "Departmental Stores", number: "05", image: "/categories/14.webp" },
-    { name: "Wholesale Stores", number: "06", image: "/categories/18.webp" },
+    { name: "Supermarkets", number: "01", image: "/categories/11.webp", imageAlt: "Blue double-sided grocery rack displaying packaged food, grains, spices and household products" },
+    { name: "Grocery Stores", number: "02", image: "/categories/15.webp", imageAlt: "Fresh fruit and vegetable display rack with black produce baskets and green shelf edges", },
+    { name: "Hypermarkets", number: "03", image: "/categories/16.webp", imageAlt: "Multi-tier grocery display rack with biscuits, snacks, beverages and packaged food" },
+    { name: "Convenience Stores", number: "04", image: "/categories/12.webp", imageAlt: "Retail shelving display for household goods, kitchenware, textiles and grocery products" },
+    { name: "Departmental Stores", number: "05", image: "/categories/14.webp", imageAlt: "Retail pharmacy shelving displaying medicines, first aid, healthcare and personal care products" },
+    { name: "Wholesale Stores", number: "06", image: "/categories/18.webp", imageAlt: "Illuminated retail shelving displaying cosmetics, skincare and personal care products", },
 ];
 
 const IndustryCard = memo(function IndustryCard({ industry }) {
@@ -34,7 +34,7 @@ const IndustryCard = memo(function IndustryCard({ industry }) {
 
                 <Image
                     src={industry.image}
-                    alt={industry.name}
+                    alt={industry.imageAlt || industry.name}
                     width={400}
                     height={400}
                     sizes="(max-width: 767px) 45vw, (max-width: 1023px) 30vw, 25vw"

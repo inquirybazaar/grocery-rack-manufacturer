@@ -18,7 +18,7 @@ const steps = [
         description:
             "We measure your shop, prepare a self-service layout and manufacture every rack in our factory.",
         image: "/products/2.webp",
-        imageAlt: "Grocery store layout planning and rack measurements",
+        imageAlt: "Dark grey double-sided supermarket gondola rack with green shelf edges",
         icon: ClipboardList,
         number: "01",
     },
@@ -28,7 +28,7 @@ const steps = [
         description:
             "After closing, existing shelves are removed and the shop is prepared for the new display setup.",
         image: "/products/3.webp",
-        imageAlt: "Retail shop shelving preparation and old rack removal",
+        imageAlt: "Black and white multi-tier grocery wall shelving rack for retail stores",
         icon: Hammer,
         number: "02",
     },
@@ -38,7 +38,7 @@ const steps = [
         description:
             "Our installation team positions, levels and installs your new grocery racks with shelf price strips.",
         image: "/products/7.webp",
-        imageAlt: "Professional installation of supermarket grocery racks",
+        imageAlt: "Blue and white double-sided grocery gondola rack with multiple display shelves",
         icon: PackageCheck,
         number: "03",
     },
@@ -48,7 +48,7 @@ const steps = [
         description:
             "Arrange your products shelf by shelf and welcome customers to your newly organized grocery store.",
         image: "/products/19.webp",
-        imageAlt: "Completed modern grocery store with organized display racks",
+        imageAlt: "White supermarket gondola shelving rack with yellow side panels",
         icon: Store,
         number: "04",
     },

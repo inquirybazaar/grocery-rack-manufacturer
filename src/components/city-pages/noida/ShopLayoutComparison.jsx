@@ -22,7 +22,7 @@ const layouts = {
         description:
             "In a traditional kirana store, customers depend on staff to find products. Stock stays behind the counter, making browsing and product discovery difficult.",
         image: "/download.png",
-        imageAlt: "Traditional Indian kirana store with counter service",
+        imageAlt: "Grocery rack product brochure or downloadable catalogue graphic",
         features: [
             "Customers can only purchase products they request.",
             "Queues build up while staff fetch individual items.",
@@ -37,7 +37,7 @@ const layouts = {
         description:
             "Transform your kirana store into a modern shopping destination. Organized grocery racks allow customers to browse, compare and select products independently.",
         image: "/why3.webp",
-        imageAlt: "Modern Indian grocery store with organized retail display racks",
+        imageAlt: "Smart space utilization with retail display shelving",
         features: [
             "Customers freely browse and select products.",
             "Organized aisles make shopping convenient.",

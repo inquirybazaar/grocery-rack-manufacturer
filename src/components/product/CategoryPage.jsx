@@ -140,7 +140,7 @@ export default function CategoryPage({ category }) {
 
                                         <Image
                                             src={getProductImage(product.image)}
-                                            alt={product.name}
+                                            alt={product.alt || product.name}
                                             fill
                                             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                                             className="object-contain p-3 transition-transform duration-700 group-hover:scale-105"

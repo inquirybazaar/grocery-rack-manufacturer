@@ -117,7 +117,7 @@ function FooterCTA() {
           <Link href="/" className="inline-block">
             <Image
               src="/logo.webp"
-              alt="Arya Display"
+              alt="Arya Insulation Pvt Ltd company logo"
               width={145}
               height={65}
               sizes="(max-width: 768px) 80px, 90px"
@@ -312,7 +312,7 @@ export default function Footer() {
           <Link href="/" className="shrink-0">
             <Image
               src="/logo.webp"
-              alt="Arya Display"
+              alt="Arya Insulation Pvt Ltd company logo"
               width={90}
               height={20}
               sizes="60px"

@@ -8,42 +8,49 @@ const projects = [
         name: "Modern Grocery Store Display",
         location: "Noida, Uttar Pradesh",
         image: "/projects/1.jpeg",
+         imageAlt:"Retail shelving installation project showcase image 1",
     },
     {
         id: 2,
         name: "Premium Racks Installation",
         location: "Gurugram, Haryana",
         image: "/projects/2.jpeg",
+         imageAlt:"Retail shelving installation project showcase image 2",
     },
     {
         id: 3,
         name: "Retail Display & Shelving Solutions",
         location: "Ghaziabad, Uttar Pradesh",
         image: "/projects/3.jpeg",
+         imageAlt:"Retail shelving installation project showcase image 3",
     },
     {
         id: 4,
         name: "Modern Departmental Store Setup",
         location: "Faridabad, Haryana",
         image: "/projects/4.jpeg",
+         imageAlt:"Retail shelving installation project showcase image 4",
     },
     {
         id: 5,
         name: "Organized Kirana Store Racking",
         location: "Greater Noida, Uttar Pradesh",
         image: "/projects/5.jpeg",
+         imageAlt:"Retail shelving installation project showcase image 5",
     },
     {
         id: 6,
         name: "Commercial Retail Rack Installation",
         location: "Dwarka, New Delhi",
         image: "/projects/6.jpeg",
+         imageAlt:"Retail shelving installation project showcase image 6",
     },
     {
         id: 7,
         name: "Complete Grocery Display Setup",
         location: "Bahadurgarh, Haryana",
         image: "/projects/7.jpeg",
+        imageAlt:"Retail shelving installation project showcase image 7",
     },
 ];
 
@@ -119,7 +126,7 @@ export default function Projects() {
 
                                     <Image
                                         src={project.image}
-                                        alt={project.name}
+                                        alt={project.imageAlt}
                                         fill
                                         loading="lazy"
                                         className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"

@@ -14,6 +14,7 @@ const rackTypes = [
             "For packets, jars, boxes and 1 kg packs. 6–7 ft tall with 5–6 adjustable shelves.",
         price: "From ₹6800",
         image: "/categories/11.webp",
+        imageAlt: "Blue double-sided grocery rack displaying packaged food, grains, spices and household products",
     },
     {
         title: "Fruit and Vegetable Rack",
@@ -23,6 +24,7 @@ const rackTypes = [
             "For atta bags, oil tins and 5 kg packs. Thicker shelves with reinforcing bars underneath.",
         price: "From ₹8100",
         image: "/categories/15.webp",
+        imageAlt: "Fresh fruit and vegetable display rack with black produce baskets and green shelf edges",
         featured: true,
     },
     {
@@ -42,6 +44,7 @@ const rackTypes = [
             "A slotted angle frame for reserve stock behind the shop, re-set as your stock changes.",
         price: "From ₹13500",
         image: "/categories/16.webp",
+        imageAlt: "Multi-tier grocery display rack with biscuits, snacks, beverages and packaged food"
     },
 ];
 
@@ -82,7 +85,7 @@ export default function GroceryRacksByLoad() {
                             <div className="relative flex h-[190px] items-center justify-center overflow-hidden bg-[#F6F8FA] p-4">
                                 <Image
                                     src={rack.image}
-                                    alt={rack.title}
+                                    alt={rack.imageAlt || rack.title}
                                     fill
                                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                                     className="object-contain p-3 transition-transform duration-500 group-hover:scale-110"

@@ -20,6 +20,7 @@ const rackItems = [
         description: "6–7 ft, with 5–6 adjustable shelves for staples, packets, jars and everyday grocery products.",
         price: "From ₹13,950",
         image: "/products/11.webp",
+        imageAlt: "Multi-sided corner grocery display rack with orange shelf edges and safety rails",
         icon: Layers3,
     },
     {
@@ -29,6 +30,7 @@ const rackItems = [
         description: "Double-sided grocery rack, designed to organize products while maintaining visibility across the store.",
         price: "From ₹1,416",
         image: "/products/14.webp",
+        imageAlt: "White grocery wall rack with dark grey shelf front panels",
         icon: ShoppingBasket,
     },
     {
@@ -39,6 +41,7 @@ const rackItems = [
             "Tiered display crates near the entrance for fresh fruits, vegetables and daily essentials.",
         price: "From ₹2,500",
         image: "/products/23.webp",
+        imageAlt: "White grocery wall rack with red front shelf strips for retail product display",
         icon: Apple,
     },
     {
@@ -49,6 +52,7 @@ const rackItems = [
             "Functional checkout counter with front display shelves for impulse purchases and secure storage.",
         price: "From ₹10,499",
         image: "/products/20.webp",
+        imageAlt: "Wood-finish retail display shelving unit with storage drawers and black frame",
         icon: CreditCard,
     },
     {
@@ -59,6 +63,7 @@ const rackItems = [
             "Convenient entrance basket stand to help customers collect their shopping baskets easily.",
         price: "From ₹2,499",
         image: "/products/33.webp",
+        imageAlt: "White grocery wall rack with red front shelf strips for retail product display",
         icon: ShoppingBag,
     },
 ];
@@ -117,7 +122,7 @@ export default function GroceryRackTypes() {
 
                                     <img
                                         src={item.image}
-                                        alt={item.title}
+                                        alt={item.imageAlt || item.title}
                                         loading="lazy"
                                         className="h-full w-full object-contain p-4 transition-transform duration-700 group-hover:scale-110"
                                     />

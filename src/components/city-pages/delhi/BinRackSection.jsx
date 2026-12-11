@@ -84,7 +84,7 @@ export default function BinRackSection() {
                         <div className="relative z-10 h-[320px] w-full sm:h-[400px] lg:h-[470px]">
                             <Image
                                 src="/categories/11.webp"
-                                alt="Food-grade bin rack for loose dal, rice and spices"
+                                alt="Blue double-sided grocery rack displaying packaged food, grains, spices and household products"
                                 fill
                                 priority
                                 sizes="(max-width: 1024px) 100vw, 50vw"

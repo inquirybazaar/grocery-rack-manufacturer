@@ -167,7 +167,7 @@ Contact: ${phone}`;
                         <div className="bg-white rounded-xl p-4 inline-flex items-center justify-center mb-5">
                             <Image
                                 src="/logo.webp"
-                                alt="Arya Industries"
+                                alt="Arya Insulation Pvt Ltd company logo"
                                 width={190}
                                 height={75}
                                 className="w-20 h-auto object-contain"

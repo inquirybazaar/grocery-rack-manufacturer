@@ -14,17 +14,19 @@ const cards = [
         years: "15+",
         label: "Years of Experience",
         image: "/products/7.webp",
+        alt: "Blue and white double-sided grocery gondola rack with multiple display shelves",
     },
     {
         id: 2,
         type: "image",
         image: "/about-1.webp",
-        alt: "Supermarket rack display",
+        alt: "Arya Insulation retail rack manufacturing and company overview image",
     },
     {
         id: 3,
         type: "imageText",
         image: "/categories/1.webp",
+        imageAlt: "Modern supermarket interior with central gondola racks and wall-mounted grocery shelving",
         eyebrow: "OUR EXPERTISE",
         title: "Built for Strength. Designed for Retail.",
     },
@@ -32,12 +34,14 @@ const cards = [
         id: 4,
         type: "image",
         image: "/categories/2.webp",
+        imageAlt: "Modern retail store interior with wall-mounted and central grocery display shelving",
         alt: "Modern supermarket interior",
     },
     {
         id: 5,
         type: "imageText",
         image: "/categories/5.webp",
+        imageAlt: "Supermarket produce section with fruit and vegetable display racks and grocery shelving",
         eyebrow: "SMART SOLUTIONS",
         title: "Making Every Retail Space Count.",
     },
@@ -53,12 +57,13 @@ const cards = [
         id: 7,
         type: "image",
         image: "/categories/9.webp",
-        alt: "Supermarket rack installation",
+        alt: "Retail shop shelving displaying stationery, toys, gifts and assorted merchandise",
     },
     {
         id: 8,
         type: "imageText",
         image: "/categories/6.webp",
+        imageAlt: "Supermarket interior with grocery aisles, product shelves and refrigerated display cases",
         eyebrow: "OUR COMMITMENT",
         title: "Quality in Every Detail.",
     },
@@ -121,7 +126,7 @@ function BentoCard({ card }) {
                 <>
                     <Image
                         src={card.image}
-                        alt={card.title}
+                        alt={card?.imageAlt || card.title}
                         fill
                         unoptimized
                         sizes="(max-width: 768px) 100vw, 20vw"
@@ -157,7 +162,7 @@ function BentoCard({ card }) {
                 <>
                     <Image
                         src={card.image}
-                        alt={card.title}
+                        alt={card?.imageAlt || card.title}
                         fill
                         unoptimized
                         sizes="(max-width: 768px) 100vw, 20vw"
@@ -210,7 +215,7 @@ function BentoCard({ card }) {
                 <>
                     <Image
                         src={card.image}
-                        alt={card.title}
+                        alt={card?.imageAlt || card.title}
                         fill
                         unoptimized
                         sizes="(max-width: 768px) 100vw, 20vw"
