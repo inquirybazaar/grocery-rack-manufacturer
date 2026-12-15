@@ -48,7 +48,7 @@ export default async function Sitemap() {
         },
          {
             name: "Grocery Rack Manufacturer in India",
-            href: "/grocery-racks-in-india",
+            href: "/grocery-racks-manufacturer-india",
             description: "Grocery racks and supermarket shelving solutions for retailers across India.",
         },
     ];

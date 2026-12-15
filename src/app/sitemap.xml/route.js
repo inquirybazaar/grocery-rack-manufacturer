@@ -18,7 +18,7 @@ const staticPaths = [
     "/grocery-racks-in-delhi",
     "/grocery-racks-in-gurugram",
     "/grocery-racks-in-noida",
-    "/grocery-racks-in-india",
+    "/grocery-racks-manufacturer-india",
 ];
 
 function escapeXml(value) {
