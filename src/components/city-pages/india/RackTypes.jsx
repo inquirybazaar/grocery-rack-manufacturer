@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, SlidersHorizontal, X } from "lucide-react";
 
 /*
  * blocks: ordered content of each rack type.
@@ -197,8 +198,37 @@ const rackTypes = [
 const slugify = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 export default function RackTypes() {
+    const [filterOpen, setFilterOpen] = useState(false);
+    const [activeId, setActiveId] = useState(null);
+
+    // Lock body scroll while the sheet is open + close on Escape
+    useEffect(() => {
+        if (!filterOpen) return;
+        const prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        const onKey = (e) => e.key === "Escape" && setFilterOpen(false);
+        window.addEventListener("keydown", onKey);
+        return () => {
+            document.body.style.overflow = prevOverflow;
+            window.removeEventListener("keydown", onKey);
+        };
+    }, [filterOpen]);
+
+    const handleSelect = (id) => {
+        setActiveId(id);
+        setFilterOpen(false);
+        // wait for the scroll lock to release, then jump
+        setTimeout(() => {
+            document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 80);
+    };
+
+    const activeTitle = activeId
+        ? rackTypes.find((r) => slugify(r.title) === activeId)?.title
+        : null;
+
     return (
-<section id="rack-types" className="relative w-full overflow-x-clip bg-[#F3F5F7] py-12 sm:py-16 lg:py-20">
+        <section id="rack-types" className="relative w-full overflow-x-clip bg-[#F3F5F7] py-12 sm:py-16 lg:py-20">
             <div className="pointer-events-none absolute -right-40 top-20 h-[420px] w-[420px] rounded-full bg-[#F58220]/10 blur-[120px]" />
 
             <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
@@ -232,8 +262,8 @@ export default function RackTypes() {
                     </div>
                 </div>
 
-                {/* Quick jump chips */}
-                <div className="mb-12 flex flex-wrap gap-2">
+                {/* Desktop / tablet: quick jump chips */}
+                <div className="mb-12 hidden flex-wrap gap-2 md:flex">
                     {rackTypes.map((rack, index) => (
                         <a
                             key={rack.title}
@@ -248,6 +278,95 @@ export default function RackTypes() {
                     ))}
                 </div>
 
+                {/* Mobile: filter button */}
+                <div className="mb-10 md:hidden">
+                    <button
+                        type="button"
+                        onClick={() => setFilterOpen(true)}
+                        aria-haspopup="dialog"
+                        aria-expanded={filterOpen}
+                        className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[#DCE2EA] bg-white px-4 py-3.5 text-left shadow-sm active:scale-[0.99]"
+                    >
+                        <span className="flex min-w-0 items-center gap-3">
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F58220] text-[#102A43]">
+                                <SlidersHorizontal size={18} />
+                            </span>
+                            <span className="flex min-w-0 flex-col">
+                                <span className="text-sm font-extrabold text-[#102A43]">Filter by rack type</span>
+                                <span className="truncate text-xs text-[#64748B]">
+                                    {activeTitle ?? `${rackTypes.length} categories`}
+                                </span>
+                            </span>
+                        </span>
+                        <ArrowRight size={18} className="shrink-0 -rotate-90 text-[#102A43]" />
+                    </button>
+                </div>
+
+                {/* Mobile: bottom sheet */}
+                <div
+                    className={`fixed inset-0 z-[100] md:hidden ${filterOpen ? "" : "pointer-events-none"}`}
+                    aria-hidden={!filterOpen}
+                >
+                    {/* Backdrop */}
+                    <div
+                        onClick={() => setFilterOpen(false)}
+                        className={`absolute inset-0 bg-[#102A43]/60 backdrop-blur-sm transition-opacity duration-300 ${filterOpen ? "opacity-100" : "opacity-0"}`}
+                    />
+
+                    {/* Sheet */}
+                    <div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Filter by rack type"
+                        className={`absolute inset-x-0 bottom-0 flex max-h-[80vh] flex-col rounded-t-3xl bg-white shadow-2xl transition-transform duration-300 ease-out ${filterOpen ? "translate-y-0" : "translate-y-full"}`}
+                    >
+                        {/* Grab handle */}
+                        <div className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-[#DCE2EA]" />
+
+                        {/* Header */}
+                        <div className="flex shrink-0 items-center justify-between px-5 pb-3 pt-4">
+                            <h3 className="text-lg font-extrabold text-[#102A43]">Select rack type</h3>
+                            <button
+                                type="button"
+                                onClick={() => setFilterOpen(false)}
+                                aria-label="Close filter"
+                                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F3F5F7] text-[#102A43]"
+                            >
+                                <X size={18} />
+                            </button>
+                        </div>
+
+                        {/* Options */}
+                        <ul className="flex-1 space-y-2 overflow-y-auto overscroll-contain px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+                            {rackTypes.map((rack, index) => {
+                                const id = slugify(rack.title);
+                                const active = activeId === id;
+                                return (
+                                    <li key={rack.title}>
+                                        <button
+                                            type="button"
+                                            onClick={() => handleSelect(id)}
+                                            className={`flex w-full items-center gap-3 rounded-2xl border px-3.5 py-3 text-left transition-colors ${
+                                                active
+                                                    ? "border-[#F58220] bg-[#FFF7EE]"
+                                                    : "border-[#E2E8F0] bg-white active:bg-[#F3F5F7]"
+                                            }`}
+                                        >
+                                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F58220] text-xs font-extrabold text-[#102A43]">
+                                                {index + 1}
+                                            </span>
+                                            <span className="flex-1 text-sm font-semibold leading-snug text-[#102A43]">
+                                                {rack.title}
+                                            </span>
+                                            {active && <Check size={18} strokeWidth={3} className="shrink-0 text-[#F58220]" />}
+                                        </button>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </div>
+                </div>
+
                 {/* Rack types */}
                 <div className="space-y-12 lg:space-y-16">
                     {rackTypes.map((rack, index) => {
@@ -259,37 +378,37 @@ export default function RackTypes() {
                                 key={rack.title}
                                 className="group relative scroll-mt-28 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-0"
                             >
-{/* Image */}
-<div className={`relative z-10 lg:col-span-5 ${reversed ? "lg:order-2 lg:-ml-10" : "lg:-mr-10"}`}>
-    <div className="relative h-[420px] overflow-hidden rounded-3xl bg-[#E2E7ED] shadow-2xl sm:h-[380px] lg:sticky lg:top-28 lg:h-[80%]">
-        {/* Blurred backdrop: fills any space around the full image */}
-        <img
-            src={rack.image}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            className="absolute inset-0 block h-full w-full max-w-none scale-110 object-cover object-center opacity-70 blur-2xl"
-        />
+                                {/* Image */}
+                                <div className={`relative z-10 lg:col-span-5 ${reversed ? "lg:order-2 lg:-ml-10" : "lg:-mr-10"}`}>
+                                    <div className="relative h-[420px] overflow-hidden rounded-3xl bg-[#E2E7ED] shadow-2xl sm:h-[380px] lg:sticky lg:top-28 lg:h-[80%]">
+                                        {/* Blurred backdrop: fills any space around the full image */}
+                                        <img
+                                            src={rack.image}
+                                            alt=""
+                                            aria-hidden="true"
+                                            loading="lazy"
+                                            className="absolute inset-0 block h-full w-full max-w-none scale-110 object-cover object-center opacity-70 blur-2xl"
+                                        />
 
-        {/* Full image, never cropped */}
-        <img
-            src={rack.image}
-            alt={rack.imageAlt}
-            loading="lazy"
-            className="absolute inset-0 block h-full w-full max-w-none object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
-        />
+                                        {/* Full image, never cropped */}
+                                        <img
+                                            src={rack.image}
+                                            alt={rack.imageAlt}
+                                            loading="lazy"
+                                            className="absolute inset-0 block h-full w-full max-w-none object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                                        />
 
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#102A43]/85 to-transparent" />
+                                        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#102A43]/85 to-transparent" />
 
-        <span className="absolute left-4 top-4 rounded-full bg-[#F58220] px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#102A43]">
-            {String(index + 1).padStart(2, "0")} / {rackTypes.length}
-        </span>
+                                        <span className="absolute left-4 top-4 rounded-full bg-[#F58220] px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#102A43]">
+                                            {String(index + 1).padStart(2, "0")} / {rackTypes.length}
+                                        </span>
 
-        <p className="absolute bottom-5 left-5 right-5 text-xl font-extrabold leading-snug text-white sm:text-2xl">
-            {rack.title}
-        </p>
-    </div>
-</div>
+                                        <p className="absolute bottom-5 left-5 right-5 text-xl font-extrabold leading-snug text-white sm:text-2xl">
+                                            {rack.title}
+                                        </p>
+                                    </div>
+                                </div>
 
                                 {/* Content */}
                                 <div
