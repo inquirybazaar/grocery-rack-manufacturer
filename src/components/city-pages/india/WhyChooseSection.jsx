@@ -49,7 +49,7 @@ export default function WhyChooseSection() {
                         Why Choose Arya Insulation as Your{" "}
                         <span className="text-[#F58220]">Grocery Rack Manufacturer?</span>
                     </h2>
-                    <p className="mt-4 text-sm leading-7 text-[#64748B] sm:text-base lg:text-[17px]">
+                    <p className="mt-4 text-sm leading-7 text-[#64748B] sm:text-base lg:text-[17px] w-full">
                         Choosing a grocery rack manufacturer is an important decision because
                         the shelving system becomes a functional part of your retail business.
                     </p>
