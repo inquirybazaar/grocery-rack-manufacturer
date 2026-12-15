@@ -49,29 +49,17 @@ export default function Introduction() {
                 <div>
                     <div className="space-y-5">
                         <p className="border-l-4 border-[#F58220] pl-5 text-lg font-semibold leading-8 text-[#102A43] sm:text-xl sm:leading-9">
-                            Whether you are setting up a new grocery shop, renovating an existing
-                            supermarket or expanding a departmental store, choosing the right
-                            shelving system plays an important role in your store&apos;s overall
-                            functionality. Well-planned grocery racks help retailers organise
-                            different product categories, improve product visibility, simplify
-                            stock management and provide customers with a convenient shopping
-                            experience.
+                          Whether you are setting up a new kirana shop, renovating an existing grocery store or expanding a supermarket, choosing the right shelving system plays an important role in your store's functionality. Well-designed grocery racks help retailers organise different product categories, improve product visibility, manage available space and create a convenient shopping experience.
+
                         </p>
 
-                        <p className="text-base leading-8 text-[#475569] lg:text-[17px]">
-                            With more than 15 years of experience and 5,000+ completed projects
-                            highlighted on our website, Arya Insulation focuses on practical
-                            retail display solutions for different store formats. Our product
-                            range includes grocery wall racks, double-sided racks, kirana shop
-                            racks, departmental store shelving, heavy-duty racks, fruit and
-                            vegetable displays, hanging stands and customised retail fixtures.
-                        </p>
+                        {/* <p className="text-base leading-8 text-[#475569] lg:text-[17px]">
+                          
+                        </p> */}
 
                         <div className="rounded-2xl bg-[#102A43] p-6 sm:p-7">
                             <p className="text-base leading-8 text-white/90 lg:text-[17px]">
-                                From compact neighbourhood shops to large supermarket layouts, we
-                                help businesses explore shelving configurations suited to their
-                                store dimensions, product requirements and display preferences.
+                                With over 15 years of experience, Arya Insulation Pvt. Ltd. offers practical retail shelving solutions for different store formats. Our product range includes grocery wall racks, single-sided and double-sided gondola racks, heavy-duty shelving, fruit and vegetable displays and customised retail fixtures.
                             </p>
                         </div>
                     </div>

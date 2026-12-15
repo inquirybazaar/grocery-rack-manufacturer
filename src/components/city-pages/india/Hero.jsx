@@ -20,16 +20,12 @@ export default function IndiaHero() {
                 {/* LEFT CONTENT */}
                 <div className="text-white">
                     <h1 className="max-w-[900px] text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl xl:text-6xl">
-                        <span className="text-[#F58220]">Grocery Rack Manufacturer in India</span>{" "}
-                        for Kirana Stores, Supermarkets &amp; Retail Businesses
+                        <span className="text-[#F58220]">Grocery Rack Manufacturer in India </span>{" "}
+                        for Kirana Stores & Supermarkets
                     </h1>
 
                     <p className="mt-5 max-w-[780px] text-base font-medium leading-relaxed text-white/90 sm:mt-8 md:text-lg">
-                        Looking for a reliable grocery rack manufacturer in India to organise
-                        your retail store, supermarket or kirana shop? Arya Insulation Pvt. Ltd.
-                        manufactures a wide range of grocery display racks and supermarket
-                        shelving solutions designed to improve product presentation, utilise
-                        available space and create organised shopping environments.
+                       Looking for a reliable grocery rack manufacturer and supplier in India? Arya Insulation Pvt. Ltd. manufactures and supplies a wide range of grocery display racks and supermarket shelving for kirana shops, grocery stores, supermarkets and retail businesses. Our shelving solutions help retailers organise product categories, improve product visibility and make efficient use of available store space.
                     </p>
                 </div>
 

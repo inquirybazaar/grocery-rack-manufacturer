@@ -55,16 +55,7 @@ const faqs = [
         answer:
             "The website presents Arya Insulation's retail shelving work as serving businesses across India. Contact the team with your destination city and pincode to confirm delivery arrangements, freight and timelines.",
     },
-    {
-        question: "What factors determine the price of grocery racks?",
-        answer:
-            "Pricing depends on the rack design, dimensions, material specifications, shelf arrangement, finish, quantity and project requirements. A customised quotation is preferable to assuming one standard price for every configuration.",
-    },
-    {
-        question: "How can I order grocery racks from Arya Insulation?",
-        answer:
-            "You can call our team or email your requirements. Share your city, store size, required rack categories, quantities and any reference photographs to begin the quotation process.",
-    },
+
 ];
 
 export default function India() {

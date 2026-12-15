@@ -17,7 +17,6 @@ const rackTypes = [
         blocks: [
             { p: "Grocery wall racks are an important shelving option for retailers who want to utilise the perimeter walls of their stores. These racks are suitable for displaying packaged food products, household essentials, groceries, personal care products, snacks and other frequently purchased items." },
             { p: "Wall-mounted or wall-side shelving arrangements help retailers use available vertical space without occupying the central shopping area. They can also be planned with different shelf configurations to accommodate products of varying dimensions." },
-            { p: "Our grocery wall racks are available in different configurations, including single-sided units, perforated-back designs, wire-mesh models, hook-based displays and options with additional bottom storage." },
             { p: "These racks are particularly suitable for:" },
             {
                 list: [
@@ -39,7 +38,6 @@ const rackTypes = [
         blocks: [
             { p: "Double-sided grocery racks, commonly known as gondola racks, are widely used for creating organised supermarket aisles. They provide display space on both sides of a central unit, allowing retailers to arrange multiple product categories within the available floor area." },
             { p: "These supermarket display racks are particularly useful when a store needs a structured aisle layout. Retailers can organise packaged food, snacks, beverages, household essentials and other merchandise on separate shelves." },
-            { p: "Depending on the store layout, double-sided shelving can be positioned as a central display unit, with additional end-cap sections for selected merchandise or promotional products." },
             { p: "The main advantages include:" },
             {
                 list: [
@@ -50,7 +48,6 @@ const rackTypes = [
                     "Using available retail floor space efficiently.",
                 ],
             },
-            { p: "Arya Insulation offers different double-sided grocery rack configurations, including centre gondola racks, end-cap racks, header-board designs and mesh-back options." },
         ],
         explore: { before: "Explore our ", label: "Double Sided Grocery Racks", after: ".", href: "/double-sided-grocery-racks" },
     },
@@ -63,7 +60,6 @@ const rackTypes = [
             { p: "A well-organised kirana shop needs shelving that makes the most of every available corner. Unlike larger supermarkets, neighbourhood grocery stores often operate within limited floor areas, making product placement and storage planning particularly important." },
             { p: "Kirana shop racks help retailers arrange everyday grocery products, packaged food, biscuits, snacks, personal care items, household essentials and other merchandise in an organised manner." },
             { p: "Depending on the store dimensions, retailers can combine wall racks, compact display units, corner shelving and counters to create a practical layout." },
-            { p: "For a small kirana shop, wall-side racks can help preserve the central area for customer movement. For larger stores, double-sided units can introduce additional display capacity." },
             { p: "Arya Insulation provides different kirana shelving configurations, including individual racks, complete rack sets, counter racks, corner racks, price-strip options and models with bins." },
             { p: "These solutions are suitable for:" },
             {
@@ -87,8 +83,6 @@ const rackTypes = [
             { p: "General and provision stores sell a wide variety of products, including packaged groceries, food staples, household essentials, personal care items and everyday consumables." },
             { p: "Managing different product categories within one retail space requires a shelving system that supports organised product placement and convenient stock access." },
             { p: "General and provision store grocery racks can be configured using single-sided shelves, double-sided displays, corner units and specialised racks depending on the products being displayed." },
-            { p: "Retailers can also organise their stores into dedicated product sections, helping customers find merchandise more easily." },
-            { p: "Our general and provision store rack range includes compact display units, corner racks, hanging options, counter racks, bins and heavy-duty configurations." },
         ],
         explore: { before: "Explore our ", label: "General and Provision Store Grocery Racks", after: ".", href: "/general-provision-store-grocery-racks" },
     },
@@ -112,7 +106,6 @@ const rackTypes = [
                     "Medium and large grocery stores.",
                 ],
             },
-            { p: "Arya Insulation offers different departmental store and mini supermarket rack configurations that can be discussed according to your store layout and display requirements." },
         ],
         explore: { before: "Explore our ", label: "Departmental Store and Mini Supermarket Grocery Racks", after: ".", href: "/departmental-store-mini-supermarket-grocery-racks" },
     },
@@ -126,7 +119,6 @@ const rackTypes = [
             { p: "Heavy-duty grocery racks are used for displaying or storing bulk packaged products, larger containers, household supplies and other merchandise that requires a more robust shelving arrangement." },
             { p: "While selecting heavy-duty racks, retailers should consider the material specification, frame construction, shelf thickness, overall dimensions and load capacity." },
             { p: "It is important to confirm the rated load capacity of each shelf with the manufacturer before placing heavier stock. Load capacity should never be assumed from the rack's appearance alone." },
-            { p: "Arya Insulation offers heavy-duty grocery shelving configurations for retail applications where stronger storage and display arrangements are required." },
         ],
         explore: { before: "Explore our ", label: "Heavy Duty Grocery Racks", after: ".", href: "/heavy-duty-grocery-racks" },
     },
@@ -149,7 +141,6 @@ const rackTypes = [
                     "Display units that complement the main supermarket shelving.",
                 ],
             },
-            { p: "These racks can be incorporated into kirana shops, provision stores, departmental stores and supermarkets." },
         ],
         explore: { before: "Explore our ", label: "Masala, Dry Fruit and Biscuit Grocery Racks", after: ".", href: "/masala-dry-fruit-biscuit-grocery-racks" },
     },
@@ -163,7 +154,6 @@ const rackTypes = [
             { p: "Fruit and vegetable grocery racks help retailers create a dedicated section for fresh produce while maintaining better separation from packaged food merchandise." },
             { p: "When selecting these displays, consider the size and shape of the products, ventilation requirements, cleaning access and the amount of stock that needs to be displayed." },
             { p: "A suitable layout can include separate sections for different produce categories, allowing customers to browse products conveniently." },
-            { p: "These displays are suitable for grocery shops, supermarkets, vegetable retailers and departmental stores." },
         ],
         explore: { before: "Explore our ", label: "Fruit and Vegetable Grocery Racks", after: ".", href: "/fruit-vegetable-grocery-racks" },
     },
@@ -243,22 +233,14 @@ export default function RackTypes() {
 
                     <div className="mt-4 space-y-4 text-sm leading-7 text-[#64748B] sm:text-base lg:text-[17px]">
                         <p>
-                            Every retail business has different shelving requirements. A small
-                            kirana shop needs an efficient arrangement that makes use of its
-                            limited floor area, whereas a supermarket requires properly planned
-                            aisles, multiple product sections and accessible display units.
+Every retail business has different shelving requirements. A small kirana shop needs an efficient arrangement that makes use of its limited floor area, whereas a supermarket requires properly planned aisles, multiple product sections and accessible display units.
                         </p>
                         <p>
-                            A suitable shelving arrangement helps retailers make better use of
-                            vertical and horizontal space while keeping products organised and
-                            accessible. It also creates a consistent appearance throughout the
-                            store, making it easier for customers to locate everyday essentials.
+                            A suitable shelving arrangement helps retailers make better use of vertical and horizontal space while keeping products organised and accessible. It also creates a consistent appearance throughout the store, making it easier for customers to locate everyday essentials.
                         </p>
-                        <p>
-                            At Arya Insulation, our range of grocery racks covers different
-                            retail applications, from wall-mounted shelving to double-sided
-                            gondola displays and specialised product stands.
-                        </p>
+                        {/* <p>
+                          At Arya Insulation, our range of grocery racks covers different retail applications, from wall-mounted shelving to double-sided gondola displays and specialised product stands.
+                        </p> */}
                     </div>
                 </div>
 

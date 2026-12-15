@@ -24,12 +24,12 @@ export default function LayoutPlanning() {
                             For smaller shops, wall-side shelving and compact display units can
                             help preserve customer movement space.
                         </p>
-                        <p>
+                        {/* <p>
                             For supermarkets, double-sided gondola racks can be used to
                             establish separate aisles. End displays and specialised stands can
                             be considered for products that require additional visibility.
-                        </p>
-                        <p>
+                        </p> */}
+                        {/* <p>
                             Retailers should also consider stock replenishment access, cleaning
                             requirements, entry and exit routes and the convenience of
                             employees who manage inventory.
@@ -38,7 +38,7 @@ export default function LayoutPlanning() {
                             The aim should be to create a layout in which merchandise is
                             organised, displayed clearly and accessible to customers without
                             making the store feel overcrowded.
-                        </p>
+                        </p> */}
                     </div>
                 </div>
             </div>

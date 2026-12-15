@@ -8,8 +8,6 @@ const details = [
     { label: "Rack requirements", text: "Mention whether you need wall racks, double-sided racks, heavy-duty shelving or specialised displays." },
     { label: "Required quantity", text: "Specify the number of units or approximate shelving requirement." },
     { label: "Product categories", text: "Explain what you intend to display or store." },
-    { label: "Technical requirements", text: "Share expected loading requirements, preferred shelf dimensions and finish where known." },
-    { label: "Layout or reference images", text: "Include photographs, drawings or measurements if available." },
 ];
 
 export default function QuotationGuide() {

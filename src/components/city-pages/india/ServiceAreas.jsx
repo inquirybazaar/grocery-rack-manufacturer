@@ -6,7 +6,6 @@ const cities = [
         paragraphs: [
             "Retailers looking for grocery racks in Delhi may require wall-mounted shelving, double-sided racks, departmental store displays or complete grocery store shelving arrangements.",
             "The suitable configuration depends on the shop dimensions, available floor area and merchandise categories.",
-            "Our project portfolio includes a Commercial Retail Rack Installation in Dwarka, New Delhi. This provides a relevant example of our retail display project experience in the capital.",
         ],
     },
     {
@@ -14,7 +13,6 @@ const cities = [
         paragraphs: [
             "Noida has retail businesses ranging from neighbourhood grocery stores to larger departmental outlets and supermarkets.",
             "For businesses looking for grocery racks in Noida, shelving arrangements can be discussed according to the store size, product categories and intended display layout.",
-            "Our portfolio features a Modern Grocery Store Display project in Noida, Uttar Pradesh.",
         ],
     },
     {
@@ -22,7 +20,6 @@ const cities = [
         paragraphs: [
             "Businesses searching for supermarket racks in Gurgaon need shelving solutions that match their store layout and merchandise requirements.",
             "Wall racks, centre gondola displays, specialised product shelving and additional storage units can be considered when planning a new retail outlet or upgrading an existing store.",
-            "Our project portfolio showcases a Premium Racks Installation in Gurugram, Haryana.",
         ],
     },
     {
@@ -30,7 +27,6 @@ const cities = [
         paragraphs: [
             "Grocery shops, kirana retailers and departmental stores in Ghaziabad need practical display arrangements that support everyday retail operations.",
             "Depending on the available space, retailers can consider wall-side shelving, central display units, corner racks and other specialised grocery fixtures.",
-            "Our portfolio also features a Retail Display and Shelving Solutions project in Ghaziabad, Uttar Pradesh.",
         ],
     },
 ];

@@ -6,7 +6,6 @@ const steps = [
         title: "Step 1: Understanding Your Requirements",
         paragraphs: [
             "The first step is understanding your business, store dimensions and product display needs.",
-            "Retailers can share measurements, layout drawings, product photographs and the preferred rack categories to explain their requirements.",
         ],
     },
     {
@@ -14,7 +13,6 @@ const steps = [
         title: "Step 2: Rack Design and Customisation",
         paragraphs: [
             "Based on the available information, suitable shelving configurations can be discussed.",
-            "This may include wall-mounted displays, double-sided racks, corner units, specialised product stands and other retail fixtures.",
             "Customisation requirements should be confirmed before production.",
         ],
     },

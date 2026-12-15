@@ -53,10 +53,10 @@ export default function WhyChooseSection() {
                         Choosing a grocery rack manufacturer is an important decision because
                         the shelving system becomes a functional part of your retail business.
                     </p>
-                    <p className="mt-3 text-sm leading-7 text-[#64748B] sm:text-base lg:text-[17px]">
+                    {/* <p className="mt-3 text-sm leading-7 text-[#64748B] sm:text-base lg:text-[17px]">
                         Arya Insulation Pvt. Ltd. focuses on providing grocery and supermarket
                         shelving solutions for different retail formats.
-                    </p>
+                    </p> */}
                     <p className="mt-3 text-sm leading-7 text-[#64748B] sm:text-base lg:text-[17px]">
                         Here are some reasons retailers can consider our company for their
                         shelving requirements.
