@@ -198,7 +198,7 @@ const slugify = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|
 
 export default function RackTypes() {
     return (
-        <section id="rack-types" className="relative w-full overflow-hidden bg-[#F3F5F7] py-12 sm:py-16 lg:py-20">
+<section id="rack-types" className="relative w-full overflow-x-clip bg-[#F3F5F7] py-12 sm:py-16 lg:py-20">
             <div className="pointer-events-none absolute -right-40 top-20 h-[420px] w-[420px] rounded-full bg-[#F58220]/10 blur-[120px]" />
 
             <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
@@ -259,26 +259,37 @@ export default function RackTypes() {
                                 key={rack.title}
                                 className="group relative scroll-mt-28 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-0"
                             >
-                                {/* Image */}
-                                <div className={`relative lg:col-span-5 ${reversed ? "lg:order-2 lg:-ml-10" : "lg:-mr-10"} z-10`}>
-                                    <div className="relative h-full min-h-[300px] overflow-hidden rounded-3xl bg-[#E2E7ED] shadow-2xl lg:min-h-[520px]">
-                                        <img
-                                            src={rack.image}
-                                            alt={rack.imageAlt}
-                                            loading="lazy"
-                                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                                        />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-[#102A43]/85 via-[#102A43]/10 to-transparent" />
+{/* Image */}
+<div className={`relative z-10 lg:col-span-5 ${reversed ? "lg:order-2 lg:-ml-10" : "lg:-mr-10"}`}>
+    <div className="relative h-[420px] overflow-hidden rounded-3xl bg-[#E2E7ED] shadow-2xl sm:h-[380px] lg:sticky lg:top-28 lg:h-[80%]">
+        {/* Blurred backdrop: fills any space around the full image */}
+        <img
+            src={rack.image}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="absolute inset-0 block h-full w-full max-w-none scale-110 object-cover object-center opacity-70 blur-2xl"
+        />
 
-                                        <span className="absolute left-4 top-4 rounded-full bg-[#F58220] px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#102A43]">
-                                            {String(index + 1).padStart(2, "0")} / {rackTypes.length}
-                                        </span>
+        {/* Full image, never cropped */}
+        <img
+            src={rack.image}
+            alt={rack.imageAlt}
+            loading="lazy"
+            className="absolute inset-0 block h-full w-full max-w-none object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
+        />
 
-                                        <p className="absolute bottom-5 left-5 right-5 text-xl font-extrabold leading-snug text-white sm:text-2xl">
-                                            {rack.title}
-                                        </p>
-                                    </div>
-                                </div>
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#102A43]/85 to-transparent" />
+
+        <span className="absolute left-4 top-4 rounded-full bg-[#F58220] px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#102A43]">
+            {String(index + 1).padStart(2, "0")} / {rackTypes.length}
+        </span>
+
+        <p className="absolute bottom-5 left-5 right-5 text-xl font-extrabold leading-snug text-white sm:text-2xl">
+            {rack.title}
+        </p>
+    </div>
+</div>
 
                                 {/* Content */}
                                 <div
