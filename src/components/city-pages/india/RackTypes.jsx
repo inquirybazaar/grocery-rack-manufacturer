@@ -1,13 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, SlidersHorizontal, X } from "lucide-react";
 
-/*
- * blocks: ordered content of each rack type.
- *   { p: "paragraph" }  or  { list: ["item", ...] }
- */
+
 const rackTypes = [
     {
         title: "Grocery Wall Racks",
@@ -187,6 +184,207 @@ const rackTypes = [
 
 const slugify = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
+/* ------------------------------------------------------------------ */
+/*  Intro section: auto-bolding paragraphs + blob image                */
+/* ------------------------------------------------------------------ */
+
+const INTRO_PARAGRAPHS = [
+    "Every retail business has different shelving requirements. A small kirana shop needs an efficient arrangement that makes use of its limited floor area, whereas a supermarket requires properly planned aisles, multiple product sections and accessible display units.",
+    "A suitable shelving arrangement helps retailers make better use of vertical and horizontal space while keeping products organised and accessible. It also creates a consistent appearance throughout the store, making it easier for customers to locate everyday essentials.",
+];
+
+const HERO_IMAGES = [
+    { src: "/categories/13.webp", alt: "Grocery wall rack displaying packaged food and household products" },
+    { src: "/categories/11.webp", alt: "Double-sided grocery rack for supermarket aisles" },
+    { src: "/categories/21.webp", alt: "Kirana shop grocery racks" },
+];
+
+const SWEEP_STEP_MS = 140; // delay between each word turning bold (higher = slower)
+
+// Words get a global index so the sweep flows from paragraph 1 into paragraph 2
+let _wordIdx = 0;
+const INTRO_WORDS = INTRO_PARAGRAPHS.map((p) => p.split(" ").map((w) => ({ w, i: _wordIdx++ })));
+const INTRO_TOTAL = _wordIdx;
+
+function SweepWord({ word, bold }) {
+    return (
+        // An invisible bold copy reserves the bold width -> no layout shift
+        <span className="inline-grid align-baseline">
+            <span aria-hidden="true" className="invisible col-start-1 row-start-1 font-bold">
+                {word}
+            </span>
+            <span
+                className={`col-start-1 row-start-1 transition-[font-weight,color] duration-[900ms] ease-out ${
+                    bold ? "font-bold text-[#102A43]" : "font-normal text-[#64748B]"
+                }`}
+            >
+                {word}
+            </span>
+        </span>
+    );
+}
+
+function SweepParagraphs() {
+    const ref = useRef(null);
+    const [started, setStarted] = useState(false);
+    const [pos, setPos] = useState(-1); // index of the last bold word
+
+    // Start once, the first time the text scrolls into view
+    useEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            setPos(INTRO_TOTAL); // skip the animation, show final state
+            return;
+        }
+
+        const io = new IntersectionObserver(
+            ([e]) => {
+                if (e.isIntersecting) {
+                    setStarted(true);
+                    io.disconnect(); // never triggers again
+                }
+            },
+            { threshold: 0.3 }
+        );
+        io.observe(el);
+        return () => io.disconnect();
+    }, []);
+
+    // Bold words one by one, then stop for good
+    useEffect(() => {
+        if (!started) return;
+        const id = setInterval(() => {
+            setPos((p) => {
+                if (p >= INTRO_TOTAL - 1) {
+                    clearInterval(id);
+                    return INTRO_TOTAL;
+                }
+                return p + 1;
+            });
+        }, SWEEP_STEP_MS);
+        return () => clearInterval(id);
+    }, [started]);
+
+    return (
+        <div ref={ref} className="mt-5 space-y-4 text-sm leading-7 sm:text-base lg:text-[17px]">
+            {INTRO_WORDS.map((para, pi) => (
+                <p key={pi}>
+                    {para.map(({ w, i }, k) => {
+                        const bold = i <= pos; // once bold, it stays bold
+                        return (
+                            <span key={i}>
+                                <SweepWord word={w} bold={bold} />
+                                {k < para.length - 1 ? " " : ""}
+                            </span>
+                        );
+                    })}
+                </p>
+            ))}
+        </div>
+    );
+}
+
+function BlobImage() {
+    const [active, setActive] = useState(0);
+
+    useEffect(() => {
+        const id = setInterval(() => setActive((a) => (a + 1) % HERO_IMAGES.length), 4200);
+        return () => clearInterval(id);
+    }, []);
+
+    return (
+        <div className="relative mx-auto aspect-square w-full max-w-[300px] sm:max-w-[420px] lg:max-w-[460px]">
+            <style>{`
+                @keyframes blobMorph {
+                    0%,100% { border-radius: 58% 42% 63% 37% / 45% 55% 45% 55%; }
+                    25%     { border-radius: 40% 60% 45% 55% / 58% 38% 62% 42%; }
+                    50%     { border-radius: 63% 37% 38% 62% / 40% 62% 38% 60%; }
+                    75%     { border-radius: 45% 55% 60% 40% / 62% 45% 55% 38%; }
+                }
+                @keyframes floatY {
+                    0%,100% { transform: translateY(0); }
+                    50%     { transform: translateY(-10px); }
+                }
+                @keyframes spinSlow { to { transform: rotate(360deg); } }
+                .blob-a { animation: blobMorph 12s ease-in-out infinite; }
+                .blob-b { animation: blobMorph 12s ease-in-out infinite reverse; }
+                .float-a { animation: floatY 5s ease-in-out infinite; }
+                .float-b { animation: floatY 6s ease-in-out infinite 1s; }
+                .spin-slow { animation: spinSlow 30s linear infinite; }
+                @media (prefers-reduced-motion: reduce) {
+                    .blob-a,.blob-b,.float-a,.float-b,.spin-slow { animation: none; }
+                }
+            `}</style>
+
+            {/* dotted pattern */}
+            <div
+                aria-hidden="true"
+                className="absolute -left-6 top-10 h-28 w-28 opacity-60"
+                style={{
+                    backgroundImage: "radial-gradient(#F58220 1.6px, transparent 1.6px)",
+                    backgroundSize: "14px 14px",
+                }}
+            />
+
+            {/* soft orange blob behind */}
+            <div className="blob-b absolute inset-0 translate-x-4 translate-y-4 rotate-6 bg-[#F58220]/25" />
+
+            {/* dashed rotating outline */}
+            <div className="spin-slow absolute -inset-3">
+                <div className="blob-a h-full w-full border-2 border-dashed border-[#F58220]/60" />
+            </div>
+
+            {/* main image blob */}
+            <div className="blob-a absolute inset-0 overflow-hidden bg-[#E2E7ED] shadow-2xl ring-8 ring-white">
+                {HERO_IMAGES.map((img, i) => (
+                    <img
+                        key={img.src}
+                        src={img.src}
+                        alt={img.alt}
+                        className={`absolute inset-0 h-full w-full object-cover transition-all duration-[1400ms] ease-out ${
+                            i === active ? "scale-100 opacity-100" : "scale-110 opacity-0"
+                        }`}
+                    />
+                ))}
+                <div className="absolute inset-0 bg-gradient-to-tr from-[#102A43]/30 via-transparent to-transparent" />
+            </div>
+
+            {/* floating stat card */}
+            <div className="float-a absolute -bottom-3 -left-2 rounded-2xl border border-[#E2E8F0] bg-white px-4 py-3 shadow-xl sm:-left-8">
+                <p className="text-2xl font-extrabold leading-none text-[#102A43]">
+                    {rackTypes.length}<span className="text-[#F58220]">+</span>
+                </p>
+                <p className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Rack types</p>
+            </div>
+
+            {/* floating pill */}
+            <div className="float-b absolute -right-1 top-6 flex items-center gap-2 rounded-full bg-[#102A43] px-4 py-2 text-xs font-bold text-white shadow-xl sm:-right-6">
+                <span className="h-2 w-2 rounded-full bg-[#F58220]" />
+                Every store size
+            </div>
+
+            {/* small accent circle */}
+            <div className="float-a absolute -right-2 bottom-16 h-8 w-8 rounded-full bg-[#F58220] shadow-lg sm:-right-5" />
+
+            {/* image indicator dots */}
+            <div className="absolute -bottom-8 left-1/2 flex -translate-x-1/2 gap-1.5">
+                {HERO_IMAGES.map((_, i) => (
+                    <span
+                        key={i}
+                        className={`h-1.5 rounded-full transition-all duration-500 ${
+                            i === active ? "w-6 bg-[#F58220]" : "w-1.5 bg-[#102A43]/25"
+                        }`}
+                    />
+                ))}
+            </div>
+        </div>
+    );
+}
+
+/* ------------------------------------------------------------------ */
+
 export default function RackTypes() {
     const [filterOpen, setFilterOpen] = useState(false);
     const [activeId, setActiveId] = useState(null);
@@ -223,24 +421,22 @@ export default function RackTypes() {
 
             <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
 
-                {/* Heading */}
-                <div className="mb-8 max-w-[900px]">
-                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#102A43] sm:text-4xl lg:text-[46px]">
-                        Grocery Racks and{" "}
-                        <span className="text-[#F58220]">Supermarket Shelving Solutions</span>{" "}
-                        for Every Store
-                    </h2>
+                {/* Heading + blob image */}
+                <div className="mb-10 grid grid-cols-1 items-center gap-12 lg:mb-12 lg:grid-cols-12 lg:gap-8">
+                    {/* Left: heading + auto-bolding paragraphs */}
+                    <div className="lg:col-span-7">
+                        <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#102A43] sm:text-4xl lg:text-[46px]">
+                            Grocery Racks and{" "}
+                            <span className="text-[#F58220]">Supermarket Shelving Solutions</span>{" "}
+                            for Every Store
+                        </h2>
 
-                    <div className="mt-4 space-y-4 text-sm leading-7 text-[#64748B] sm:text-base lg:text-[17px]">
-                        <p>
-Every retail business has different shelving requirements. A small kirana shop needs an efficient arrangement that makes use of its limited floor area, whereas a supermarket requires properly planned aisles, multiple product sections and accessible display units.
-                        </p>
-                        <p>
-                            A suitable shelving arrangement helps retailers make better use of vertical and horizontal space while keeping products organised and accessible. It also creates a consistent appearance throughout the store, making it easier for customers to locate everyday essentials.
-                        </p>
-                        {/* <p>
-                          At Arya Insulation, our range of grocery racks covers different retail applications, from wall-mounted shelving to double-sided gondola displays and specialised product stands.
-                        </p> */}
+                        <SweepParagraphs />
+                    </div>
+
+                    {/* Right: morphing blob image */}
+                    <div className="px-4 pb-8 lg:col-span-5 lg:px-0 lg:pb-0">
+                        <BlobImage />
                     </div>
                 </div>
 
