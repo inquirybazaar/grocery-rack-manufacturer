@@ -46,6 +46,11 @@ export default async function Sitemap() {
             href: "/grocery-racks-in-noida",
             description: "Grocery rack solutions and installation in Noida.",
         },
+         {
+            name: "Grocery Rack Manufacturer in India",
+            href: "/grocery-racks-in-india",
+            description: "Grocery racks and supermarket shelving solutions for retailers across India.",
+        },
     ];
 
     return (
