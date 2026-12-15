@@ -238,22 +238,7 @@ export default function TestimonialsSection() {
             </div>
 
             {/* Pagination Styling */}
-            <style jsx global>{`
-                .testimonial-pagination .swiper-pagination-bullet {
-                    width: 7px;
-                    height: 7px;
-                    background: #102a43;
-                    opacity: 0.25;
-                    transition: all 0.3s ease;
-                }
 
-                .testimonial-pagination .swiper-pagination-bullet-active {
-                    width: 22px;
-                    border-radius: 20px;
-                    background: #f58220;
-                    opacity: 1;
-                }
-            `}</style>
         </section>
     );
 }
