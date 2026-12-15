@@ -2,10 +2,19 @@ import React from 'react'
 import India from './India';
 
 export const metadata = {
-    title: "Grocery Racks in India | Arya Insulation",
-    description: "Explore grocery racks in India for kirana shops, supermarkets and retail stores. Compare shelving options and contact Arya Insulation for your layout needs.",
+    title: "Grocery Racks Manufacturer in India | Arya Insulation",
+    description: "Explore grocery racks, supermarket shelving and custom display solutions by Arya Insulation for kirana stores across India, Delhi NCR and beyond.",
+    keywords: [
+        "grocery rack manufacturer in India",
+        "Grocery store racks",
+        "grocery display racks",
+        "Supermarket display racks",
+        "supermarket shelving",
+        "General store racks",
+        "departmental store racks",
+    ],
     alternates: {
-        canonical: "https://groceryracks.in/grocery-racks-in-india",
+        canonical: "https://groceryracks.in/grocery-racks-manufacturer-india/",
     },
 };
 
