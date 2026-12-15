@@ -338,7 +338,7 @@ export default function RackTypes() {
                                         {/* CTA */}
                                         <Link
                                             href={rack.explore.href}
-                                            className="mt-6 flex items-center justify-between gap-4 rounded-2xl bg-[#102A43] px-5 py-4 text-sm font-medium text-white! transition-all duration-300 hover:bg-[#F58220] hover:text-[#102A43]! sm:text-base"
+                                            className="mt-6 flex items-center justify-between gap-4 rounded-2xl bg-[#102A43] px-5 py-4 text-sm font-medium text-white! transition-all duration-300 hover:bg-[#0040a1] hover:text-white! sm:text-base"
                                         >
                                             <span>
                                                 {rack.explore.before}
