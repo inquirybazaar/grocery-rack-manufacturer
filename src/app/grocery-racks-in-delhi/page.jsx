@@ -2,10 +2,16 @@ import React from 'react'
 import Delhi from './Delhi'
 
 export const metadata = {
-    title: "Grocery Racks in Delhi | Arya Insulation",
-    description: "Explore grocery racks in Delhi for kirana shops, supermarkets and retail stores. Compare shelving options and contact Arya Insulation about your layout needs.",
+    title: "Grocery Rack Manufacturer in Delhi | Arya Insulation",
+    description: "Buy grocery racks in Delhi from Arya Insulation. Explore kirana shop racks, supermarket shelving and customised display solutions for retail stores.",
+    keywords: [
+        "grocery racks in Delhi",
+        "grocery rack manufacturer in Delhi",
+        "Retail display racks in Delhi",
+        "Supermarket display racks in Delhi",
+    ],
     alternates: {
-        canonical: "https://groceryracks.in/grocery-racks-in-delhi",
+        canonical: "https://groceryracks.in/grocery-racks-in-delhi/",
     },
 };
 

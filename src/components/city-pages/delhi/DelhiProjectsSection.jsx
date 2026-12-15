@@ -1,142 +1,64 @@
-
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-
-const projects = [
-    {
-        category: "Provision Store",
-        name: "Commercial Retail Rack Installation, Delhi",
-        description:
-            "Heavy-duty racks for atta and oil · fitted in 3 days",
-        image: "/projects/6.jpeg",
-        imageAlt: "Retail shelving installation project showcase image 6",
-    },
-    {
-        category: "Loose Staples Shop",
-        name: "Retail Display & Shelving Solutions, Delhi",
-        description:
-            "Installed in 2 days",
-        image: "/projects/3.jpeg",
-        imageAlt: "Retail shelving installation project showcase image 3",
-    },
-    {
-        category: "Wholesale Godown",
-        name: "Wholesale Godown Racking, Delhi",
-        description:
-            "Godown racks and bulk-bag platforms",
-        image: "/projects/4.jpeg",
-        imageAlt: "Retail shelving installation project showcase image 4",
-    },
-];
+import { ArrowUpRight, MapPin } from "lucide-react";
+import content from "./delhiContent";
 
 export default function DelhiProjectsSection() {
+    const { title, paras, highlight, link } = content.project;
+    const [first, ...rest] = paras;
+    const [before, after] = first.split(highlight);
+
     return (
-        <section className="w-full bg-[#F1F3F6] py-8 md:py-10">
-            <div className="mx-auto max-w-[1600px] px-5 md:px-10">
+        <section id="dwarka-project" className="w-full bg-[#F3F5F7] py-10 sm:py-14">
+            <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-14 lg:px-12">
 
-                {/* Section Heading */}
-                <div className="sm:mb-8 mb-5">
+                {/* Image */}
+                <div className="group relative overflow-hidden rounded-3xl bg-[#E2E7ED] shadow-2xl">
+                    <div className="relative h-[300px] sm:h-[400px] lg:h-[460px]">
+                        <Image
+                            src="/projects/6.jpeg"
+                            alt="Retail shelving installation project in Dwarka, New Delhi"
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 50vw"
+                            className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#102A43]/80 via-transparent to-transparent" />
+                    </div>
+                    <div className="absolute bottom-5 left-5 right-5 flex items-start gap-3 text-white">
+                        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F58220] text-[#102A43]">
+                            <MapPin size={18} />
+                        </span>
+                        <p className="text-lg font-extrabold leading-snug sm:text-xl">{highlight}</p>
+                    </div>
+                </div>
 
-                    <p className="text-xs font-extrabold uppercase tracking-[3px] text-[#B54720]">
-                        Delhi Projects
-                    </p>
-
-                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#101D30] sm:text-4xl md:text-5xl">
-                        Grocery Rack Projects in Delhi
+                {/* Content */}
+                <div>
+                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#102A43] sm:text-4xl lg:text-[44px]">
+                        {title}
                     </h2>
 
-                </div>
-
-                {/* Project Cards */}
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-
-                    {projects.map((project, index) => (
-                        <div
-                            key={index}
-                            className="group overflow-hidden rounded-[20px] border border-[#DCE2EA] bg-white transition-all duration-500 hover:-translate-y-2 hover:border-[#F58220] hover:shadow-xl"
-                        >
-
-                            {/* Project Image */}
-                            <div className="relative h-[230px] overflow-hidden bg-[#E2E7ED] sm:h-[260px] lg:h-[300px]">
-
-                                <Image
-                                    src={project.image}
-                                    alt={project.imageAlt}
-                                    fill
-                                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                                    className="object-cover transition-transform duration-700 group-hover:scale-110"
-                                />
-
-                                {/* Image Overlay */}
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#102A43]/30 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-
-                                {/* Project Number */}
-                                <span className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-sm font-extrabold text-[#102A43] shadow-sm">
-                                    0{index + 1}
-                                </span>
-
-                            </div>
-
-                            {/* Project Details */}
-                            <div className="px-3 py-4">
-
-                                {/* Category */}
-                                <p className="text-xs font-extrabold uppercase tracking-wide text-[#B54720]">
-                                    {project.category}
-                                </p>
-
-                                {/* Project Name */}
-                                <h3 className="mt-2 text-lg font-bold leading-snug text-[#102A43] transition-colors duration-300 group-hover:text-[#F58220] sm:text-xl">
-                                    {project.name}
-                                </h3>
-
-                                {/* Description */}
-                                <p className="mt-2 text-sm leading-[1.4] line-clamp-1 text-[#64748B] sm:text-base">
-                                    {project.description}
-                                </p>
-
-                                {/* Bottom Accent */}
-                                {/* <div className="mt-4 flex items-center justify-between border-t border-[#E2E8F0] pt-2">
-                                    <span className="text-xs font-semibold text-[#102A43]">
-                                        Arya Insulation
-                                    </span>
-
-                                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFF1E5] text-[#F58220] transition-all duration-300 group-hover:bg-[#F58220] group-hover:text-white">
-                                        <ArrowUpRight size={18} />
-                                    </span>
-                                </div> */}
-                            </div>
-                        </div>
-                    ))}
-
-                </div>
-
-                {/* Bottom CTA */}
-                <div className="mt-5 flex flex-col items-center justify-between gap-5 rounded-2xl bg-[#102A43] p-6 sm:flex-row sm:px-9 sm:py-7">
-
-                    <div>
-                        <h3 className="text-xl font-bold text-white md:text-2xl">
-                            Planning a Grocery Store in Delhi?
-                        </h3>
-
-                        <p className="mt-2 text-sm text-white/65">
-                            Let us design the right shelving solution for your space.
+                    <div className="mt-5 space-y-4 text-sm leading-7 text-[#475569] sm:text-base lg:text-[17px]">
+                        <p>
+                            {before}
+                            <strong className="text-[#102A43]">{highlight}</strong>
+                            {after}
                         </p>
+                        {rest.map((p) => <p key={p}>{p}</p>)}
                     </div>
 
-                    <Link
-                        href="/contact-us"
-                        className="inline-flex shrink-0 items-center gap-3 rounded-xl bg-[#F58220] px-6 py-4 text-sm font-bold text-[#102A43] transition-all duration-300 hover:bg-white"
-                    >
-                        Discuss Your Project
-                        <ArrowUpRight size={18} />
-                    </Link>
-
+                    <p className="mt-6 text-sm font-medium text-[#102A43] sm:text-base">
+                        {link.before}
+                        <Link
+                            href={link.href}
+                            className="inline-flex items-center gap-1 font-bold text-[#F58220] underline underline-offset-4 hover:text-[#B54720]"
+                        >
+                            {link.label}
+                            <ArrowUpRight size={16} />
+                        </Link>{" "}
+                        {link.after}
+                    </p>
                 </div>
-
             </div>
         </section>
     );
