@@ -32,6 +32,11 @@ export default async function Sitemap() {
     ];
     const locationPages = [
         {
+            name: "Grocery Racks in Ghaziabad",
+            href: "/grocery-racks-in-ghaziabad",
+            description: "Grocery rack solutions and installation in Ghaziabad.",
+        },
+        {
             name: "Grocery Racks in Delhi",
             href: "/grocery-racks-in-delhi",
             description: "Grocery rack solutions and installation in Delhi.",

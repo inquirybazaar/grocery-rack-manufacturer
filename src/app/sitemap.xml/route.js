@@ -18,6 +18,7 @@ const staticPaths = [
     "/grocery-racks-in-delhi",
     "/grocery-racks-in-gurgaon",
     "/grocery-racks-in-noida",
+    "/grocery-racks-in-ghaziabad",
     "/grocery-racks-manufacturer-india",
 ];
 

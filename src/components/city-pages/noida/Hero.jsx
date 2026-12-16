@@ -1,8 +1,7 @@
 import Form from "../Form";
 import content from "./noidaContent";
 
-export default function CityHero() {
-    const { title, text } = content.hero;
+export default function CityHero({ title = content.hero.title, text = content.hero.text }) {
     const [lead, ...rest] = title.split(" in ");
 
     return (
