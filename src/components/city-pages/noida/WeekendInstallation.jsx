@@ -72,7 +72,7 @@ export default function WeekendInstallation() {
                         Minimal Store Closure
                     </span>
 
-                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[46px]">
+                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[46px] text-white">
                         Grocery Racks Fitted{" "}
                         <br />
                         <span className="text-[#F58220]">
@@ -80,7 +80,7 @@ export default function WeekendInstallation() {
                         </span>
                     </h2>
 
-                    <p className="mt-2 max-w-[700px] text-sm leading-7 text-slate-300 sm:text-base lg:text-[17px]">
+                    <p className="mt-2 max-w-[700px] text-sm leading-7 sm:text-base lg:text-[17px] text-slate-300">
                         Most grocery shop owners cannot afford to close
                         their stores for a week. We manufacture your racks
                         in advance and plan the installation in a convenient

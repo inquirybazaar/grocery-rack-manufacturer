@@ -29,7 +29,7 @@ export default function CityHero() {
                 {/* LEFT CONTENT */}
                 <div className="text-white">
 
-                    <h1 className="max-w-[850px] text-[31px] font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
+                    <h1 className="max-w-[850px] text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl xl:text-6xl">
                         {lead}
                         <span className="block text-[#F58220]">
                             for {rest.join(" for ")}

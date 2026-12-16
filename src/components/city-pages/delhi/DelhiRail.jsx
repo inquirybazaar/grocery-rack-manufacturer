@@ -32,7 +32,7 @@ export default function DelhiRail() {
         <aside className="lg:sticky lg:top-28 lg:self-start">
             {/* Desktop: vertical index */}
             <nav aria-label="On this page" className="hidden lg:block">
-                <p className="mb-4 border-b-2 border-[#102A43] pb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#102A43]">
+                <p className="mb-4 border-b-2 border-[#102A43] pb-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#102A43]">
                     On this page
                 </p>
                 <ol className="space-y-0.5">

@@ -41,11 +41,11 @@ export default function GroceryRackDepthGuide() {
                         Shelf Depth Guide
                     </span>
 
-                    <h2 className="font-extrabold text-[clamp(28px,3vw,40px)] leading-[1.15] text-[#102A43] tracking-tight">
+                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[46px] text-[#102A43]">
                         How Deep Should a Grocery Rack Be?
                     </h2>
 
-                    <p className="text-[17px] text-gray-600 leading-relaxed">
+                    <p className="text-sm leading-7 sm:text-base lg:text-[17px] text-gray-600">
                         Too deep and stock hides at the back. Too shallow and
                         big packs hang over the edge. In a small shop, the
                         right depth also leaves more room for the aisle.
@@ -84,7 +84,7 @@ export default function GroceryRackDepthGuide() {
                                             {item.product}
                                         </td>
 
-                                        <td className="px-5 py-4 font-bold text-[#F58220] whitespace-nowrap">
+                                        <td className="px-5 py-4 font-extrabold text-[#F58220] whitespace-nowrap">
                                             {item.depth}
                                         </td>
 

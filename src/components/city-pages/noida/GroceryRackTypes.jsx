@@ -91,14 +91,14 @@ export default function GroceryRackTypes() {
                         What Goes Inside Your Store
                     </span>
 
-                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#102A43] sm:text-4xl lg:text-[46px]">
+                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[46px] text-[#102A43]">
                         Grocery Racks for a{" "} <br />
                         <span className="text-[#F58220]">
                             Self-Service Kirana
                         </span>
                     </h2>
 
-                    <p className="mt-2 text-sm leading-7 text-[#64748B] sm:text-base lg:text-[17px]">
+                    <p className="mt-2 text-sm leading-7 sm:text-base lg:text-[17px] text-[#64748B]">
                         A typical 300 sq ft grocery store can use a
                         combination of these display solutions. We customize
                         the rack quantity, dimensions and layout according

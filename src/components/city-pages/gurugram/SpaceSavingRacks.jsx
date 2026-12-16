@@ -71,14 +71,14 @@ export default function SpaceSavingRacks() {
                         Use Every Corner
                     </span>
 
-                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#102A43] sm:text-4xl lg:text-5xl">
+                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[46px] text-[#102A43]">
                         Space-Saving Grocery Racks for{" "}
                         <span className="text-[#F58220]">
                             Modern Shops
                         </span>
                     </h2>
 
-                    <p className="mt-2 max-w-[700px] text-sm leading-7 text-[#64748B] sm:text-base lg:text-[17px]">
+                    <p className="mt-2 max-w-[700px] text-sm leading-7 sm:text-base lg:text-[17px] text-[#64748B]">
                         Standard racks can leave unused gaps around pillars,
                         corners and staircases. Our customized shelving
                         solutions help transform every available space
@@ -116,7 +116,7 @@ export default function SpaceSavingRacks() {
 
                                     <div className="flex items-center justify-between gap-2">
 
-                                        <h3 className="text-lg font-bold text-[#102A43] transition-colors duration-300 group-hover:text-[#F58220] sm:text-xl">
+                                        <h3 className="text-lg font-extrabold text-[#102A43] transition-colors duration-300 group-hover:text-[#F58220] sm:text-xl">
                                             {item.title}
                                         </h3>
 

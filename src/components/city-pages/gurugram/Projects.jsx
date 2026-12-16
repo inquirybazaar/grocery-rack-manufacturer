@@ -44,7 +44,7 @@ export default function ProjectsSection() {
                         Gurugram Projects
                     </p>
 
-                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#101D30] sm:text-4xl md:text-5xl">
+                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[46px] text-[#101D30]">
                         Grocery Rack Projects in Gurugram
                     </h2>
 
@@ -89,12 +89,12 @@ export default function ProjectsSection() {
                                 </p>
 
                                 {/* Project Name */}
-                                <h3 className="mt-2 text-lg font-bold leading-snug text-[#102A43] transition-colors duration-300 group-hover:text-[#F58220] sm:text-xl">
+                                <h3 className="mt-2 text-lg font-extrabold leading-snug text-[#102A43] transition-colors duration-300 group-hover:text-[#F58220] sm:text-xl">
                                     {project.name}
                                 </h3>
 
                                 {/* Description */}
-                                <p className="mt-2 text-sm leading-[1.4] line-clamp-1 text-[#64748B] sm:text-base">
+                                <p className="mt-2 text-sm leading-7 sm:text-base lg:text-[17px] line-clamp-1 text-[#64748B]">
                                     {project.description}
                                 </p>
 
@@ -118,7 +118,7 @@ export default function ProjectsSection() {
                 <div className="mt-5 flex flex-col items-center justify-between gap-5 rounded-2xl bg-[#102A43] p-6 sm:flex-row sm:px-9 sm:py-7">
 
                     <div>
-                        <h3 className="text-xl font-bold text-white md:text-2xl">
+                        <h3 className="text-xl font-extrabold text-white md:text-2xl">
                             Planning a Grocery Store in Gurugram?
                         </h3>
 

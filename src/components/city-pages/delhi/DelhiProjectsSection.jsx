@@ -25,7 +25,7 @@ export default function DelhiProjectsSection() {
                 </div>
 
                 <div className="relative border-2 border-[#102A43] bg-[#FFFFFF] p-6 shadow-[8px_8px_0_#F58220] sm:p-8 lg:absolute lg:-bottom-10 lg:right-0 lg:w-[52%] lg:max-w-[560px]">
-                    <h2 className="text-2xl font-bold leading-[1.15] sm:text-3xl">{title}</h2>
+                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[46px]">{title}</h2>
 
                     <div className="mt-4 space-y-3 text-[15px] leading-7 text-[#334155]">
                         <p>

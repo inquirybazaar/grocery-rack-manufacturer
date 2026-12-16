@@ -72,11 +72,11 @@ export default function GroceryRackAreas() {
                         Where We Fit
                     </span>
 
-                    <h2 className="text-[#102A43] font-extrabold text-[clamp(28px,3vw,40px)] leading-[1.15] tracking-tight">
+                    <h2 className="text-[#102A43] text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[46px]">
                         Grocery Racks in Every Gurugram Sector
                     </h2>
 
-                    <p className="text-gray-600 text-base mt-3 leading-relaxed">
+                    <p className="text-gray-600 text-sm leading-7 sm:text-base lg:text-[17px] mt-3">
                         From local kirana stores to modern supermarkets,
                         we provide smart retail shelving solutions
                         across Gurugram.
@@ -135,7 +135,7 @@ export default function GroceryRackAreas() {
                                             </div>
 
                                             {/* Content */}
-                                            <h3 className="text-[#102A43] text-[17px] font-bold leading-snug mb-2">
+                                            <h3 className="text-[#102A43] text-[17px] font-extrabold leading-snug mb-2">
                                                 {area.title}
                                             </h3>
 

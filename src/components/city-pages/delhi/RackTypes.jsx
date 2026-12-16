@@ -21,10 +21,10 @@ export default function RackTypes() {
 
     return (
         <section id="rack-types" className="scroll-mt-28 border-t-[6px] border-[#102A43] py-12 lg:py-16">
-            <h2 className="max-w-[900px] text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl">
+            <h2 className="max-w-[900px] text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[46px]">
                 {title}
             </h2>
-            <div className="mt-5 max-w-[820px] space-y-4 text-base leading-8 text-[#334155]">
+            <div className="mt-5 max-w-[820px] space-y-4 text-sm leading-7 sm:text-base lg:text-[17px] text-[#334155]">
                 {intro.map((p) => <p key={p}>{p}</p>)}
             </div>
 
@@ -41,14 +41,14 @@ export default function RackTypes() {
                             </span>
 
                             <div>
-                                <h3 className="text-2xl font-bold leading-snug sm:text-[28px]">{rack.title}</h3>
+                                <h3 className="text-2xl font-extrabold leading-snug sm:text-[28px]">{rack.title}</h3>
 
-                                <div className="mt-4 space-y-4 text-[15px] leading-7 text-[#334155] sm:text-base">
+                                <div className="mt-4 space-y-4 text-sm leading-7 sm:text-base lg:text-[17px] text-[#334155]">
                                     {rack.blocks.map((block, i) => {
                                         if (block.lead) {
                                             return (
                                                 <div key={i} className="bg-[#F1F3F6] p-5">
-                                                    <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#102A43]">
+                                                    <p className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#102A43]">
                                                         {block.lead}
                                                     </p>
                                                     <ul className="space-y-2">

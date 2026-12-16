@@ -68,14 +68,14 @@ export default function ShopLayoutComparison() {
                         Upgrade Your Store
                     </span>
 
-                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#102A43] sm:text-4xl lg:text-[46px]">
+                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[46px] text-[#102A43]">
                         From Traditional Kirana to{" "}
                         <span className="text-[#F58220]">
                             Modern Grocery Store
                         </span>
                     </h2>
 
-                    <p className="mt-2 max-w-[760px] text-sm leading-7 text-[#64748B] sm:text-base lg:text-[17px]">
+                    <p className="mt-2 max-w-[760px] text-sm leading-7 sm:text-base lg:text-[17px] text-[#64748B]">
                         See how smart grocery display racks can transform
                         your shop. Same store, same products, but a better
                         shopping experience for every customer.
@@ -169,7 +169,7 @@ export default function ShopLayoutComparison() {
                             {current.title}
                         </h3>
 
-                        <p className="mt-4 text-sm leading-7 text-[#64748B] sm:text-base">
+                        <p className="mt-4 text-sm leading-7 sm:text-base lg:text-[17px] text-[#64748B]">
                             {current.description}
                         </p>
 
@@ -244,7 +244,7 @@ export default function ShopLayoutComparison() {
                                 </div>
 
                                 <div>
-                                    <h4 className="text-sm font-bold text-[#102A43]">
+                                    <h4 className="text-sm font-extrabold text-[#102A43]">
                                         {item.title}
                                     </h4>
                                     <p className="mt-1 text-xs leading-5 text-[#718096]">

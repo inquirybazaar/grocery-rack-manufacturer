@@ -81,7 +81,7 @@ export default function NoidaAreas() {
 
                     <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
                         <div>
-                            <h2 className="max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-[#102A43] sm:text-4xl lg:text-5xl">
+                            <h2 className="max-w-3xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[46px] text-[#102A43]">
                                 Grocery Racks Across Noida & Greater Noida
                             </h2>
                         </div>
@@ -160,7 +160,7 @@ export default function NoidaAreas() {
 
                                     {/* Content */}
                                     <div className="mt-8">
-                                        <h3 className="text-lg font-bold leading-snug text-[#102A43] sm:text-xl">
+                                        <h3 className="text-lg font-extrabold leading-snug text-[#102A43] sm:text-xl">
                                             {area.title}
                                         </h3>
 

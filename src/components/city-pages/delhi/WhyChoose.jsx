@@ -12,10 +12,10 @@ export default function WhyChoose() {
     return (
         <section id="why-arya" className="scroll-mt-28 border-t-[6px] border-[#102A43] py-12 lg:py-16">
             <div className="bg-[#101D30] px-5 py-10 text-[#FFFFFF] sm:px-8 lg:px-12 lg:py-14">
-                <h2 className="max-w-[900px] text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl">
+                <h2 className="max-w-[900px] text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[46px]">
                     {title}
                 </h2>
-                <div className="mt-5 max-w-[760px] space-y-3 text-base leading-8 text-[#B7C5D8]">
+                <div className="mt-5 max-w-[760px] space-y-3 text-sm leading-7 sm:text-base lg:text-[17px] text-[#B7C5D8]">
                     {intro.map((p) => <p key={p}>{p}</p>)}
                 </div>
 
@@ -30,7 +30,7 @@ export default function WhyChoose() {
                                 <div className="flex items-baseline gap-3">
                                     <span className="text-xs text-[#F58220]">{String(index + 1).padStart(2, "0")}</span>
                                     {figure && <span className="text-5xl font-bold leading-none text-[#F58220]">{figure}</span>}
-                                    <h3 className={`font-bold leading-snug ${figure ? "text-lg" : "text-xl"}`}>
+                                    <h3 className={`font-extrabold leading-snug ${figure ? "text-lg" : "text-xl"}`}>
                                         <span className="sr-only">{figure ? `${figure} ` : ""}</span>
                                         {label}
                                     </h3>

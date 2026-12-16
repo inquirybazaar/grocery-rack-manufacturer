@@ -32,7 +32,7 @@ export default function CityHero() {
                         Noida · Greater Noida · Noida Extension
                     </div>
 
-                    <h1 className="max-w-[850px] text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
+                    <h1 className="max-w-[850px] text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl xl:text-6xl">
                         Grocery Rack
                         <span className="block text-[#F58220]">
                             Manufacturer in Noida

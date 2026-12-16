@@ -55,15 +55,15 @@ export default function GroceryRacksByLoad() {
 
                 {/* Heading */}
                 <div className="sm:mb-8 mb-5">
-                    <p className="mb-2 text-xs font-bold uppercase tracking-[3px] text-[#B54720]">
+                    <p className="mb-2 text-xs font-extrabold uppercase tracking-[3px] text-[#B54720]">
                         Built for the Weight
                     </p>
 
-                    <h2 className="text-3xl font-extrabold tracking-tight text-[#101C30] md:text-5xl">
+                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[46px] text-[#101C30]">
                         Grocery Racks by Load
                     </h2>
 
-                    <p className="mt-2 max-w-[950px] text-base leading-relaxed text-[#334155] md:text-xl">
+                    <p className="mt-2 max-w-[950px] text-sm leading-7 sm:text-base lg:text-[17px] text-[#334155]">
                         Most Delhi grocery stores need two or three of these:
                         light racks for packets, strong ones for staples, and
                         storage at the back.
@@ -111,7 +111,7 @@ export default function GroceryRacksByLoad() {
                                 </span>
 
                                 {/* Title */}
-                                <h3 className="mt-1 text-xl font-bold leading-tight text-[#102A43]">
+                                <h3 className="mt-1 text-xl font-extrabold leading-tight text-[#102A43]">
                                     {rack.title}
                                 </h3>
 
@@ -136,7 +136,7 @@ export default function GroceryRacksByLoad() {
                         className="shrink-0 text-[#B54720]"
                     />
 
-                    <p className="text-sm leading-relaxed text-[#334155] md:text-base">
+                    <p className="text-sm leading-7 sm:text-base lg:text-[17px] text-[#334155]">
                         <strong className="text-[#102A43]">
                             Heavy goes low.
                         </strong>{" "}

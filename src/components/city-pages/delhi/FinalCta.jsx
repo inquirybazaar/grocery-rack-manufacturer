@@ -11,14 +11,14 @@ export default function FinalCta() {
             <div className="h-[6px] bg-[#F58220]" />
             <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-end gap-10 px-5 py-14 md:px-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:py-20">
                 <div>
-                    <h2 className="text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[46px]">
                         {title}
                     </h2>
-                    <p className="mt-6 text-xl text-[#F58220] sm:text-2xl">{question}</p>
+                    <p className="mt-6 text-sm leading-7 sm:text-base lg:text-[17px] text-[#F58220]">{question}</p>
                 </div>
 
                 <div>
-                    <div className="space-y-4 text-base leading-8 text-[#B7C5D8]">
+                    <div className="space-y-4 text-sm leading-7 sm:text-base lg:text-[17px] text-[#B7C5D8]">
                         {rest.map((p) => <p key={p}>{p}</p>)}
                     </div>
                     <Link

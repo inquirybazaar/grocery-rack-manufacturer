@@ -5,10 +5,10 @@ export default function SelectionGuide() {
 
     return (
         <section id="how-to-select" className="scroll-mt-28 border-t-[6px] border-[#102A43] py-12 lg:py-16">
-            <h2 className="max-w-[900px] text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl">
+            <h2 className="max-w-[900px] text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[46px]">
                 {title}
             </h2>
-            <div className="mt-5 max-w-[820px] space-y-4 text-base leading-8 text-[#334155]">
+            <div className="mt-5 max-w-[820px] space-y-4 text-sm leading-7 sm:text-base lg:text-[17px] text-[#334155]">
                 {intro.map((p) => <p key={p}>{p}</p>)}
             </div>
 
@@ -20,8 +20,8 @@ export default function SelectionGuide() {
                         </span>
 
                         <div className="grid grid-cols-1 gap-3 lg:grid-cols-[260px_1fr] lg:gap-10">
-                            <h3 className="text-xl font-bold leading-snug sm:text-2xl">{step.title}</h3>
-                            <div className="space-y-3 text-[15px] leading-7 text-[#334155] sm:text-base">
+                            <h3 className="text-xl font-extrabold leading-snug sm:text-2xl">{step.title}</h3>
+                            <div className="space-y-3 text-sm leading-7 sm:text-base lg:text-[17px] text-[#334155]">
                                 {step.paras.map((p) => <p key={p}>{p}</p>)}
                             </div>
                         </div>
