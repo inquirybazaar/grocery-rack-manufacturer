@@ -38,7 +38,7 @@ export default async function Sitemap() {
         },
         {
             name: "Grocery Racks in Gurugram",
-            href: "/grocery-racks-in-gurugram",
+            href: "/grocery-racks-in-gurgaon",
             description: "Grocery rack solutions and installation in Gurugram.",
         },
         {

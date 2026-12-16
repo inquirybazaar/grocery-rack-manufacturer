@@ -19,7 +19,6 @@ const content = {
         "We provide a variety of shelving options including; wall mounted, dual sided gondolas, heavy duty shelving, produce and vegetable shelving and counter tops.",
         "Arya Insulation has over 15 years’ experience and has completed in excess of 5,000 projects (details available on our website). Specialising in providing effective retail shelving solutions, we also manufacture to meet specific customer needs.",
         "Within our project history is a Premium Racks Installation in Gurugram (Haryana) – another example of our experience in supplying retail shelving for the Gurgaon region.",
-        "If you are setting up a new supermarket, re-modelling your kirana or seeking to extend your retail premises – please review our shelving options and talk to us about your needs."
     ],
     "rackTypes": {
         "title": "Grocery Racks in Gurgaon for Different Retail Businesses",
@@ -27,7 +26,6 @@ const content = {
             "Gurgaon has a diverse retail environment, ranging from neighbourhood grocery stores and convenience outlets to departmental stores and organised supermarkets. Different business formats require different shelving configurations according to their available space, merchandise and customer movement.",
             "Small stores may require wall mounted shelves and compact displays. Larger supermarkets have structured pathways for customers to follow, together with middle-level shelving and specialised areas for displaying product.",
             "Choosing the correct range of shelving options is key for those seeking to buy grocery shelving in Gurgaon – to set up a well structured shop.",
-            "Arya Insulation provides various types of shelving which can assist companies to identify the most appropriate options for their particular store."
         ],
         "items": [
             {
