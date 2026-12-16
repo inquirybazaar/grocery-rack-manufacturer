@@ -1,143 +1,55 @@
-
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-
-const projects = [
-    {
-        category: "Provision Store",
-        name: "Commercial Retail Rack Installation, Delhi",
-        description:
-            "Heavy-duty racks for atta and oil · fitted in 3 days",
-        image: "/projects/6.jpeg",
-        imageAlt: "Retail shelving installation project showcase image 6",
-    },
-    {
-        category: "Loose Staples Shop",
-        name: "Retail Display & Shelving Solutions, Delhi",
-        description:
-            "Installed in 2 days",
-        image: "/projects/3.jpeg",
-        imageAlt: "Retail shelving installation project showcase image 3",
-    },
-    {
-        category: "Wholesale Godown",
-        name: "Wholesale Godown Racking, Delhi",
-        description:
-            "Godown racks and bulk-bag platforms",
-        image: "/projects/4.jpeg",
-        imageAlt: "Retail shelving installation project showcase image 4",
-    },
-];
+import content from "./delhiContent";
 
 export default function DelhiProjectsSection() {
+    const { title, paras, highlight, link } = content.project;
+    const [first, ...rest] = paras;
+    const [before, after] = first.split(highlight);
+
     return (
-        <section className="w-full bg-[#F1F3F6] py-8 md:py-10">
-            <div className="mx-auto max-w-[1600px] px-5 md:px-10">
-
-                {/* Section Heading */}
-                <div className="sm:mb-8 mb-5">
-
-                    <p className="text-xs font-extrabold uppercase tracking-[3px] text-[#B54720]">
-                        Delhi Projects
-                    </p>
-
-                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#101D30] sm:text-4xl md:text-5xl">
-                        Grocery Rack Projects in Delhi
-                    </h2>
-
+        <section id="dwarka-project" className="scroll-mt-28 border-t-[6px] border-[#102A43] py-12 lg:py-16">
+            <div className="relative">
+                <div className="relative h-[280px] w-full border-2 border-[#102A43] bg-[#E2E7ED] sm:h-[380px] lg:h-[460px] lg:w-[78%]">
+                    <Image
+                        src="/projects/6.jpeg"
+                        alt="Retail shelving installation project in Dwarka, New Delhi"
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 70vw"
+                        className="object-cover"
+                    />
+                    <span className="absolute left-0 top-0 bg-[#F58220] px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-[#102A43]">
+                        {highlight}
+                    </span>
                 </div>
 
-                {/* Project Cards */}
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="relative border-2 border-[#102A43] bg-[#FFFFFF] p-6 shadow-[8px_8px_0_#F58220] sm:p-8 lg:absolute lg:-bottom-10 lg:right-0 lg:w-[52%] lg:max-w-[560px]">
+                    <h2 className="text-2xl font-bold leading-[1.15] sm:text-3xl">{title}</h2>
 
-                    {projects.map((project, index) => (
-                        <div
-                            key={index}
-                            className="group overflow-hidden rounded-[20px] border border-[#DCE2EA] bg-white transition-all duration-500 hover:-translate-y-2 hover:border-[#F58220] hover:shadow-xl"
-                        >
-
-                            {/* Project Image */}
-                            <div className="relative h-[230px] overflow-hidden bg-[#E2E7ED] sm:h-[260px] lg:h-[300px]">
-
-                                <Image
-                                    src={project.image}
-                                    alt={project.imageAlt}
-                                    fill
-                                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                                    className="object-cover transition-transform duration-700 group-hover:scale-110"
-                                />
-
-                                {/* Image Overlay */}
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#102A43]/30 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-
-                                {/* Project Number */}
-                                <span className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-sm font-extrabold text-[#102A43] shadow-sm">
-                                    0{index + 1}
-                                </span>
-
-                            </div>
-
-                            {/* Project Details */}
-                            <div className="px-3 py-4">
-
-                                {/* Category */}
-                                <p className="text-xs font-extrabold uppercase tracking-wide text-[#B54720]">
-                                    {project.category}
-                                </p>
-
-                                {/* Project Name */}
-                                <h3 className="mt-2 text-lg font-bold leading-snug text-[#102A43] transition-colors duration-300 group-hover:text-[#F58220] sm:text-xl">
-                                    {project.name}
-                                </h3>
-
-                                {/* Description */}
-                                <p className="mt-2 text-sm leading-[1.4] line-clamp-1 text-[#64748B] sm:text-base">
-                                    {project.description}
-                                </p>
-
-                                {/* Bottom Accent */}
-                                {/* <div className="mt-4 flex items-center justify-between border-t border-[#E2E8F0] pt-2">
-                                    <span className="text-xs font-semibold text-[#102A43]">
-                                        Arya Insulation
-                                    </span>
-
-                                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFF1E5] text-[#F58220] transition-all duration-300 group-hover:bg-[#F58220] group-hover:text-white">
-                                        <ArrowUpRight size={18} />
-                                    </span>
-                                </div> */}
-                            </div>
-                        </div>
-                    ))}
-
-                </div>
-
-                {/* Bottom CTA */}
-                <div className="mt-5 flex flex-col items-center justify-between gap-5 rounded-2xl bg-[#102A43] p-6 sm:flex-row sm:px-9 sm:py-7">
-
-                    <div>
-                        <h3 className="text-xl font-bold text-white md:text-2xl">
-                            Planning a Grocery Store in Delhi?
-                        </h3>
-
-                        <p className="mt-2 text-sm text-white/65">
-                            Let us design the right shelving solution for your space.
+                    <div className="mt-4 space-y-3 text-[15px] leading-7 text-[#334155]">
+                        <p>
+                            {before}
+                            <strong className="text-[#102A43]">{highlight}</strong>
+                            {after}
                         </p>
+                        {rest.map((p) => <p key={p}>{p}</p>)}
                     </div>
 
-                    <Link
-                        href="/contact-us"
-                        className="inline-flex shrink-0 items-center gap-3 rounded-xl bg-[#F58220] px-6 py-4 text-sm font-bold text-[#102A43] transition-all duration-300 hover:bg-white"
-                    >
-                        Discuss Your Project
-                        <ArrowUpRight size={18} />
-                    </Link>
-
+                    <p className="mt-5 border-t-2 border-[#102A43] pt-4 text-[15px] font-medium text-[#102A43]">
+                        {link.before}
+                        <Link
+                            href={link.href}
+                            className="inline-flex items-center gap-1 font-bold text-[#B54720]! underline decoration-2 underline-offset-4"
+                        >
+                            {link.label}
+                            <ArrowUpRight size={16} />
+                        </Link>{" "}
+                        {link.after}
+                    </p>
                 </div>
-
             </div>
+            <div className="hidden lg:block lg:h-16" />
         </section>
     );
 }
