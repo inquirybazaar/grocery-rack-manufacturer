@@ -14,11 +14,11 @@ export default function FinalBand() {
                 <div className="grid grid-cols-1 overflow-hidden rounded-3xl border border-[#DCE2EA] bg-[#F1F3F6] lg:grid-cols-[1.3fr_0.7fr]">
 
                     <div className="border-b-4 border-[#F58220] p-7 sm:p-10 lg:border-b-0 lg:border-r-4 lg:p-12">
-                        <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#101D30] sm:text-4xl lg:text-[44px]">
+                        <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#101D30] sm:text-4xl lg:text-[46px]">
                             {title}
                         </h2>
-                        <p className="mt-5 text-lg font-bold leading-8 text-[#102A43]">{question}</p>
-                        <div className="mt-3 space-y-3 text-base leading-8 text-[#475569]">
+                        <p className="mt-5 text-lg font-semibold leading-8 sm:text-xl sm:leading-9 text-[#102A43]">{question}</p>
+                        <div className="mt-3 space-y-3 text-sm leading-7 sm:text-base lg:text-[17px] text-[#475569]">
                             {body.map((p) => <p key={p}>{p}</p>)}
                         </div>
                     </div>

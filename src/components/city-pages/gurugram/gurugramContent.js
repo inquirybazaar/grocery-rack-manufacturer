@@ -455,7 +455,6 @@ const content = {
             "Arya Insulation's official project portfolio features a completed project titled Premium Racks Installation – Gurugram, Haryana.",
             "Our projects",
             "We provide a range of retail display services (for example – grocery, departmental and kirana and commercial stores).",
-            "If you are planning to set up a new retail business (grocery, departmental store or supermarket) in Gurgaon then use our projects to see examples of the retail displays we provide at Arya Insulation.",
             "Examine our projects and then contact us to discuss your requirements for your retail premises (or premises’)."
         ],
         "link": {

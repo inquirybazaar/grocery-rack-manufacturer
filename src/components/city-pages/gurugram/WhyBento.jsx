@@ -20,7 +20,7 @@ export default function WhyBento() {
                     <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#101D30] sm:text-4xl lg:text-[46px]">
                         {title}
                     </h2>
-                    <div className="space-y-3 text-sm leading-7 text-[#64748B] sm:text-base">
+                    <div className="space-y-3 text-sm leading-7 sm:text-base lg:text-[17px] text-[#64748B]">
                         {intro.map((p) => <p key={p}>{p}</p>)}
                     </div>
                 </div>

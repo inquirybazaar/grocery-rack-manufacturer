@@ -13,7 +13,7 @@ export default function Introduction() {
                         “
                     </span>
                     <span className="relative mb-6 block h-1.5 w-16 rounded-full bg-[#F58220]" />
-                    <p className="relative text-xl font-semibold leading-9 text-[#102A43] sm:text-2xl sm:leading-10">
+                    <p className="relative text-lg font-semibold leading-8 sm:text-xl sm:leading-9 text-[#102A43]">
                         {lead}
                     </p>
                 </div>
@@ -23,7 +23,7 @@ export default function Introduction() {
                     {rest.map((p, i) => (
                         <div key={p} className="flex gap-4 p-5 sm:gap-5 sm:p-6">
                             <span className="mt-2.5 h-2.5 w-2.5 shrink-0 rotate-45 bg-[#F58220]" />
-                            <p className="text-base leading-8 text-[#475569] lg:text-[17px]">{p}</p>
+                            <p className="text-sm leading-7 sm:text-base lg:text-[17px] text-[#475569]">{p}</p>
                         </div>
                     ))}
                 </div>

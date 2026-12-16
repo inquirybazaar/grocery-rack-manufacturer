@@ -1,18 +1,17 @@
-
-"use client";
-
-import React from "react";
-import { MapPin, Check, ArrowRight } from "lucide-react";
 import Form from "../Form";
+import content from "./noidaContent";
 
 export default function CityHero() {
+    const { title, text } = content.hero;
+    const [lead, ...rest] = title.split(" in ");
+
     return (
         <section className="relative isolate min-h-[500px] overflow-hidden bg-[#102A43]">
 
             {/* Background Image */}
             <div
                 className="absolute inset-0 -z-20 bg-cover bg-center"
-                style={{ backgroundImage: "url('/categories/3.webp')", }}
+                style={{ backgroundImage: "url('/categories/3.webp')" }}
             />
 
             {/* Dark Overlay */}
@@ -26,44 +25,15 @@ export default function CityHero() {
                 {/* LEFT CONTENT */}
                 <div className="text-white">
 
-                    {/* Location Badge */}
-                    <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur-md">
-                        <MapPin size={17} className="text-[#F58220]" />
-                        Noida · Greater Noida · Noida Extension
-                    </div>
-
                     <h1 className="max-w-[850px] text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl xl:text-6xl">
-                        Grocery Rack
+                        {lead}
                         <span className="block text-[#F58220]">
-                            Manufacturer in Noida
+                            in {rest.join(" in ")}
                         </span>
                     </h1>
 
-                    <p className="sm:mt-8 mt-4 max-w-[750px] text-lg font-medium leading-relaxed text-white/90 md:text-xl">
-                        Turn a counter-service kirana into a self-service grocery store, with racks fitted over a weekend so you hardly close.
-                    </p>
-
-                    {/* Benefits */}
-                    <div className="sm:mt-8 mt-4 grid grid-cols-1 sm:gap-4 gap-2 sm:grid-cols-2">
-
-                        {[
-                            "Free self-service layout for your kirana",
-                            "Fitted over one weekend for most shops",
-                            "Racks for staples, packets and fresh produce",
-                            "1 year warranty and GST invoice",
-                        ].map((item, index) => (
-                            <div key={index} className="flex items-start gap-3">
-                                <Check className="mt-0.5 shrink-0 text-[#F58220]" size={21} />
-                                <span className="text-sm font-medium text-white md:text-base">
-                                    {item}
-                                </span>
-                            </div>
-                        ))}
-
-                    </div>
-
-                    <p className="sm:mt-8 mt-4 text-sm font-medium text-white/80">
-                        4.2★ from 20 Google reviews · 200+ Noida grocery stores fitted
+                    <p className="sm:mt-8 mt-4 max-w-[750px] text-base font-medium leading-relaxed text-white/90 md:text-lg">
+                        {text}
                     </p>
                 </div>
 
@@ -71,11 +41,11 @@ export default function CityHero() {
                 <div className="w-full sm:block hidden rounded-2xl bg-white p-5 shadow-2xl sm:p-6">
 
                     <h2 className="text-2xl font-extrabold text-[#102A43]">
-                        Plan My Grocery Store
+                        Get a Grocery Rack Quote
                     </h2>
 
                     <p className="mt-2 text-sm text-gray-500">
-                        Takes 30 seconds. We call back within 2 hours.
+                        Share your store dimensions, location and shelving requirements.
                     </p>
 
                     <Form />

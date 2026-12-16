@@ -15,7 +15,7 @@ export default function SupplierAreas() {
                     <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#101D30] sm:text-4xl lg:text-[46px]">
                         {title}
                     </h2>
-                    <p className="mt-6 rounded-3xl border border-[#DCE2EA] border-l-[6px] border-l-[#F58220] bg-white p-6 text-base font-medium leading-8 text-[#102A43] sm:p-8 sm:text-lg">
+                    <p className="mt-6 rounded-3xl border border-[#DCE2EA] border-l-[6px] border-l-[#F58220] bg-white p-6 text-lg font-semibold leading-8 sm:text-xl sm:leading-9 text-[#102A43] sm:p-8">
                         {lead}
                     </p>
                 </div>

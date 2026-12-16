@@ -35,7 +35,7 @@ export default function CityHero() {
                         </span>
                     </h1>
 
-                    <p className="sm:mt-8 mt-4 max-w-[750px] text-lg font-medium leading-relaxed text-white/90 md:text-xl">
+                    <p className="sm:mt-8 mt-4 max-w-[750px] text-base font-medium leading-relaxed text-white/90 md:text-lg">
                         {text}
                     </p>
                 </div>
