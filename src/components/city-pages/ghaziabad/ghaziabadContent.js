@@ -594,11 +594,7 @@ const content = {
               "Different products require different shelf depths, heights and display arrangements."
             ]
           },
-          {
-            "p": [
-              "Small items require small sized shelving. Larger goods may require deeper shelving – along with correct loading requirements."
-            ]
-          },
+         
          
         ]
       },
@@ -610,11 +606,7 @@ const content = {
               "Material selection influences the suitability of grocery shelving for its intended use."
             ]
           },
-          {
-            "p": [
-              "Ask for information about the material, thickness, frame construction, shelf structure and surface finishing of the selected model."
-            ]
-          },
+         
          
         ]
       },
@@ -626,11 +618,7 @@ const content = {
               "The appearance of shelving contributes to the overall look of your store."
             ]
           },
-          {
-            "p": [
-              "Discuss suitable finishing and colour options, along with accessories such as hooks, bins, price strips and header boards where available."
-            ]
-          }
+        
         ]
       },
       {
@@ -641,11 +629,7 @@ const content = {
               "For heavier merchandise, confirm the applicable shelf load capacity and construction specifications."
             ]
           },
-          {
-            "p": [
-              "Final dimensions, material details, accessories and loading requirements should be documented in the quotation before an order is confirmed."
-            ]
-          }
+         
         ]
       }
     ]
