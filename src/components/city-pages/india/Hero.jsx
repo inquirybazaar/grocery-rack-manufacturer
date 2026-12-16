@@ -20,8 +20,8 @@ export default function IndiaHero() {
                 {/* LEFT CONTENT */}
                 <div className="text-white">
                     <h1 className="max-w-[900px] text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl xl:text-6xl">
-                        Grocery Rack Manufacturer in India {" "}
-                    <span className="text-[#F58220]"> for Kirana Stores</span>
+                        Grocery Rack Manufacturer  {" "}
+                    <span className="text-[#F58220]"> in India</span>
                     </h1>
 
                     <p className="mt-5 max-w-[780px] text-base font-medium leading-relaxed text-white/90 sm:mt-8 md:text-lg">

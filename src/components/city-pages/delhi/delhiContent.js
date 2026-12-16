@@ -3,7 +3,7 @@
 
 const content = {
     "hero": {
-        "h1": "Grocery Rack Manufacturer in Delhi for Supermarkets, Kirana Shops & Retail Stores",
+        "h1": "Grocery Rack Manufacturer in Delhi",
         "text": "Looking for a reliable grocery rack manufacturer in Delhi to set up a new grocery shop, upgrade your supermarket or organise your retail store? Arya Insulation Pvt. Ltd. offers a wide range of grocery racks, supermarket display racks and customised shelving solutions designed for different retail business requirements."
     },
     "intro": [

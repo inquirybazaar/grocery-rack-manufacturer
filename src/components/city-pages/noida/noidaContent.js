@@ -1,7 +1,7 @@
 // Text taken verbatim from Grocery_Rack_Manufacturer_in_Noida.docx
 const content = {
     "hero": {
-        "title": "Grocery Rack Manufacturer in Noida for Supermarkets, Kirana Shops & Retail Stores",
+        "title": "Grocery Rack Manufacturer in Noida",
         "text": "Are you seeking a quality supplier of grocery racks to help open, re-fit or re-decorate your retail outlet? Arya Insulation Pvt. Ltd provide a diverse selection of products to cater for varying retail needs – including grocery, supermarket and bespoke retail displays."
     },
     "intro": [

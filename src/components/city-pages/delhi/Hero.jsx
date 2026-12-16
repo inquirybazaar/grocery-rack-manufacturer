@@ -31,9 +31,7 @@ export default function CityHero() {
 
                     <h1 className="max-w-[850px] text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl xl:text-6xl">
                         {lead}
-                        <span className="block text-[#F58220]">
-                            for {rest.join(" for ")}
-                        </span>
+                       
                     </h1>
 
                     <p className="sm:mt-8 mt-4 max-w-[750px] text-lg font-medium text-white/90 md:text-xl">

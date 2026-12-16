@@ -11,7 +11,7 @@ const content = {
         "Supporting Keywords": "grocery rack manufacturer in Gurgaon, Grocery racks in Gurugram, Grocery racks in Gurgaon, Supermarket rack manufacturer in Gurgaon"
     },
     "hero": {
-        "h1": "Grocery Rack Manufacturer in Gurgaon for Supermarkets",
+        "h1": "Grocery Rack Manufacturer in Gurgaon",
         "text": "Looking for a reliable grocery rack manufacturer in Gurgaon to set up a new grocery store, renovate an existing supermarket or improve your retail product displays? Arya Insulation Pvt. Ltd. offers a wide range of grocery racks, supermarket shelving systems and customised retail display solutions for different business requirements."
     },
     "intro": [
