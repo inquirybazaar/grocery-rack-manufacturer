@@ -13,7 +13,7 @@ export const metadata = {
         "Double sided grocery racks in Noida",
     ],
     alternates: {
-        canonical: "https://groceryracks.in/grocery-racks-in-noida/",
+        canonical: "https://groceryracks.in/grocery-racks-in-noida",
     },
 };
 
