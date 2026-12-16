@@ -2,8 +2,15 @@ import React from 'react'
 import Gurugram from './Gurugram'
 
 export const metadata = {
-    title: "Grocery Racks in Gurugram | Arya Insulation",
-    description: "Explore grocery racks in Gurugram for kirana shops, supermarkets and retail stores. Compare shelving options and contact Arya Insulation for your layout needs.",
+    title: "Grocery Rack Manufacturer in Gurgaon | Arya Insulation",
+    description: "Find grocery racks in Gurgaon from Arya Insulation. Explore kirana shop racks, supermarket shelving and custom retail display solutions for your store.",
+    keywords: [
+        "grocery racks in Gurgaon",
+        "grocery rack manufacturer in Gurgaon",
+        "Grocery racks in Gurugram",
+        "Grocery racks in Gurgaon",
+        "Supermarket rack manufacturer in Gurgaon",
+    ],
     alternates: {
         canonical: "https://groceryracks.in/grocery-racks-in-gurugram",
     },
