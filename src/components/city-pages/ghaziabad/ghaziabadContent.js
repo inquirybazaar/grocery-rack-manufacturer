@@ -23,16 +23,6 @@ const content = {
           "Drawing upon over 15 years’ experience, Arya Insulation specialises in providing effective retail display solutions together with bespoke grocery rack designs. We have completed in excess of 5000 projects – details of which can be viewed on our website."
         ]
       },
-      {
-        "p": [
-          "One such project was completed in Ghaziabad (Uttar Pradesh) – demonstrating our ability to provide retail display and shelving services for stores in this area."
-        ]
-      },
-      {
-        "p": [
-          "If you are establishing a new grocery store, enlarging a supermarket or re-fitting a department store – please review our range of grocery racks and contact us to talk through your specific needs."
-        ]
-      }
     ],
     "items": []
   },
@@ -49,21 +39,7 @@ const content = {
           "Businesses across areas such as Raj Nagar, Indirapuram, Vaishali, Vasundhara, Sahibabad and Crossings Republik have different shelving requirements depending on the size of their stores and the merchandise they sell."
         ]
       },
-      {
-        "p": [
-          "A compact grocery shop may need space-saving wall racks and corner displays, whereas a supermarket generally requires organised aisles, central gondola units and separate product sections."
-        ]
-      },
-      {
-        "p": [
-          "The right shelving combination helps retailers arrange products systematically, improve accessibility and maintain a more organised shopping environment."
-        ]
-      },
-      {
-        "p": [
-          "Arya Insulation offers different grocery store rack categories to suit these applications."
-        ]
-      }
+     
     ],
     "items": [
       {
@@ -231,16 +207,8 @@ const content = {
               "A kirana shop needs shelving that makes efficient use of its available retail space. Smaller neighbourhood grocery stores often sell many different products within a compact area, making the correct shelving configuration important."
             ]
           },
-          {
-            "p": [
-              "Kirana shop grocery racks help arrange packaged groceries, biscuits, snacks, spices, personal care items, household essentials and other everyday products."
-            ]
-          },
-          {
-            "p": [
-              "Depending on the shop dimensions, retailers can combine wall-mounted shelving, compact single-sided racks, corner displays and grocery counters."
-            ]
-          },
+        
+      
           {
             "p": [
               "Our kirana shop rack collection includes:"
@@ -272,26 +240,10 @@ const content = {
                 " ",
                 "Grocery racks with price strips."
               ],
-              [
-                " ",
-                "Grocery racks with bins."
-              ],
-              [
-                " ",
-                "Compact retail shelving units."
-              ]
+              
             ]
           },
-          {
-            "p": [
-              "Both wall and counter mounted shelving can be used to effectively arrange goods in newly established shops – whilst leaving adequate room for customers to move around."
-            ]
-          },
-          {
-            "p": [
-              "Within existing kirana stores, re-designing a disorganised store shelving system to implement well thought out shelving can aid both in placing and retrieving items."
-            ]
-          },
+        
           {
             "p": [
               "Explore our ",
@@ -620,16 +572,7 @@ const content = {
           "Each shop will have differing sized areas and different product ranges – and so a generic shop rack solution may not suit all stores."
         ]
       },
-      {
-        "p": [
-          "Arya Insulation can tailor shop racks to match your stores size and product requirements (and space)."
-        ]
-      },
-      {
-        "p": [
-          "Prior to deciding on your shop racks."
-        ]
-      }
+    
     ],
     "items": [
       {
@@ -640,11 +583,7 @@ const content = {
               "Start by measuring the store's length, width and ceiling height. Note the position of the entrance, windows, columns, billing counter and available wall space."
             ]
           },
-          {
-            "p": [
-              "This information helps determine how many wall racks, central shelving units and additional display fixtures can fit into the shop."
-            ]
-          }
+       
         ]
       },
       {
@@ -660,11 +599,7 @@ const content = {
               "Small items require small sized shelving. Larger goods may require deeper shelving – along with correct loading requirements."
             ]
           },
-          {
-            "p": [
-              "Please provide details of what you sell so that appropriate discussion can take place regarding the use of shelving for your product range."
-            ]
-          }
+         
         ]
       },
       {
@@ -680,11 +615,7 @@ const content = {
               "Ask for information about the material, thickness, frame construction, shelf structure and surface finishing of the selected model."
             ]
           },
-          {
-            "p": [
-              "Arya Insulation's website identifies metal construction and model-dependent specifications across its retail display solutions."
-            ]
-          }
+         
         ]
       },
       {
@@ -969,19 +900,10 @@ const content = {
     "blocks": [
       {
         "p": [
-          "Selecting the right supplier to provide you with shelving is key when opening and/or re-fitting a shop."
+          "Selecting the right supplier to provide you with shelving is key when opening and/or re-fitting a shop. Shelving needs to be appropriate for both the products you sell and the area(s) within your shop. Arya Insulation Pvt. Ltd supply a range of shelving specifically for both grocery and supermarket environments."
         ]
-      },
-      {
-        "p": [
-          "Shelving needs to be appropriate for both the products you sell and the area(s) within your shop."
-        ]
-      },
-      {
-        "p": [
-          "Arya Insulation Pvt. Ltd supply a range of shelving specifically for both grocery and supermarket environments."
-        ]
-      }
+      },  
+    
     ],
     "items": [
       {

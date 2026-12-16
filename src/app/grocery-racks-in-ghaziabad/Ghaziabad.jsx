@@ -2,8 +2,15 @@ import CityHero from "@/components/city-pages/noida/Hero";
 import StatsSection from "@/components/city-pages/Stats";
 import TestimonialsSection from "@/components/city-pages/Review";
 import CityPageFaq from "@/components/city-pages/Faq";
-import { Overview, RackShelves, FitSheet, FloorPlan, LocalProject, AreaShopfronts, ShopBill, QuotePath } from "@/components/city-pages/ghaziabad/Sections";
-import Closing from "@/components/city-pages/ghaziabad/Closing";
+import Overview from "@/components/city-pages/ghaziabad/Overview";
+import RackTypes from "@/components/city-pages/ghaziabad/RackTypes";
+import Customisation from "@/components/city-pages/ghaziabad/Customisation";
+import LayoutPlanning from "@/components/city-pages/ghaziabad/LayoutPlanning";
+import ProjectHighlight from "@/components/city-pages/ghaziabad/ProjectHighlight";
+import ServiceAreas from "@/components/city-pages/ghaziabad/ServiceAreas";
+import WhyChooseUs from "@/components/city-pages/ghaziabad/WhyChooseUs";
+import QuotationSteps from "@/components/city-pages/ghaziabad/QuotationSteps";
+import ClosingCta from "@/components/city-pages/ghaziabad/ClosingCta";
 import content from "@/components/city-pages/ghaziabad/ghaziabadContent";
 
 export default function Ghaziabad() {
@@ -12,16 +19,16 @@ export default function Ghaziabad() {
             <CityHero title={content.intro.title} text={content.intro.blocks[0].p.join("")} />
             <StatsSection />
             <Overview />
-            <RackShelves />
-            <FitSheet />
-            <FloorPlan />
-            <LocalProject />
-            <AreaShopfronts />
-            <ShopBill />
-            <QuotePath />
+            <RackTypes />
+            <Customisation />
+            <LayoutPlanning />
+            <ProjectHighlight />
+            <ServiceAreas />
+            <WhyChooseUs />
+            <QuotationSteps />
             <TestimonialsSection />
             <CityPageFaq faqs={content.faqs} />
-            <Closing />
+            <ClosingCta />
         </>
     );
 }

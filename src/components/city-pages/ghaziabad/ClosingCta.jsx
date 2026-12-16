@@ -5,7 +5,7 @@ import Popup from "@/components/layouts/Popup";
 import Blocks, { wrap } from "./Blocks";
 import content from "./ghaziabadContent";
 
-export default function Closing() {
+export default function ClosingCta() {
     const [open, setOpen] = useState(false);
     return (
         <section className="bg-[#F58220] py-8 md:py-10">
