@@ -8,11 +8,15 @@ import content from "./ghaziabadContent";
 export default function Closing() {
     const [open, setOpen] = useState(false);
     return (
-        <section className="bg-[#F58220] py-12 md:py-16">
-            <div className={`${wrap} text-center`}>
-                <h2 className="text-3xl font-semibold text-[#102A43] md:text-4xl">{content.closing.title}</h2>
-                <Blocks blocks={content.closing.blocks} className="mx-auto mt-5 max-w-3xl text-[#102A43]" />
-                <button onClick={() => setOpen(true)} className="mt-8 rounded-xl bg-[#102A43] px-8 py-4 text-sm font-semibold text-white">Get a Free Quote</button>
+        <section className="bg-[#F58220] py-14 md:py-20">
+            <div className={`${wrap} grid items-center gap-8 lg:grid-cols-[220px_1fr_220px]`}>
+                <img src="/categories/11.webp" alt="Double-sided grocery rack" className="hidden h-72 w-full -rotate-6 rounded-3xl bg-white object-contain p-3 shadow-2xl lg:block" />
+                <div className="text-center">
+                    <h2 className="text-3xl font-semibold text-[#102A43] md:text-4xl">{content.closing.title}</h2>
+                    <Blocks blocks={content.closing.blocks} className="mx-auto mt-5 max-w-3xl text-[#102A43]" />
+                    <button onClick={() => setOpen(true)} className="mt-8 rounded-full bg-[#102A43] px-10 py-4 text-sm font-semibold text-white transition hover:scale-105">Get a Free Quote</button>
+                </div>
+                <img src="/categories/15.webp" alt="Fruit and vegetable rack" className="hidden h-72 w-full rotate-6 rounded-3xl bg-white object-contain p-3 shadow-2xl lg:block" />
             </div>
             <Popup isOpen={open} onClose={() => setOpen(false)} />
         </section>

@@ -1,72 +1,111 @@
+"use client";
+
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Ruler, Package, Layers, Palette, Weight, MapPin, Check } from "lucide-react";
 import Blocks, { wrap, h2 } from "./Blocks";
 import content from "./ghaziabadContent";
 
 const { intro, audience, custom, layout, project, areas, why, quote } = content;
+const rackImages = [13, 11, 21, 12, 16, 22, 23, 15, 24, 25];
+const customIcons = [Ruler, Package, Layers, Palette, Weight];
+const img = (n) => `/categories/${n}.webp`;
+
+const Rise = ({ children, className, delay = 0 }) => (
+    <motion.div className={className} initial={{ y: 40 }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay }}>
+        {children}
+    </motion.div>
+);
+
+const Heading = ({ section, dark }) => (
+    <div className="mx-auto mb-12 max-w-4xl text-center">
+        <h2 className={`${h2} ${dark ? "text-white" : "text-[#102A43]"}`}>{section.title}</h2>
+        <Blocks blocks={section.blocks} className={`mt-5 ${dark ? "text-white/80" : "text-[#475569]"}`} />
+    </div>
+);
 
 export function Overview() {
     return (
-        <section className={`${wrap} py-12 md:py-20`}>
-            <div className="border-l-8 border-[#F58220] pl-6 md:pl-10">
-                <Blocks blocks={intro.blocks.slice(1)} className="text-[#475569] md:columns-2 md:gap-12" />
-            </div>
+        <section className={`${wrap} grid items-center gap-12 py-14 md:py-24 lg:grid-cols-2`}>
+            <Rise className="grid grid-cols-2 gap-4">
+                <img src={img(5)} alt="Fresh produce and grocery aisles" className="col-span-2 h-56 w-full rounded-t-[120px] rounded-b-2xl object-cover md:h-72" />
+                <img src={img(9)} alt="Organised grocery store shelving" className="h-48 w-full rounded-2xl object-cover" />
+                <div className="flex flex-col justify-center rounded-2xl bg-[#F58220] p-6 text-[#102A43]">
+                    <span className="text-4xl font-extrabold md:text-6xl">5000+</span>
+                    <span className="mt-1 text-sm font-semibold">completed projects</span>
+                </div>
+            </Rise>
+            <Blocks blocks={intro.blocks.slice(1)} />
         </section>
     );
 }
 
-/* Rack types laid out as stacked shelf bays */
+/* Full-width cards that stack over each other while scrolling */
 export function RackShelves() {
     return (
-        <section className="bg-[#F8FAFC] py-12 md:py-20">
+        <section className="bg-[#F8FAFC] py-14 md:py-24">
             <div className={wrap}>
-                <h2 className={`${h2} max-w-4xl text-[#102A43]`}>{audience.title}</h2>
-                <Blocks blocks={audience.blocks} className="mt-6 max-w-4xl text-[#475569]" />
-                <div className="mt-10 gap-8 lg:columns-2">
-                    {audience.items.map((rack) => (
-                        <article key={rack.title} className="mb-10 break-inside-avoid border-x-4 border-b-[14px] border-[#102A43] bg-white px-6 pt-6 pb-6">
-                            <h3 className="mb-4 border-b-2 border-dashed border-[#F58220] pb-3 text-xl font-semibold text-[#102A43]">{rack.title}</h3>
-                            <Blocks blocks={rack.blocks} />
+                <Heading section={audience} />
+                {audience.items.map((rack, i) => {
+                    const dark = i % 2 === 1;
+                    return (
+                        <article key={rack.title} style={{ top: 80 + i * 8 }} className={`mb-8 grid overflow-hidden rounded-[32px] shadow-2xl lg:sticky lg:grid-cols-[0.8fr_1.2fr] ${dark ? "bg-[#102A43]" : "bg-white"}`}>
+                            <div className={`group flex items-center justify-center p-8 ${dark ? "bg-white" : "bg-[#F58220]"}`}>
+                                <img src={img(rackImages[i])} alt={rack.title.replace(/^\d+\.\s*/, "")} loading="lazy" className="h-64 w-full rounded-2xl bg-white object-contain p-3 transition duration-500 group-hover:scale-105 md:h-96" />
+                            </div>
+                            <div className="p-7 md:p-10">
+                                <h3 className={`mb-5 text-2xl font-semibold md:text-3xl ${dark ? "text-white" : "text-[#102A43]"}`}>{rack.title}</h3>
+                                <Blocks blocks={rack.blocks} className={`[&_ul]:grid [&_ul]:gap-x-10 md:[&_ul]:grid-cols-2 ${dark ? "text-white/80" : "text-[#475569]"}`} />
+                            </div>
                         </article>
-                    ))}
-                </div>
+                    );
+                })}
             </div>
         </section>
     );
 }
 
-/* Spec sheet under a measuring-tape edge */
+/* Panels that widen on hover, tap or keyboard focus */
 export function FitSheet() {
+    const [active, setActive] = useState(0);
     return (
-        <section className={`${wrap} py-12 md:py-20`}>
-            <h2 className={`${h2} text-[#102A43]`}>{custom.title}</h2>
-            <Blocks blocks={custom.blocks} className="mt-6 max-w-4xl text-[#475569]" />
-            <div aria-hidden className="mt-10 h-5 border-b-2 border-[#102A43] bg-[repeating-linear-gradient(90deg,#F58220_0_2px,transparent_2px_14px)]" />
-            {custom.items.map((item) => (
-                <div key={item.title} className="grid gap-3 border-b border-[#E2E8F0] py-7 md:grid-cols-[1fr_2fr]">
-                    <h3 className="text-lg font-semibold text-[#102A43]">{item.title}</h3>
-                    <Blocks blocks={item.blocks} />
-                </div>
-            ))}
+        <section className={`${wrap} py-14 md:py-24`}>
+            <Heading section={custom} />
+            <div className="flex flex-col gap-3 lg:h-[440px] lg:flex-row">
+                {custom.items.map((item, i) => {
+                    const Icon = customIcons[i], on = active === i;
+                    return (
+                        <div key={item.title} tabIndex={0} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)}
+                            className={`cursor-pointer overflow-hidden rounded-3xl p-6 transition-all duration-500 lg:min-w-0 lg:basis-0 ${on ? "bg-[#102A43] lg:grow-[4]" : "bg-[#F1F5F9] lg:grow"}`}>
+                            <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F58220] text-[#102A43]"><Icon size={28} /></span>
+                            <h3 className={`text-lg font-semibold ${on ? "text-white" : "text-[#102A43]"}`}>{item.title}</h3>
+                            <Blocks blocks={item.blocks} className={`mt-4 lg:w-[420px] lg:max-w-full ${on ? "text-white/80" : "text-[#475569] lg:hidden"}`} />
+                        </div>
+                    );
+                })}
+            </div>
         </section>
     );
 }
 
-/* Six steps arranged as zones on a store floor plan */
+/* Zig-zag walkthrough along a centre aisle */
 export function FloorPlan() {
     return (
-        <section className="bg-[#102A43] py-12 text-white md:py-20">
+        <section className="overflow-hidden bg-[#102A43] py-14 md:py-24">
             <div className={wrap}>
-                <h2 className={h2}>{layout.title}</h2>
-                <Blocks blocks={layout.blocks} className="mt-6 max-w-4xl text-white/80" />
-                <div className="mt-10 grid gap-px border-4 border-white/70 bg-white/30 md:grid-cols-2 lg:grid-cols-3">
-                    {layout.items.map((zone) => (
-                        <div key={zone.title} className="bg-[#102A43] p-7">
-                            <h3 className="mb-4 text-lg font-semibold text-[#F58220]">{zone.title}</h3>
-                            <Blocks blocks={zone.blocks} className="text-white/80" />
-                        </div>
+                <Heading section={layout} dark />
+                <div className="relative">
+                    <div aria-hidden className="absolute inset-y-0 left-1/2 hidden w-1 -translate-x-1/2 border-l-4 border-dashed border-[#F58220] md:block" />
+                    {layout.items.map((step, i) => (
+                        <Rise key={step.title} className={`relative mb-6 md:w-[calc(50%-48px)] ${i % 2 ? "md:ml-auto" : ""}`}>
+                            <span aria-hidden className={`absolute top-8 hidden h-6 w-6 rounded-full border-4 border-[#102A43] bg-[#F58220] md:block ${i % 2 ? "-left-[60px]" : "-right-[60px]"}`} />
+                            <div className="rounded-3xl bg-white p-7 transition hover:-translate-y-1">
+                                <h3 className="mb-3 text-xl font-semibold text-[#102A43]">{step.title}</h3>
+                                <Blocks blocks={step.blocks} />
+                            </div>
+                        </Rise>
                     ))}
                 </div>
-                {/* Doorway in the bottom wall */}
-                <div aria-hidden className="mx-auto -mt-1 h-1 w-24 bg-[#102A43]" />
             </div>
         </section>
     );
@@ -74,32 +113,42 @@ export function FloorPlan() {
 
 export function LocalProject() {
     return (
-        <section className={`${wrap} py-12 md:py-20`}>
-            <img src="/projects/3.jpeg" alt="Retail shelving installation project in Ghaziabad" className="h-[260px] w-full rounded-2xl object-cover md:h-[480px]" />
-            <div className="relative mx-4 -mt-16 rounded-2xl border-t-8 border-[#F58220] bg-white p-6 shadow-xl md:ml-auto md:mr-10 md:-mt-40 md:max-w-2xl md:p-10">
-                <h2 className="mb-5 text-2xl font-semibold text-[#102A43] md:text-3xl">{project.title}</h2>
-                <Blocks blocks={project.blocks} />
+        <section className="relative bg-[url('/projects/3.jpeg')] bg-cover bg-center py-14 md:bg-fixed md:py-28">
+            <div className="absolute inset-0 bg-gradient-to-r from-[#102A43] via-[#102A43]/80 to-transparent" />
+            <div className={`${wrap} relative`}>
+                <Rise className="max-w-2xl rounded-3xl border border-white/25 bg-white/10 p-7 backdrop-blur-md md:p-10">
+                    <h2 className="mb-5 text-2xl font-semibold text-white md:text-4xl">{project.title}</h2>
+                    <Blocks blocks={project.blocks} className="text-white/90" />
+                </Rise>
             </div>
         </section>
     );
 }
 
-/* Localities as shopfronts with striped awnings */
+/* Locality picker: all panels stay in the HTML for search engines */
 export function AreaShopfronts() {
+    const [active, setActive] = useState(0);
     return (
-        <section className="bg-[#F8FAFC] py-12 md:py-20">
+        <section className="bg-[#F8FAFC] py-14 md:py-24">
             <div className={wrap}>
-                <h2 className={`${h2} text-[#102A43]`}>{areas.title}</h2>
-                <Blocks blocks={areas.blocks} className="mt-6 max-w-4xl text-[#475569]" />
-                <div className="mt-10 flex flex-wrap justify-center gap-6">
-                    {areas.items.map((area) => (
-                        <article key={area.title} className="w-full bg-white md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
-                            <div aria-hidden className="h-10 rounded-t-xl bg-[repeating-linear-gradient(90deg,#F58220_0_28px,#102A43_28px_56px)]" />
-                            <div className="border-x border-b border-[#E2E8F0] p-6">
-                                <h3 className="mb-4 text-center text-lg font-semibold text-[#102A43]">{area.title}</h3>
+                <Heading section={areas} />
+                <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
+                    <div className="flex flex-col gap-3">
+                        {areas.items.map((area, i) => (
+                            <button key={area.title} onClick={() => setActive(i)} aria-pressed={active === i}
+                                className={`flex items-center gap-3 rounded-2xl px-5 py-4 text-left text-sm font-semibold transition-all ${active === i ? "bg-[#F58220] text-[#102A43] lg:translate-x-3" : "bg-white text-[#102A43] shadow-sm hover:shadow-md"}`}>
+                                <MapPin size={20} className="shrink-0" />{area.title}
+                            </button>
+                        ))}
+                    </div>
+                    {areas.items.map((area, i) => (
+                        <div key={area.title} hidden={active !== i} className="overflow-hidden rounded-3xl bg-white shadow-xl">
+                            <img src={img([1, 6, 10, 2, 3][i])} alt="Grocery store shelving layout" loading="lazy" className="h-52 w-full object-cover md:h-72" />
+                            <div className="p-7 md:p-10">
+                                <h3 className="mb-4 text-2xl font-semibold text-[#102A43]">{area.title}</h3>
                                 <Blocks blocks={area.blocks} />
                             </div>
-                        </article>
+                        </div>
                     ))}
                 </div>
             </div>
@@ -107,40 +156,46 @@ export function AreaShopfronts() {
     );
 }
 
-/* Reasons set out like an itemised shop bill */
 export function ShopBill() {
     return (
-        <section className="bg-white py-12 md:py-20">
-            <div className="mx-auto max-w-3xl border-2 border-[#102A43] px-6 py-10 max-md:mx-4 md:px-12">
-                <h2 className="text-center text-3xl font-semibold text-[#102A43] md:text-4xl">{why.title}</h2>
-                <Blocks blocks={why.blocks} className="mt-6 text-center text-[#475569]" />
-                {why.items.map((reason) => (
-                    <div key={reason.title} className="mt-6 border-t-2 border-dotted border-[#CBD5E1] pt-6">
-                        <h3 className="mb-2 text-lg font-semibold text-[#F58220]">{reason.title}</h3>
-                        <Blocks blocks={reason.blocks} />
-                    </div>
-                ))}
+        <section className={`${wrap} py-14 md:py-24`}>
+            <Heading section={why} />
+            <div className="grid gap-4 md:grid-cols-6">
+                {why.items.map((reason, i) => {
+                    const figure = reason.title.match(/^[\d,]+\+/)?.[0];
+                    return (
+                        <Rise key={reason.title} delay={(i % 3) * 0.1} className={`rounded-3xl p-7 ${figure ? "bg-[#102A43] md:col-span-3" : i === 6 ? "bg-[#F58220] md:col-span-6" : "border-b-4 border-[#F58220] bg-[#F1F5F9] md:col-span-3 lg:col-span-3"}`}>
+                            {figure && <p aria-hidden className="mb-3 text-6xl font-extrabold text-[#F58220] md:text-8xl">{figure}</p>}
+                            <h3 className={`mb-3 text-xl font-semibold ${figure ? "text-white" : "text-[#102A43]"}`}>{reason.title}</h3>
+                            <Blocks blocks={reason.blocks} className={figure ? "text-white/80" : i === 6 ? "text-[#102A43]" : "text-[#475569]"} />
+                        </Rise>
+                    );
+                })}
             </div>
         </section>
     );
 }
 
-/* Quotation checklist as a connected path */
 export function QuotePath() {
-    const [before, list, after] = [quote.blocks.filter((b, i) => i < quote.blocks.findIndex((x) => x.ol)), quote.blocks.find((b) => b.ol), quote.blocks.slice(quote.blocks.findIndex((b) => b.ol) + 1)];
+    const at = quote.blocks.findIndex((b) => b.ol);
     return (
-        <section className={`${wrap} py-12 md:py-20`}>
-            <h2 className={`${h2} text-[#102A43]`}>{quote.title}</h2>
-            <Blocks blocks={before} className="mt-6 max-w-4xl text-[#475569]" />
-            <ol className="mt-10 grid gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-                {list.ol.map((step, i) => (
-                    <li key={i} className="border-t-4 border-[#102A43] pr-6">
-                        <span className="-mt-[22px] mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#F58220] font-bold text-[#102A43]">{i + 1}</span>
-                        <Blocks blocks={[{ p: step }]} />
-                    </li>
-                ))}
-            </ol>
-            <Blocks blocks={after} className="mt-8 max-w-4xl text-[#475569]" />
+        <section className="bg-[#F8FAFC] py-14 md:py-24">
+            <div className={`${wrap} grid gap-10 lg:grid-cols-[0.8fr_1.2fr]`}>
+                <div className="self-start lg:sticky lg:top-24">
+                    <h2 className={`${h2} text-[#102A43]`}>{quote.title}</h2>
+                    <Blocks blocks={quote.blocks.slice(0, at)} className="my-5 text-[#475569]" />
+                    <img src={img(25)} alt="Grocery counter and display racks" loading="lazy" className="h-72 w-full rounded-3xl bg-white object-contain p-4" />
+                </div>
+                <div>
+                    {quote.blocks[at].ol.map((step, i) => (
+                        <Rise key={i} className="mb-3 flex gap-4 rounded-2xl bg-white p-5 shadow-sm">
+                            <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F58220] text-white"><Check size={20} /></span>
+                            <Blocks blocks={[{ p: step }]} />
+                        </Rise>
+                    ))}
+                    <Blocks blocks={quote.blocks.slice(at + 1)} className="mt-6 text-[#475569]" />
+                </div>
+            </div>
         </section>
     );
 }
