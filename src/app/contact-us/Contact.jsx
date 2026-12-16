@@ -421,8 +421,8 @@ Message: ${message}`;
                                         <input
                                             type="tel"
                                             name="phone"
-                                            minlength="10"
-                                            maxlength="13"
+                                            minLength="10"
+                                            maxLength="13"
                                             value={formData.phone}
                                             onChange={handleChange}
                                             placeholder="Enter phone number"

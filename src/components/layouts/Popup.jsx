@@ -298,8 +298,8 @@ Contact: ${phone}`;
                                 <input
                                     type="tel"
                                     name="phone"
-                                    minlength="10"
-                                    maxlength="13"
+                                    minLength="10"
+                                    maxLength="13"
                                     value={form.phone}
                                     onChange={handleChange}
                                     placeholder="Phone number"
