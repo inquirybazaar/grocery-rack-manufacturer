@@ -99,7 +99,7 @@ export default function RackAisle() {
             <style>{animations}</style>
             <div className={wrap}>
                 <h2 className={`max-w-[900px] text-[#102A43] ${h2}`}>{title}</h2>
-                <div className={`mt-5 max-w-[900px] space-y-3 text-[#475569] ${body}`}>
+                <div className={`mt-5 max-w-full space-y-3 text-[#475569] ${body}`}>
                     {intro.map((p) => <p key={p}>{p}</p>)}
                 </div>
 

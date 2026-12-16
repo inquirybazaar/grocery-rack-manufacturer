@@ -39,8 +39,8 @@ export default function ProcessSection() {
         <section id="manufacturing-process" className="relative w-full overflow-hidden bg-white py-10 sm:py-14">
             <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
 
-                <div className="mb-10 max-w-[900px]">
-                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#102A43] sm:text-4xl lg:text-[46px]">
+                <div className="mb-10">
+                    <h2 className="max-w-[900px] text-3xl font-extrabold leading-tight tracking-tight text-[#102A43] sm:text-4xl lg:text-[46px]">
                         Grocery Rack Manufacturing and{" "}
                         <span className="text-[#F58220]">Customisation</span> at Arya Insulation
                     </h2>
