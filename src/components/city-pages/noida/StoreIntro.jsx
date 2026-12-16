@@ -1,29 +1,31 @@
 import content from "./noidaContent";
 import { body, wrap } from "./ui";
 
-const windows = [
-    { src: "/categories/13.webp", alt: "Grocery wall rack", offset: "mt-10" },
-    { src: "/categories/11.webp", alt: "Double-sided grocery rack", offset: "" },
-    { src: "/categories/21.webp", alt: "Kirana shop grocery racks", offset: "mt-10" },
-];
-
 export default function StoreIntro() {
-    const [lead, ...rest] = content.intro;
+    const [lead, range, experience, project] = content.intro;
+    const card = `rounded-3xl p-6 sm:p-8 ${body}`;
 
     return (
         <section className="bg-white py-12 sm:py-16">
-            <div className={wrap}>
-                <p className="mx-auto max-w-[980px] text-center text-lg font-semibold leading-8 text-[#102A43] sm:text-xl sm:leading-9">{lead}</p>
-
-                <div className="mx-auto mt-10 grid max-w-[900px] grid-cols-3 items-start gap-3 sm:gap-8">
-                    {windows.map((w) => (
-                        <img key={w.src} src={w.src} alt={w.alt} loading="lazy" className={`aspect-[3/4] w-full rounded-t-full border-2 border-b-8 border-[#CBD5E1] border-b-[#F58220] object-contain px-2 pb-2 pt-6 sm:px-4 sm:pt-12 ${w.offset}`} />
-                    ))}
+            {/* Mosaic: every row fills the full width, cells stretch to equal height */}
+            <div className={`grid gap-4 lg:grid-cols-12 ${wrap}`}>
+                <div className="flex items-center rounded-3xl bg-[#102A43] p-7 sm:p-10 lg:col-span-7">
+                    <p className="text-lg font-semibold leading-8 text-white sm:text-xl sm:leading-9">{lead}</p>
                 </div>
 
-                <div className={`mt-10 grid gap-6 text-[#475569] md:grid-cols-3 ${body}`}>
-                    {rest.map((p) => <p key={p} className="border-t-2 border-dashed border-[#CBD5E1] pt-5">{p}</p>)}
+                <div className="relative min-h-[260px] overflow-hidden rounded-3xl lg:col-span-5">
+                    <img src="/why2.webp" alt="Grocery racks stocked inside a retail store" loading="lazy" className="absolute inset-0 h-full! w-full object-cover" />
                 </div>
+
+                <p className={`bg-[#F1F3F6] text-[#475569] lg:col-span-4 ${card}`}>{range}</p>
+
+                <div className="relative min-h-[260px] overflow-hidden rounded-3xl lg:col-span-4">
+                    <img src="/hero-1.webp" alt="Supermarket aisles with stocked grocery racks" loading="lazy" className="absolute inset-0 h-full! w-full object-cover" />
+                </div>
+
+                <p className={`bg-[#F58220] font-medium text-[#102A43] lg:col-span-4 ${card}`}>{experience}</p>
+
+                <p className={`border-2 border-[#102A43] text-[#102A43] lg:col-span-12 lg:text-center ${card}`}>{project}</p>
             </div>
         </section>
     );

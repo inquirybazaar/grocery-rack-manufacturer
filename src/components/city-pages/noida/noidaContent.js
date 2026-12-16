@@ -14,9 +14,6 @@ const content = {
         "title": "Grocery Racks in Noida for Different Retail Business Requirements",
         "intro": [
             "Various types of stores exist — both for selling goods (commercial) and living (residential). Different sized stores will need different types of storage solutions to optimally display their products.",
-            "While small kirana stores may use shelving along walls together with corner displays – larger supermarkets require well designed shopping lanes and a middle section for showcasing goods.",
-            "Choosing appropriate storage solutions assists traders to effectively categorise products and optimally utilise store space.",
-            "At Arya Insulation, we provide multiple shelving categories for different retail applications."
         ],
         "racks": [
             {
@@ -30,12 +27,7 @@ const content = {
                         "Single-sided grocery wall racks.",
                         "Six-feet grocery wall racks.",
                         "Seven-feet grocery racks with top shelves.",
-                        "Perforated-back grocery racks.",
-                        "Wire-mesh grocery wall racks.",
-                        "Grocery racks with hooks.",
-                        "Grocery racks with bottom storage."
                     ],
-                    "Retailers can select suitable configurations according to their wall dimensions, product sizes and display preferences."
                 ],
                 "linkLabel": "Grocery Wall Racks",
                 "href": "/grocery-wall-racks"
@@ -67,17 +59,13 @@ const content = {
                 "blocks": [
                     "Efficiently utilising floor space – and providing easy access to goods – are key requirements for kirana store shelving.",
                     "Many smaller local stores offer a wide range of goods such as pre-packed foods, confectionery, spice and toiletries along with general and food shopping items.",
-                    "Kirana shop grocery racks help organise these products into dedicated sections, reducing unnecessary clutter and making everyday stock management easier.",
-                    "Depending on the available shop dimensions, retailers can consider wall-mounted racks, compact display units, corner racks, grocery counters and additional storage arrangements.",
                     "Our kirana shop rack range includes:",
                     [
                         "Small kirana shop grocery racks.",
                         "Complete kirana shop rack sets.",
                         "Single-sided grocery racks.",
                         "Kirana counter racks.",
-                        "Corner grocery racks.",
                     ],
-                    "These options are suitable for new grocery shop setups, existing kirana businesses and retail renovation projects."
                 ],
                 "linkLabel": "Kirana Shop Grocery Racks",
                 "href": "/kirana-shop-grocery-racks"
@@ -89,7 +77,6 @@ const content = {
                     "General and provision stores require practical shelving arrangements because they stock a wide variety of everyday merchandise.",
                     "Various products require specific ways of displaying them.",
                     "General store shelving allows traders to effectively organise and utilise their display areas.",
-                    "Our range of general store and provision store shelving includes single and dual sided shelving units together with corner and counter displays – plus a selection of shelving units incorporating extra storage facilities.",
                     "Such options can be suitable for use in local provision stores, supermarkets and general stores (amongst other places)."
                 ],
                 "linkLabel": "General and Provision Store Grocery Racks",
@@ -102,8 +89,6 @@ const content = {
                     "Departmental stores and mini supermarkets generally need a combination of wall-side and central shelving systems.",
                     "A well-planned layout can include dedicated grocery sections, packaged food displays, personal care shelves, household product arrangements and a separate billing counter.",
                     "Departmental store racks make it easier to organise different products under one roof while creating a consistent shopping environment.",
-                    "Retail businesses in Noida planning a new departmental store can explore different shelving arrangements based on their available dimensions, product categories and expected stock quantities.",
-                    "Our collection includes departmental store racks, mini supermarket shelving, grocery wall racks, gondola displays, grocery shop racks and complete rack sets."
                 ],
                 "linkLabel": "Departmental Store and Mini Supermarket Grocery Racks",
                 "href": "/departmental-store-mini-supermarket-grocery-racks"
@@ -115,8 +100,6 @@ const content = {
                     "Heavy-duty grocery racks are designed for shelving applications where merchandise requires stronger support and suitable load-bearing specifications.",
                     "They can also be used for larger goods (for example, bulk, home and other items) according to the type of shelving unit.",
                     "When purchasing heavy duty shelving units, consideration should be given to the type of frame, gauge of steel and load capacity along with the size of shelves.",
-                    "Each shelf must be loaded only up to its designated load limit. Prior to placing orders, the supplier should establish which load limit relates to the shelving unit.",
-                    "Arya Insulation offers dedicated heavy-duty grocery rack configurations for suitable retail applications."
                 ],
                 "linkLabel": "Heavy Duty Grocery Racks",
                 "href": "/heavy-duty-grocery-racks"
