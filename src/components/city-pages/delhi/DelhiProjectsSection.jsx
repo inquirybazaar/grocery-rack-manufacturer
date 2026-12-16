@@ -9,7 +9,7 @@ export default function DelhiProjectsSection() {
     const [before, after] = first.split(highlight);
 
     return (
-        <section id="dwarka-project" className="scroll-mt-28 border-t-[6px] border-[#102A43] py-12 lg:py-16">
+        <section id="dwarka-project" className="scroll-mt-28 border-t-[6px] border-[#102A43] py-12 lg:py-16 mt-12 lg:mt-16">
             <div className="relative">
                 <div className="relative h-[280px] w-full border-2 border-[#102A43] bg-[#E2E7ED] sm:h-[380px] lg:h-[460px] lg:w-[78%]">
                     <Image

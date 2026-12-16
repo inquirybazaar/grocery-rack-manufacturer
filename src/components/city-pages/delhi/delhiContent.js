@@ -417,18 +417,8 @@ const content = {
                 "title": "Custom Rack Design Solutions",
                 "text": "We understand that different stores require different shelving configurations. Our team discusses rack designs according to store dimensions, available space and merchandise requirements."
             },
-            {
-                "title": "Focus on Quality and Practical Design",
-                "text": "Our manufacturing approach focuses on suitable materials, precision fabrication, practical rack construction and quality finishing."
-            },
-            {
-                "title": "Bulk Order Enquiries",
-                "text": "We accept enquiries for larger commercial requirements, including departmental stores, supermarkets and retail display projects."
-            },
-            {
-                "title": "Experience Across Delhi NCR",
-                "text": "Our project portfolio includes retail display and shelving work in Dwarka, New Delhi, along with projects in Noida, Gurugram, Ghaziabad and Greater Noida."
-            }
+         
+        
         ]
     },
     "project": {
@@ -453,7 +443,6 @@ const content = {
             "Whether you are setting up a new neighbourhood grocery shop or planning a complete supermarket shelving arrangement, Arya Insulation can discuss suitable grocery rack configurations for your project.",
             "Our product range supports different retail requirements, from compact kirana shop shelving to larger supermarket display systems.",
             "Retail businesses across Delhi can contact us with their store dimensions, preferred rack categories, quantities and delivery location.",
-            "Share your requirements to understand the available options, technical specifications, quotation details and delivery arrangements for your project."
         ]
     },
     "quote": {

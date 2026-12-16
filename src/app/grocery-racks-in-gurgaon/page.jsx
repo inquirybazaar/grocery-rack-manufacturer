@@ -12,7 +12,7 @@ export const metadata = {
         "Supermarket rack manufacturer in Gurgaon",
     ],
     alternates: {
-        canonical: "https://groceryracks.in/grocery-racks-in-gurugram",
+        canonical: "https://groceryracks.in/grocery-racks-in-gurgaon",
     },
 };
 
