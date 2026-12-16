@@ -1,6 +1,7 @@
 import CityHero from "@/components/city-pages/noida/Hero";
 import StatsSection from "@/components/city-pages/Stats";
 import TestimonialsSection from "@/components/city-pages/Review";
+import QuoteCta from '@/components/city-pages/QuoteCta'
 import CityPageFaq from "@/components/city-pages/Faq";
 import Overview from "@/components/city-pages/ghaziabad/Overview";
 import RackTypes from "@/components/city-pages/ghaziabad/RackTypes";
@@ -20,13 +21,18 @@ export default function Ghaziabad() {
             <StatsSection />
             <Overview />
             <RackTypes />
+            <QuoteCta />
             <Customisation />
             <LayoutPlanning />
+            <QuoteCta />
             <ProjectHighlight />
             <ServiceAreas />
+            <QuoteCta />
             <WhyChooseUs />
             <QuotationSteps />
+            <QuoteCta />
             <TestimonialsSection />
+            <QuoteCta />
             <CityPageFaq faqs={content.faqs} />
             <ClosingCta />
         </>

@@ -10,6 +10,7 @@ import WhyBento from '@/components/city-pages/gurugram/WhyBento'
 import SupplierAreas from '@/components/city-pages/gurugram/SupplierAreas'
 import QuoteBrief from '@/components/city-pages/gurugram/QuoteBrief'
 import TestimonialsSection from '@/components/city-pages/Review'
+import QuoteCta from '@/components/city-pages/QuoteCta'
 import CityPageFaq from '@/components/city-pages/Faq'
 import FinalBand from '@/components/city-pages/gurugram/FinalBand'
 import content from '@/components/city-pages/gurugram/gurugramContent'
@@ -21,13 +22,17 @@ export default function Gurugram() {
             <StatsSection />
             <Introduction />
             <RackExplorer />
+            <QuoteCta />
             <CustomRacks />
             <LayoutPlanner />
+            <QuoteCta />
             <ProjectBanner />
             <WhyBento />
+            <QuoteCta />
             <SupplierAreas />
             <QuoteBrief />
             <TestimonialsSection />
+            <QuoteCta />
             <CityPageFaq faqs={content.faqs} />
             <FinalBand />
         </>

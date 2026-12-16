@@ -11,6 +11,7 @@ import DelhiProjectsSection from '@/components/city-pages/delhi/DelhiProjectsSec
 import SupplierSection from '@/components/city-pages/delhi/SupplierSection'
 import QuotationGuide from '@/components/city-pages/delhi/QuotationGuide'
 import TestimonialsSection from '@/components/city-pages/Review'
+import QuoteCta from '@/components/city-pages/QuoteCta'
 import CityPageFaq from '@/components/city-pages/Faq'
 import FinalCta from '@/components/city-pages/delhi/FinalCta'
 import content from '@/components/city-pages/delhi/delhiContent'
@@ -27,16 +28,20 @@ export default function Delhi() {
                 <div className="min-w-0">
                     <Introduction />
                     <RackTypes />
+                    <QuoteCta />
                     <CustomRacks />
                     <SelectionGuide />
+                    <QuoteCta />
                     <WhyChoose />
                     <DelhiProjectsSection />
+                    <QuoteCta />
                     <SupplierSection />
                     <QuotationGuide />
                 </div>
             </div>
 
             <TestimonialsSection />
+            <QuoteCta />
             <CityPageFaq faqs={content.faqs} />
             <FinalCta />
         </>

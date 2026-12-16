@@ -1,5 +1,6 @@
 import StatsSection from '@/components/city-pages/Stats'
 import TestimonialsSection from '@/components/city-pages/Review'
+import QuoteCta from '@/components/city-pages/QuoteCta'
 import CityPageFaq from '@/components/city-pages/Faq'
 import IndiaHero from '@/components/city-pages/india/Hero'
 import Introduction from '@/components/city-pages/india/Introduction'
@@ -65,14 +66,19 @@ export default function India() {
             <StatsSection />
             <Introduction />
             <RackTypes />
+            <QuoteCta />
             <BuyingGuide />
             <MaterialsSection />
+            <QuoteCta />
             <LayoutPlanning />
             <ProcessSection />
+            <QuoteCta />
             <WhyChooseSection />
             <ServiceAreas />
+            <QuoteCta />
             <QuotationGuide />
             <TestimonialsSection />
+            <QuoteCta />
             <CityPageFaq faqs={faqs} titleSuffix="About Grocery Racks" />
             <FinalCta />
         </>
