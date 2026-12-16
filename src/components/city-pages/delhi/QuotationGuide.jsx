@@ -1,5 +1,6 @@
 "use client";
 
+import { Square } from "lucide-react";
 import Form from "../Form";
 import content from "./delhiContent";
 
@@ -7,41 +8,35 @@ export default function QuotationGuide() {
     const { title, intro, items, closing } = content.quote;
 
     return (
-        <section id="get-quotation" className="w-full bg-white py-10 sm:py-14">
-            <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14 lg:px-12">
+        <section id="get-quotation" className="scroll-mt-28 border-t-[6px] border-[#102A43] py-12 lg:py-16">
+            <h2 className="max-w-[900px] text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl">
+                {title}
+            </h2>
+            <div className="mt-5 max-w-[820px] space-y-2 text-base leading-8 text-[#334155]">
+                {intro.map((p) => <p key={p}>{p}</p>)}
+            </div>
 
+            <div className="mt-8 grid grid-cols-1 gap-10 xl:grid-cols-[1fr_380px]">
+                {/* Checklist */}
                 <div>
-                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#102A43] sm:text-4xl lg:text-[46px]">
-                        {title}
-                    </h2>
-
-                    <div className="mt-4 space-y-3 text-sm leading-7 text-[#64748B] sm:text-base lg:text-[17px]">
-                        {intro.map((p) => <p key={p}>{p}</p>)}
-                    </div>
-
-                    <ol className="mt-6 space-y-3">
-                        {items.map((item, index) => (
-                            <li
-                                key={item.label}
-                                className="flex items-start gap-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4"
-                            >
-                                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F58220] text-sm font-extrabold text-[#102A43]">
-                                    {index + 1}
-                                </span>
-                                <p className="text-sm leading-7 text-[#475569] sm:text-base">
-                                    <strong className="text-[#102A43]">{item.label}:</strong> {item.text}
+                    <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+                        {items.map((item) => (
+                            <li key={item.label} className="flex items-start gap-3 border-b border-dashed border-[#102A43]/40 py-4">
+                                <Square size={20} strokeWidth={2.5} className="mt-1 shrink-0 text-[#B54720]" />
+                                <p className="text-sm leading-7 text-[#334155]">
+                                    <strong className="text-base text-[#102A43]">{item.label}: </strong>
+                                    {item.text}
                                 </p>
                             </li>
                         ))}
-                    </ol>
+                    </ul>
 
-                    <p className="mt-6 text-sm font-medium leading-7 text-[#102A43] sm:text-base">
-                        {closing}
-                    </p>
+                    <p className="mt-6 text-lg leading-8 text-[#102A43]">{closing}</p>
                 </div>
 
-                <div className="self-start rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xl sm:p-6 lg:sticky lg:top-24">
-                    <h3 className="text-2xl font-extrabold text-[#102A43]">Request a Quotation</h3>
+                {/* Form */}
+                <div className="self-start border-2 border-[#102A43] bg-white p-5 shadow-[8px_8px_0_#102A43] sm:p-6 xl:sticky xl:top-28">
+                    <h3 className="text-2xl font-bold text-[#102A43]">Request a Quotation</h3>
                     <Form />
                 </div>
             </div>
