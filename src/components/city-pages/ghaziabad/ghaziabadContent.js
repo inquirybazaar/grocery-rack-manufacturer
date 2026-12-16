@@ -1163,18 +1163,7 @@ const content = {
       "question": "How much do grocery racks cost in Ghaziabad?",
       "answer": "Pricing depends on the rack type, dimensions, material, shelf count, construction, accessories, finishing and order quantity. Contact our team with your requirements for a customised quotation."
     },
-    {
-      "question": "Can I place bulk orders for supermarket racks?",
-      "answer": "Yes. We accept enquiries for larger retail requirements, including supermarkets, departmental stores and commercial shelving projects. Share your layout and estimated quantities to discuss the requirements."
-    },
-    {
-      "question": "Do you supply grocery racks in Indirapuram, Vaishali and Sahibabad?",
-      "answer": "Companies can approach Arya Insurance to specify their rack needs – and provide a post code for delivery. We can then establish whether we can deliver to that location, together with identifying the most suitable carrier and estimated time for delivery."
-    },
-    {
-      "question": "How can I request a quotation from Arya Insulation?",
-      "answer": "Contact us to provide details of where you operate, and how big your stores are. Specify which type(s) of store racks you would like and an estimated number. Pictures of your stores can also be emailed to us to assist with providing further information."
-    }
+    
   ]
 };
 
