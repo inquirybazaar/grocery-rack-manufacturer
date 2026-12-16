@@ -379,14 +379,7 @@ const content = {
             "question": "How much do grocery racks cost in Noida?",
             "answer": "The price depends on rack dimensions, material specifications, number of shelves, construction, finish, design and order quantity. Contact our team with your requirements for a customised quotation."
         },
-        {
-            "question": "Can I order grocery racks in bulk for a supermarket?",
-            "answer": "Yes. We accept bulk enquiries for supermarkets, departmental stores and commercial retail projects. Share the number of racks, store layout and specifications to discuss your requirements."
-        },
-        {
-            "question": "How can I request a quotation from Arya Insulation?",
-            "answer": "Call or email our team with your store location, shop measurements, preferred rack categories and required quantities. You can also share reference photographs or a store layout for further discussion."
-        }
+
     ],
     "cta": {
         "title": "Get the Right Grocery Racks for Your Noida Retail Store",

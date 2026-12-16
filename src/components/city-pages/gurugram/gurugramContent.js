@@ -582,18 +582,8 @@ const content = {
             "question": "How much do grocery racks cost in Gurgaon?",
             "answer": "The price depends on the rack type, dimensions, material, number of shelves, surface finish, accessories and order quantity. Contact our team with your requirements to request a customised quotation."
         },
-        {
-            "question": "Can I place a bulk order for supermarket racks in Gurgaon?",
-            "answer": "Yes. We accept bulk enquiries for supermarkets, departmental stores and commercial retail projects. Share your store layout, rack categories and estimated quantity to discuss the requirements."
-        },
-        {
-            "question": "Do you provide delivery and installation in Gurgaon?",
-            "answer": "Our project portfolio includes work in Gurugram. However, dispatch, freight, installation availability and delivery timelines should be confirmed with our team for your specific location and order."
-        },
-        {
-            "question": "How can I order grocery racks from Arya Insulation?",
-            "answer": "Call or email our team with your location, store measurements, preferred shelving types and approximate quantities. You can also share reference photographs or layout drawings to help us understand your requirements."
-        }
+    
+      
     ],
     "final": {
         "title": "Get the Right Grocery Racks for Your Gurgaon Retail Store",

@@ -516,14 +516,7 @@ const content = {
             "question": "How much do grocery racks cost in Delhi?",
             "answer": "The price depends on the rack type, dimensions, material, shelf configuration, surface finish and order quantity. Contact our team with your requirements to request a customised quotation."
         },
-        {
-            "question": "Do you have completed grocery rack projects in Delhi?",
-            "answer": "Yes. Our project portfolio includes a Commercial Retail Rack Installation in Dwarka, New Delhi, along with other retail shelving projects across the Delhi NCR region."
-        },
-        {
-            "question": "How can I request a quotation from Arya Insulation?",
-            "answer": "You can call or email our team with your location, shop measurements, preferred rack categories and approximate quantities. Our team will discuss the available options and quotation requirements."
-        }
+     
     ],
     "final": {
         "title": "Set Up Your Retail Store with the Right Grocery Racks",
