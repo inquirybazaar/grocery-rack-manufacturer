@@ -19,12 +19,12 @@ export default function page() {
       <AboutUs />
       <YoutubeShowcase />
       <ProductSlider />
+      <ContactFormSection />
       <WhyChooseUs />
       <IndustriesSlider />
       <HowWeWork />
       <TestimonialsSection />
       <FAQSection />
-      <ContactFormSection />
     </>
   )
 }
