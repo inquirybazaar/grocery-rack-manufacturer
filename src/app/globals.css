@@ -361,3 +361,45 @@ img {
     border-radius: 18px;
   }
 }
+
+
+.stats-track {
+  animation: stats-marquee 35s linear infinite;
+  width: max-content;
+}
+
+.stats-marquee:hover .stats-track {
+  animation-play-state: paused;
+}
+
+@keyframes stats-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stats-track {
+    animation: none;
+  }
+}
+
+
+.testimonial-pagination .swiper-pagination-bullet {
+  width: 7px;
+  height: 7px;
+  background: #102a43;
+  opacity: 0.25;
+  transition: all 0.3s ease;
+}
+
+.testimonial-pagination .swiper-pagination-bullet-active {
+  width: 22px;
+  border-radius: 20px;
+  background: #f58220;
+  opacity: 1;
+}

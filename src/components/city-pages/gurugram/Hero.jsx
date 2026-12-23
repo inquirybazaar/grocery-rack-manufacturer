@@ -1,11 +1,13 @@
-
 "use client";
 
 import React from "react";
-import { MapPin, Check, ArrowRight } from "lucide-react";
 import Form from "../Form";
+import content from "./gurugramContent";
 
 export default function CityHero() {
+    const { h1, text } = content.hero;
+    const [lead, ...rest] = h1.split(" in ");
+
     return (
         <section className="relative isolate min-h-[500px] overflow-hidden bg-[#102A43]">
 
@@ -26,44 +28,15 @@ export default function CityHero() {
                 {/* LEFT CONTENT */}
                 <div className="text-white">
 
-                    {/* Location Badge */}
-                    <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur-md">
-                        <MapPin size={17} className="text-[#F58220]" />
-                        Serving Gurugram (Gurgaon), Sohna & Manesar
-                    </div>
-
-                    <h1 className="max-w-[850px] text-3xl font-extrabold leading-[1.04] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
-                        Grocery Racks Manufacturer,
-                        <span className="block text-[#F58220]">
-                            in Gurugram (Gurgaon)
+                    <h1 className="max-w-[850px] text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl xl:text-6xl">
+                        {lead}
+                        <span className="block text-[#F58220] !text-5xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl xl:text-6xl">
+                            in {rest.join(" in ")}
                         </span>
                     </h1>
 
-                    <p className="sm:mt-8 mt-4 max-w-[750px] text-lg font-medium leading-relaxed text-white/90 md:text-xl">
-                        Grocery racks that make the most of small society shops and SCO units, including the corners, pillars and space under the stairs.
-                    </p>
-
-                    {/* Benefits */}
-                    <div className="sm:mt-8 mt-4 grid grid-cols-1 sm:gap-4 gap-2 sm:grid-cols-2">
-
-                        {[
-                            "Racks around pillars, corners and stairs",
-                            "Shelf depth matched to each product",
-                            "Free layout drawn for your exact shop",
-                            "1 year warranty and GST invoice",
-                        ].map((item, index) => (
-                            <div key={index} className="flex items-start gap-3">
-                                <Check className="mt-0.5 shrink-0 text-[#F58220]" size={21} />
-                                <span className="text-sm font-medium text-white md:text-base">
-                                    {item}
-                                </span>
-                            </div>
-                        ))}
-
-                    </div>
-
-                    <p className="sm:mt-8 mt-4 text-sm font-medium text-white/80">
-                        4.2★ from 20 Google reviews · 200+ Gurugram grocery shops fitted
+                    <p className="sm:mt-8 mt-4 max-w-[750px] text-base font-medium leading-relaxed text-white/90 md:text-lg">
+                        {text}
                     </p>
                 </div>
 

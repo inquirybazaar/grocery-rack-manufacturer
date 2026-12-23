@@ -92,31 +92,7 @@ export default function StatsSection() {
             {/* Bottom Border */}
             <div className="h-px bg-[#E2E8F0]" />
 
-            <style jsx global>{`
-                .stats-track {
-                    animation: stats-marquee 35s linear infinite;
-                    width: max-content;
-                }
-
-                .stats-marquee:hover .stats-track {
-                    animation-play-state: paused;
-                }
-
-                @keyframes stats-marquee {
-                    from {
-                        transform: translateX(0);
-                    }
-                    to {
-                        transform: translateX(-25%);
-                    }
-                }
-
-                @media (prefers-reduced-motion: reduce) {
-                    .stats-track {
-                        animation: none;
-                    }
-                }
-            `}</style>
+    
 
         </section>
     );

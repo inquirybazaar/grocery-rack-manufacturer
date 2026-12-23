@@ -32,19 +32,29 @@ export default async function Sitemap() {
     ];
     const locationPages = [
         {
+            name: "Grocery Racks in Ghaziabad",
+            href: "/grocery-racks-in-ghaziabad",
+            description: "Grocery rack solutions and installation in Ghaziabad.",
+        },
+        {
             name: "Grocery Racks in Delhi",
             href: "/grocery-racks-in-delhi",
             description: "Grocery rack solutions and installation in Delhi.",
         },
         {
             name: "Grocery Racks in Gurugram",
-            href: "/grocery-racks-in-gurugram",
+            href: "/grocery-racks-in-gurgaon",
             description: "Grocery rack solutions and installation in Gurugram.",
         },
         {
             name: "Grocery Racks in Noida",
             href: "/grocery-racks-in-noida",
             description: "Grocery rack solutions and installation in Noida.",
+        },
+         {
+            name: "Grocery Rack Manufacturer in India",
+            href: "/grocery-racks-manufacturer-india",
+            description: "Grocery racks and supermarket shelving solutions for retailers across India.",
         },
     ];
 

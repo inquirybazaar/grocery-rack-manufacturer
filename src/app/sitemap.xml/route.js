@@ -16,8 +16,10 @@ const staticPaths = [
     "/contact-us",
     "/sitemap",
     "/grocery-racks-in-delhi",
-    "/grocery-racks-in-gurugram",
+    "/grocery-racks-in-gurgaon",
     "/grocery-racks-in-noida",
+    "/grocery-racks-in-ghaziabad",
+    "/grocery-racks-manufacturer-india",
 ];
 
 function escapeXml(value) {
