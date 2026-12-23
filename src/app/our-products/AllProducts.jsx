@@ -83,7 +83,7 @@ export default function Products() {
                     </nav>
 
                     <span className="inline-block rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#F58220] backdrop-blur-md">
-                        Arya Display Product Collection
+                        Arya INSULATION Product Collection
                     </span>
 
                     <h1 className="mt-5 text-4xl font-semibold tracking-tight text-white md:text-6xl">
